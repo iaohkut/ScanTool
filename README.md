@@ -129,7 +129,7 @@ it does not download or run a model. They send a 32K context (`num_ctx` 32,768),
 ### Option 1: one-click install script (recommended)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 ./install.sh
 ```
@@ -152,7 +152,7 @@ password).
 ### Option 2: Docker Compose (manual)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 cp .env.example .env          # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
 docker compose up -d --build  # builds the scantool image locally + postgres
@@ -160,7 +160,7 @@ docker compose up -d --build  # builds the scantool image locally + postgres
 ```
 
 > The default compose file **builds the image locally** from this source. To use a published
-> release image from `ghcr.io/cskwork/scopeweaver`, explicitly select its version in compose.
+> release image from `ghcr.io/iaohkut/scantool`, explicitly select its version in compose.
 
 The image bundles common tools (ripgrep/curl/vim/npm/nmap…); `./skills` and `./data` are
 bind-mounted so they persist.
@@ -172,7 +172,7 @@ servers usually open the event stream with `GET /sse` and then receive JSON-RPC 
 
 ### Option 3: download a prebuilt binary (Releases)
 
-> Download a platform archive from [Releases](https://github.com/cskwork/scopeweaver/releases).
+> Download a platform archive from [Releases](https://github.com/iaohkut/ScanTool/releases).
 > The archive for each platform is
 > `scantool-<version>-<os>-<arch>.zip`, unpacking to `scantool` + `start.sh`
 > (`start.bat` on Windows) + `skills/` + `config.example.json`:
@@ -394,8 +394,10 @@ ScopeWeaver was renamed ScanTool. Existing installs keep working with these exce
   created by `install.sh` keeps its `scopeweaver-pg` name and volume.
 - **Agent adapter**: MCP server and tool names are now `scantool_*` (for example `scantool_list_tasks`).
   Re-register the server (`claude mcp add scantool …`) and update prompts that name the old tools.
-- **Unchanged**: the GitHub repository and container-image URLs (`cskwork/scopeweaver`), the Go
-  module path and the GitHub Pages address keep the repository's current name.
+- **Repository**: ScanTool is now hosted at [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool). Releases, in-app updates and the container image
+  (`ghcr.io/iaohkut/scantool`) come from there, and the introduction page moves to
+  <https://iaohkut.github.io/ScanTool/>. Historical issue, pull-request and release links still point to
+  `cskwork/scopeweaver`, and the Go module path stays `github.com/cskwork/scopeweaver`.
 
 ## Configuration
 

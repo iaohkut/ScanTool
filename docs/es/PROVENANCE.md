@@ -4,7 +4,7 @@
 
 > **Renombrado a ScanTool.** El nombre del producto pasó de ScopeWeaver a ScanTool; consulte [Actualizar desde ScopeWeaver](../../README.es.md#actualizar-desde-scopeweaver). Las entradas siguientes conservan el nombre vigente en sus fechas. El repositorio de GitHub, la ruta de la imagen de contenedor y la ruta del módulo Go no cambian, y los nombres de entorno `SCOPEWEAVER_*` y `ARTEX_*` siguen siendo compatibles.
 
-ScopeWeaver es una obra derivada independiente de [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX), basada en el commit `160fe13`. Se mantiene por separado en [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver), sin relación en la red de bifurcaciones de GitHub.
+ScopeWeaver es una obra derivada independiente de [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX), basada en el commit `160fe13`. Se mantiene por separado en [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver), sin relación en la red de bifurcaciones de GitHub. ScanTool, la edición renombrada, se mantiene en [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool).
 
 Las modificaciones de ScopeWeaver del **2026-10-02** abarcan el nombre del producto, interfaz y mensajes con inglés predeterminado/coreano seleccionable, documentación e indicaciones de agentes incluidas, mensajes de configuración/compilación/inicio/actualización/restablecimiento de contraseña, gestión de idioma de informes y agentes y nombres de distribución. El ejecutable es `scopeweaver` (`scopeweaver.exe` en Windows); los archivos siguen `scopeweaver-<version>-<os>-<arch>.zip`. Docker Compose compila localmente el código extraído. El flujo de versiones configurado apunta a este repositorio y GHCR.
 

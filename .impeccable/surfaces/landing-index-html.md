@@ -8,7 +8,7 @@ related_targets: ["landing/ko/index.html"]
 # Surface brief: ScanTool public landing page
 
 Scope: `landing/index.html` (English, default) and `landing/ko/index.html`
-(Korean), static GitHub Pages at https://cskwork.github.io/scopeweaver/. Mode:
+(Korean), static GitHub Pages at https://iaohkut.github.io/ScanTool/. Mode:
 Persuade. This brief is development-only context and is never shipped in
 `landing/`.
 
@@ -30,8 +30,8 @@ and frames it as orchestration evidence, not independent security validation.
 No testimonials, metrics or benchmarks.
 
 Constraints: plain HTML/CSS/JS, relative asset paths that resolve under
-`/scopeweaver/` and `/scopeweaver/ko/` (OG images are absolute
-`https://cskwork.github.io/scopeweaver/assets/img/og-*.jpg` with `en_US`/`ko_KR`
+`/ScanTool/` and `/ScanTool/ko/` (OG images are absolute
+`https://iaohkut.github.io/ScanTool/assets/img/og-*.jpg` with `en_US`/`ko_KR`
 locales, since crawlers need absolute URLs), self-hosted OFL fonts, no
 trackers/forms/CDNs/frameworks, a demo caption on every screenshot, and no
 contract/seed/planning text in shipped files.

@@ -8,7 +8,7 @@ Static GitHub Pages landing page for ScanTool. English is the default
 (`landing/index.html`); Korean, Simplified Chinese, Traditional Chinese, Japanese and Spanish are peers
 (`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`). Plain
 HTML/CSS/JS, no framework, no CDN, no tracker, no backend. Served under the
-project base `/scopeweaver/` (and its language subdirectories) with relative asset paths.
+project base `/ScanTool/` (and its language subdirectories) with relative asset paths.
 
 ## Mode
 

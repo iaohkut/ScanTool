@@ -432,7 +432,7 @@ The v0.1.0 verification recorded **14 npm audit findings: 1 critical, 9 high and
 - User-entered text, stored evidence, edited prompts, wire identifiers, legacy parsing markers, Unicode fixtures, and original upstream screenshots retain their original content. The English/Korean app does not translate arbitrary user data or third-party tool output.
 - Historical validation documents under `sidequestion/` describe upstream work, not new ScanTool runs.
 
-Current remote checks are available in [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml).
+Current remote checks are available in [GitHub Actions](https://github.com/iaohkut/ScanTool/actions/workflows/ci.yml).
 
 ## Chat document paste (2026-10-16)
 

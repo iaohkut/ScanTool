@@ -4,7 +4,7 @@
 
 > **ScanTool로 이름 변경.** 제품 이름이 ScopeWeaver에서 ScanTool로 바뀌었습니다. [ScopeWeaver에서 업그레이드](../../README.ko.md#scopeweaver에서-업그레이드)를 참고하세요. 아래 항목은 해당 날짜에 쓰던 이름을 그대로 유지합니다. GitHub 저장소, 컨테이너 이미지 경로, Go 모듈 경로는 바뀌지 않았고 `SCOPEWEAVER_*`와 `ARTEX_*` 환경 변수 이름도 계속 지원합니다.
 
-ScopeWeaver는 [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX)의 커밋 `160fe13`을 바탕으로 만든 독립 파생 프로젝트입니다. GitHub 포크 네트워크 관계 없이 [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver)에서 별도로 관리합니다.
+ScopeWeaver는 [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX)의 커밋 `160fe13`을 바탕으로 만든 독립 파생 프로젝트입니다. GitHub 포크 네트워크 관계 없이 [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver)에서 별도로 관리합니다. 이름을 바꾼 ScanTool은 [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool)에서 관리합니다.
 
 **2026-10-02** ScopeWeaver 변경 범위는 제품 이름, 영어 기본/한국어 선택 화면과 메시지, 문서와 내장 에이전트 지침, 설치/빌드/시작/업데이트/비밀번호 재설정 안내, 보고서 및 에이전트 언어 처리, 배포 이름입니다. 실행 파일은 `scopeweaver`(Windows는 `scopeweaver.exe`)이며 압축 파일 이름은 `scopeweaver-<version>-<os>-<arch>.zip`입니다. Docker Compose는 현재 소스를 로컬에서 빌드합니다. 릴리스 워크플로는 이 저장소와 GHCR을 대상으로 설정되어 있습니다.
 

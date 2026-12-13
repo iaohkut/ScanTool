@@ -99,7 +99,7 @@ PostgreSQL のデータベース 1 つにつき、実行中の ScanTool サー�
 ### 方法 1: ワンクリックのインストールスクリプト（推奨）
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 ./install.sh
 ```
@@ -121,7 +121,7 @@ cd scantool
 ### 方法 2: Docker Compose（手動）
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 cp .env.example .env          # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
 docker compose up -d --build  # builds the scantool image locally + postgres
@@ -129,7 +129,7 @@ docker compose up -d --build  # builds the scantool image locally + postgres
 ```
 
 > 既定の compose ファイルは、このソースから**ローカルでイメージをビルド**します。公開済みの
-> `ghcr.io/cskwork/scopeweaver` リリースイメージを使うには、compose で明示的にバージョンを選択してください。
+> `ghcr.io/iaohkut/scantool` リリースイメージを使うには、compose で明示的にバージョンを選択してください。
 
 イメージには一般的なツール（ripgrep/curl/vim/npm/nmap…）を同梱し、`./skills` と `./data` はバインドマウントして永続化します。
 
@@ -138,7 +138,7 @@ docker compose up -d --build  # builds the scantool image locally + postgres
 <a id="option-3-download-a-prebuilt-binary-releases"></a>
 ### 方法 3: ビルド済みバイナリをダウンロード（Releases）
 
-> [Releases](https://github.com/cskwork/scopeweaver/releases) からプラットフォームのアーカイブを取得します。
+> [Releases](https://github.com/iaohkut/ScanTool/releases) からプラットフォームのアーカイブを取得します。
 > 各プラットフォームのアーカイブは
 > `scantool-<version>-<os>-<arch>.zip` で、展開すると `scantool` + `start.sh`
 > （Windows は `start.bat`）+ `skills/` + `config.example.json` になります:
@@ -350,8 +350,10 @@ ScopeWeaver は ScanTool に名称変更されました。既存のインスト�
   `install.sh` が作成した PostgreSQL コンテナーは `scopeweaver-pg` の名前とボリュームを保持します。
 - **エージェントアダプター**: MCP サーバー名とツール名は `scantool_*`（例: `scantool_list_tasks`）に
   変わりました。サーバーを再登録し（`claude mcp add scantool …`）、旧ツール名を使うプロンプトを更新してください。
-- **変更なし**: GitHub リポジトリとコンテナーイメージの URL（`cskwork/scopeweaver`）、Go モジュールパス、
-  GitHub Pages のアドレスは、リポジトリの現在の名前のままです。
+- **リポジトリ**: ScanTool は [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool) で管理されるようになりました。リリース、アプリ内更新、
+  コンテナーイメージ（`ghcr.io/iaohkut/scantool`）はこのリポジトリから提供され、紹介ページは
+  <https://iaohkut.github.io/ScanTool/> に移りました。過去の Issue、プルリクエスト、リリースへのリンクは引き続き
+  `cskwork/scopeweaver` を指し、Go モジュールパスは `github.com/cskwork/scopeweaver` のままです。
 
 ## 設定
 

@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://cskwork.github.io/scopeweaver/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://cskwork.github.io/scopeweaver/ko/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/scopeweaver/"/>
+    <loc>https://iaohkut.github.io/ScanTool/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iaohkut.github.io/ScanTool/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://iaohkut.github.io/ScanTool/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iaohkut.github.io/ScanTool/"/>
   </url>
   <url>
-    <loc>https://cskwork.github.io/scopeweaver/ko/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://cskwork.github.io/scopeweaver/ko/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/scopeweaver/"/>
+    <loc>https://iaohkut.github.io/ScanTool/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iaohkut.github.io/ScanTool/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://iaohkut.github.io/ScanTool/ko/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iaohkut.github.io/ScanTool/"/>
   </url>
 </urlset>

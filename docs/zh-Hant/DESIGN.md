@@ -8,7 +8,7 @@
 
 <!-- impeccable:design-schema 1 -->
 
-ScanTool 的靜態 GitHub Pages 介紹頁。預設英文（`landing/index.html`）；韓文、簡體中文、繁體中文、日文與西班牙文為對等版本（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。純 HTML／CSS／JS，無框架、CDN、追蹤器或後端。在專案基底 `/scopeweaver/` 及其語言子目錄提供服務，使用相對素材路徑。
+ScanTool 的靜態 GitHub Pages 介紹頁。預設英文（`landing/index.html`）；韓文、簡體中文、繁體中文、日文與西班牙文為對等版本（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。純 HTML／CSS／JS，無框架、CDN、追蹤器或後端。在專案基底 `/ScanTool/` 及其語言子目錄提供服務，使用相對素材路徑。
 
 <a id="mode"></a>
 

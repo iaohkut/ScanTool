@@ -8,21 +8,21 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>ScanTool — 複数エージェントによるセキュリティ研究のセルフホスト型コンソール</title>
 <meta content="ScanTool は、ローカルの隔離されたセキュリティ研究向けに、目標の計画、自律エージェント、資産のスコープ、カバレッジ、記録した検出事項を連携させるセルフホスト型コンソールです。Go バックエンド、埋め込み Next.js、PostgreSQL。AGPL-3.0 ライセンス。" name="description"/>
-<link href="https://cskwork.github.io/scopeweaver/ja/" rel="canonical"/>
-<link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/"/>
-<link rel="alternate" hreflang="ko" href="https://cskwork.github.io/scopeweaver/ko/"/>
-<link rel="alternate" hreflang="zh-Hans" href="https://cskwork.github.io/scopeweaver/zh-Hans/"/>
-<link rel="alternate" hreflang="zh-Hant" href="https://cskwork.github.io/scopeweaver/zh-Hant/"/>
-<link rel="alternate" hreflang="ja" href="https://cskwork.github.io/scopeweaver/ja/"/>
-<link rel="alternate" hreflang="es" href="https://cskwork.github.io/scopeweaver/es/"/>
-<link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/scopeweaver/"/>
+<link href="https://iaohkut.github.io/ScanTool/ja/" rel="canonical"/>
+<link rel="alternate" hreflang="en" href="https://iaohkut.github.io/ScanTool/"/>
+<link rel="alternate" hreflang="ko" href="https://iaohkut.github.io/ScanTool/ko/"/>
+<link rel="alternate" hreflang="zh-Hans" href="https://iaohkut.github.io/ScanTool/zh-Hans/"/>
+<link rel="alternate" hreflang="zh-Hant" href="https://iaohkut.github.io/ScanTool/zh-Hant/"/>
+<link rel="alternate" hreflang="ja" href="https://iaohkut.github.io/ScanTool/ja/"/>
+<link rel="alternate" hreflang="es" href="https://iaohkut.github.io/ScanTool/es/"/>
+<link rel="alternate" hreflang="x-default" href="https://iaohkut.github.io/ScanTool/"/>
 <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
 <meta content="website" property="og:type"/>
 <meta content="ScanTool" property="og:site_name"/>
 <meta content="ScanTool — 複数エージェントによるセキュリティ研究のセルフホスト型コンソール" property="og:title"/>
 <meta content="ローカルの隔離された研究向けに、目標の計画、自律エージェント、資産のスコープ、カバレッジ、検出事項を 1 つのセルフホスト型コンソールで連携させます。" property="og:description"/>
-<meta content="https://cskwork.github.io/scopeweaver/ja/" property="og:url"/>
-<meta content="https://cskwork.github.io/scopeweaver/assets/img/og-en.jpg" property="og:image"/>
+<meta content="https://iaohkut.github.io/ScanTool/ja/" property="og:url"/>
+<meta content="https://iaohkut.github.io/ScanTool/assets/img/og-en.jpg" property="og:image"/>
 <meta content="ja_JP" property="og:locale"/>
 <meta content="en_US" property="og:locale:alternate"/>
 <meta content="summary_large_image" name="twitter:card"/>
@@ -65,7 +65,7 @@
 <summary aria-label="言語">JA</summary>
 <div class="language-options"><a href="../" hreflang="en" lang="en">English</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../zh-Hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-Hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><span aria-current="page" lang="ja">日本語</span><a href="../es/" hreflang="es" lang="es">Español</a></div>
 </details>
-<a class="ghlink" href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">
+<a class="ghlink" href="https://github.com/iaohkut/ScanTool" rel="noopener noreferrer">
 <svg aria-hidden="true" fill="currentColor" viewBox="0 0 16 16">
 <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path>
 </svg>
@@ -355,7 +355,7 @@
                       <span class="copy-btn__text">コピー</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="ワンクリックスクリプトのインストールコマンド"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="ワンクリックスクリプトのインストールコマンド"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/iaohkut/ScanTool.git scantool
 <span class="tok-cmd">cd</span> scantool
 <span class="tok-cmd">./install.sh</span></code></pre>
                 </div>
@@ -464,7 +464,7 @@
 <li><strong>本番運用や有効性は主張しません。</strong> 本番のペネトレーションテストへの準備や、独立して検証したセキュリティ成果を主張するものではありません。</li>
 <li><strong>未検証の実行環境。</strong> Docker イメージと Windows バッチの実行は未検証です。パッケージのテスト用ケースは、実際の Windows 実行を実証しません。</li>
 <li><strong>依存関係の対応が必要。</strong> 対象を絞ったツール更新で、監査指摘のすべてを解消したとは限りません。現在の監査コマンドと残る制限は検証記録を参照してください。</li>
-<li><strong>アダプターはローカルのテスト用実装で検証。</strong> ローカルの要求・応答の契約を証明するだけで、実際のコーディングエージェントとプロバイダー間の実行は独立検証していません。参照: <a href="https://github.com/cskwork/scopeweaver/blob/main/docs/ja/VERIFICATION.md" rel="noopener noreferrer">検証の詳細</a>を利用します。</li>
+<li><strong>アダプターはローカルのテスト用実装で検証。</strong> ローカルの要求・応答の契約を証明するだけで、実際のコーディングエージェントとプロバイダー間の実行は独立検証していません。参照: <a href="https://github.com/iaohkut/ScanTool/blob/main/docs/ja/VERIFICATION.md" rel="noopener noreferrer">検証の詳細</a>を利用します。</li>
 </ul>
 <div class="limits-asides">
               <div class="aside-card">
@@ -503,12 +503,12 @@
             ScanTool
           </a>
 <nav aria-label="フッター" class="footer-links">
-<a href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">GitHub</a>
+<a href="https://github.com/iaohkut/ScanTool" rel="noopener noreferrer">GitHub</a>
 <a href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener noreferrer">v0.1.0 リリース</a>
-<a href="https://github.com/cskwork/scopeweaver/tree/main/docs" rel="noopener noreferrer">ドキュメント</a>
-<a href="https://github.com/cskwork/scopeweaver/blob/main/docs/ja/agent-adapter.md" rel="noopener noreferrer">エージェントアダプター</a>
-<a href="https://github.com/cskwork/scopeweaver/blob/main/docs/ja/PROVENANCE.md" rel="noopener noreferrer">出典</a>
-<a href="https://github.com/cskwork/scopeweaver/blob/main/docs/ja/VERIFICATION.md" rel="noopener noreferrer">検証</a>
+<a href="https://github.com/iaohkut/ScanTool/tree/main/docs" rel="noopener noreferrer">ドキュメント</a>
+<a href="https://github.com/iaohkut/ScanTool/blob/main/docs/ja/agent-adapter.md" rel="noopener noreferrer">エージェントアダプター</a>
+<a href="https://github.com/iaohkut/ScanTool/blob/main/docs/ja/PROVENANCE.md" rel="noopener noreferrer">出典</a>
+<a href="https://github.com/iaohkut/ScanTool/blob/main/docs/ja/VERIFICATION.md" rel="noopener noreferrer">検証</a>
 </nav>
 </div>
 <div class="footer-bottom">

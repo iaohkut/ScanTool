@@ -423,7 +423,7 @@ La verificación v0.1.0 registró **14 hallazgos de npm audit: 1 crítico, 9 alt
 - El texto introducido por usuarios, pruebas guardadas, instrucciones editadas, identificadores de protocolo, marcadores antiguos de interpretación, casos Unicode y capturas originales conservan su contenido. La aplicación inglés/coreano no traduce datos arbitrarios del usuario ni salida de herramientas de terceros.
 - Los documentos históricos de validación de `sidequestion/` describen trabajo original, no ejecuciones nuevas de ScanTool.
 
-Las comprobaciones remotas actuales están en [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml).
+Las comprobaciones remotas actuales están en [GitHub Actions](https://github.com/iaohkut/ScanTool/actions/workflows/ci.yml).
 
 ## Pegado de documentos en chat (2026-10-16)
 

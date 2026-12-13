@@ -394,7 +394,7 @@ v0.1.0 검증에서는 **npm 감사 결과 14건(심각 1, 높음 9, 보통 4)**
 - 사용자 입력, 저장된 증거, 수정한 프롬프트, 통신 식별자, 기존 파싱 표시, 유니코드 테스트 데이터, 업스트림 원본 화면은 보존합니다. 임의의 사용자 데이터와 외부 도구 출력은 자동 번역하지 않습니다.
 - `sidequestion/`의 과거 검증 문서는 새 ScanTool 실행이 아닌 업스트림 기록입니다.
 
-현재 원격 검사 결과는 [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml)에서 확인할 수 있습니다.
+현재 원격 검사 결과는 [GitHub Actions](https://github.com/iaohkut/ScanTool/actions/workflows/ci.yml)에서 확인할 수 있습니다.
 
 ## 채팅 문서 붙여넣기 (2026-10-16)
 

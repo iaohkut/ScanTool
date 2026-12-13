@@ -99,7 +99,7 @@
 
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 ./install.sh
 ```
@@ -122,7 +122,7 @@ cd scantool
 
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 cp .env.example .env          # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
 docker compose up -d --build  # builds the scantool image locally + postgres
@@ -131,7 +131,7 @@ docker compose up -d --build  # builds the scantool image locally + postgres
 
 
 
-> 預設 compose 檔案會從本原始碼**在本機建置映像檔**。若要使用 `ghcr.io/cskwork/scopeweaver` 已發布的版本映像檔，請在 compose 中明確指定版本。
+> 預設 compose 檔案會從本原始碼**在本機建置映像檔**。若要使用 `ghcr.io/iaohkut/scantool` 已發布的版本映像檔，請在 compose 中明確指定版本。
 
 映像檔內含常用工具（ripgrep/curl/vim/npm/nmap 等）；`./skills` 與 `./data` 以 bind mount 掛載以保留資料。
 
@@ -141,7 +141,7 @@ docker compose up -d --build  # builds the scantool image locally + postgres
 
 ### 方式 3：下載預先建置的執行檔（Releases）
 
-> 從 [Releases](https://github.com/cskwork/scopeweaver/releases) 下載平台封存檔。每個平台的檔名為 `scantool-<version>-<os>-<arch>.zip`，解壓縮後包含 `scantool`、`start.sh`（Windows 為 `start.bat`）、`skills/` 與 `config.example.json`。
+> 從 [Releases](https://github.com/iaohkut/ScanTool/releases) 下載平台封存檔。每個平台的檔名為 `scantool-<version>-<os>-<arch>.zip`，解壓縮後包含 `scantool`、`start.sh`（Windows 為 `start.bat`）、`skills/` 與 `config.example.json`。
 
 封存檔亦包含 `adapters/agent/`；請參閱[代理程式設定說明](docs/zh-Hant/agent-adapter.md)。
 
@@ -360,8 +360,9 @@ ScopeWeaver 已更名為 ScanTool。現有安裝在以下例外之外可繼續�
   以重複使用既有的 `pgdata` 磁碟區。由 `install.sh` 建立的 PostgreSQL 容器保留 `scopeweaver-pg` 名稱與磁碟區。
 - **代理程式轉接器**：MCP 伺服器與工具名稱現為 `scantool_*`（例如 `scantool_list_tasks`）。請重新註冊
   伺服器（`claude mcp add scantool …`），並更新引用舊工具名稱的提示詞。
-- **維持不變**：GitHub 儲存庫與容器映像檔 URL（`cskwork/scopeweaver`）、Go 模組路徑與 GitHub Pages
-  位址沿用儲存庫目前的名稱。
+- **儲存庫**：ScanTool 現託管於 [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool)。發布版本、應用程式內更新與容器映像檔（`ghcr.io/iaohkut/scantool`）
+  均來自該儲存庫，介紹頁面遷至 <https://iaohkut.github.io/ScanTool/>。歷史 issue、PR 與發布連結仍指向
+  `cskwork/scopeweaver`，Go 模組路徑維持為 `github.com/cskwork/scopeweaver`。
 
 ## 設定
 

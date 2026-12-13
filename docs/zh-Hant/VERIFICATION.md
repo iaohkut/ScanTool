@@ -455,7 +455,7 @@ v0.1.0 記錄 **14 個 npm audit 問題：1 嚴重、9 高、4 中**。框架／
 - 使用者文字、儲存證據、編輯提示詞、傳輸識別碼、舊剖析標記、Unicode 資料與上游原畫面均保留。英／韓應用不翻譯任意使用者資料或第三方工具輸出。
 - `sidequestion/` 歷史驗證描述上游工作，不是新的 ScanTool 執行。
 
-目前遠端檢查見 [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml)。
+目前遠端檢查見 [GitHub Actions](https://github.com/iaohkut/ScanTool/actions/workflows/ci.yml)。
 
 <a id="chat-document-paste-2026-10-16"></a>
 

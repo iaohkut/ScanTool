@@ -8,7 +8,7 @@ Página estática GitHub Pages de ScanTool. Inglés predeterminado
 (`landing/index.html`); coreano, chino simplificado, tradicional, japonés y español son equivalentes
 (`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`). HTML/CSS/JS
 simples, sin framework, CDN, seguimiento ni backend. Servida bajo la
-base `/scopeweaver/` (y subdirectorios de idioma) con rutas relativas de recursos.
+base `/ScanTool/` (y subdirectorios de idioma) con rutas relativas de recursos.
 
 ## Modo
 

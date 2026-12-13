@@ -130,7 +130,7 @@ SDK 프로필이 남아 있으면 이전 바이너리는 시작할 수 없습니
 ### 방법 1: 원클릭 설치 스크립트 (권장)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 ./install.sh
 ```
@@ -153,7 +153,7 @@ cd scantool
 ### 방법 2: Docker Compose (수동)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git scantool
+git clone https://github.com/iaohkut/ScanTool.git scantool
 cd scantool
 cp .env.example .env          # POSTGRES_PASSWORD, 선택적으로 ANTHROPIC_API_KEY 입력
 docker compose up -d --build  # scantool 이미지를 로컬에서 빌드 + postgres
@@ -161,7 +161,7 @@ docker compose up -d --build  # scantool 이미지를 로컬에서 빌드 + post
 ```
 
 > 기본 compose 파일은 이 소스에서 **이미지를 로컬로 빌드**합니다.
-> `ghcr.io/cskwork/scopeweaver`의 공개 릴리스 이미지를 사용하려면 compose에서 버전을 명시적으로 지정하세요.
+> `ghcr.io/iaohkut/scantool`의 공개 릴리스 이미지를 사용하려면 compose에서 버전을 명시적으로 지정하세요.
 
 이미지에는 자주 쓰는 도구(ripgrep/curl/vim/npm/nmap…)가 들어 있으며, `./skills`와 `./data`는
 bind mount로 유지됩니다.
@@ -173,7 +173,7 @@ JSON-RPC 요청을 받습니다. 설정 시 URL은 `/sse`로, 헤더는 `Authori
 
 ### 방법 3: 사전 빌드 바이너리 내려받기 (Releases)
 
-> [Releases](https://github.com/cskwork/scopeweaver/releases)에서 플랫폼 아카이브를 내려받으세요.
+> [Releases](https://github.com/iaohkut/ScanTool/releases)에서 플랫폼 아카이브를 내려받으세요.
 > 각 플랫폼의 아카이브는 `scantool-<version>-<os>-<arch>.zip`이며, 풀면
 > `scantool` + `start.sh`(Windows는 `start.bat`) + `skills/` + `config.example.json`이
 > 나옵니다.
@@ -393,8 +393,10 @@ ScopeWeaver의 이름이 ScanTool로 바뀌었습니다. 기존 설치는 아래
   PostgreSQL 컨테이너는 `scopeweaver-pg` 이름과 볼륨을 그대로 유지합니다.
 - **에이전트 어댑터**: MCP 서버와 도구 이름이 `scantool_*`(예: `scantool_list_tasks`)로 바뀌었습니다.
   서버를 다시 등록하고(`claude mcp add scantool …`) 이전 도구 이름을 쓰는 프롬프트를 고치세요.
-- **변경 없음**: GitHub 저장소와 컨테이너 이미지 URL(`cskwork/scopeweaver`), Go 모듈 경로, GitHub Pages
-  주소는 저장소의 현재 이름을 그대로 사용합니다.
+- **저장소**: ScanTool은 이제 [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool)에서 관리합니다. 릴리스, 앱 내 업데이트, 컨테이너 이미지
+  (`ghcr.io/iaohkut/scantool`)는 이 저장소에서 제공되며, 소개 페이지는 <https://iaohkut.github.io/ScanTool/>로
+  옮겨졌습니다. 과거 이슈, PR, 릴리스 링크는 계속 `cskwork/scopeweaver`를 가리키며, Go 모듈 경로는
+  `github.com/cskwork/scopeweaver`로 유지됩니다.
 
 ## 설정
 

@@ -7,7 +7,7 @@
 ScanTool의 정적 GitHub Pages 소개 페이지입니다. 영어가 기본이며
 (`landing/index.html`), 한국어·간체 중국어·번체 중국어·일본어·스페인어를 동등하게 제공합니다
 (`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`). 일반 HTML/CSS/JS를 사용하며
-프레임워크, CDN, 추적기, 백엔드가 없습니다. 프로젝트 기본 경로 `/scopeweaver/`와
+프레임워크, CDN, 추적기, 백엔드가 없습니다. 프로젝트 기본 경로 `/ScanTool/`와
 각 언어의 하위 디렉터리에서 상대 자산 경로로 제공합니다.
 
 ## 모드

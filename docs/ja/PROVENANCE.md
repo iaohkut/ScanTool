@@ -7,7 +7,7 @@
 
 
 
-ScopeWeaver は [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) のコミット `160fe13` を基にした独立した派生物です。[cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) で個別に保守され、GitHub のフォークネットワーク上の関係はありません。
+ScopeWeaver は [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) のコミット `160fe13` を基にした独立した派生物です。[cskwork/scopeweaver](https://github.com/cskwork/scopeweaver) で個別に保守され、GitHub のフォークネットワーク上の関係はありません。名称変更後の ScanTool は [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool) で保守されています。
 
 **2026-10-02** の ScopeWeaver の変更は、製品名、英語を既定・韓国語を選択可能とする画面とメッセージ、ドキュメントと同梱エージェントの指針、初期設定・ビルド・起動・更新・パスワードリセットのプロンプト、レポートとエージェントの言語処理、配布物の命名を対象にしています。実行ファイルは `scopeweaver`（Windows は `scopeweaver.exe`）、アーカイブ名は `scopeweaver-<version>-<os>-<arch>.zip` です。Docker Compose は、チェックアウトしたソースをローカルでビルドします。設定済みのリリースワークフローは、このリポジトリと GHCR を対象にします。
 

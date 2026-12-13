@@ -427,7 +427,7 @@ v0.1.0 の検証は、**npm audit の指摘 14 件（重大 1、高 9、中 4）
 - ユーザー入力、保存済み証拠、編集したプロンプト、通信の識別子、過去の解析マーカー、Unicode のテストデータ、元の上流の画像は、内容を保持します。英語・韓国語版は任意のユーザーデータや外部ツールの出力を翻訳しません。
 - `sidequestion/` の過去の検証資料は上流の作業を記述し、新しい ScanTool の実行ではありません。
 
-現在のリモート検査は [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml) で確認できます。
+現在のリモート検査は [GitHub Actions](https://github.com/iaohkut/ScanTool/actions/workflows/ci.yml) で確認できます。
 
 <a id="chat-document-paste-2026-10-16"></a>
 ## チャットの文書貼り付け（2026-10-16）

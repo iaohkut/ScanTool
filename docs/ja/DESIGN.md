@@ -7,7 +7,7 @@
 
 <!-- impeccable:design-schema 1 -->
 
-ScanTool の静的な GitHub Pages ランディングページです。英語が既定（`landing/index.html`）で、韓国語、簡体字中国語、繁体字中国語、日本語、スペイン語を対等に用意します（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。通常の HTML/CSS/JS を使い、フレームワーク、CDN、追跡機能、バックエンドはありません。相対アセットパスにより、プロジェクトの基底 `/scopeweaver/` と言語別のサブディレクトリで配信します。
+ScanTool の静的な GitHub Pages ランディングページです。英語が既定（`landing/index.html`）で、韓国語、簡体字中国語、繁体字中国語、日本語、スペイン語を対等に用意します（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。通常の HTML/CSS/JS を使い、フレームワーク、CDN、追跡機能、バックエンドはありません。相対アセットパスにより、プロジェクトの基底 `/ScanTool/` と言語別のサブディレクトリで配信します。
 
 <a id="mode"></a>
 ## モード

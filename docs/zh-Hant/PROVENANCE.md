@@ -8,7 +8,7 @@
 
 各語言版本請見本頁上方導覽。
 
-ScopeWeaver 為 [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) 的獨立衍生專案，基於提交 `160fe13`，另行維護於 [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver)，不具 GitHub fork 網路關係。
+ScopeWeaver 為 [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) 的獨立衍生專案，基於提交 `160fe13`，另行維護於 [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver)，不具 GitHub fork 網路關係。更名後的 ScanTool 維護於 [iaohkut/ScanTool](https://github.com/iaohkut/ScanTool)。
 
 **2026-10-02** 的 ScopeWeaver 修改包括產品名稱、英文預設／韓文可選的介面與訊息、文件與內附代理程式指引、設定／建置／啟動／更新／重設密碼提示、報告與代理程式語言處理及發行命名。執行檔為 `scopeweaver`（Windows 為 `scopeweaver.exe`）；封存檔命名為 `scopeweaver-<version>-<os>-<arch>.zip`。Docker Compose 在本機建置簽出的原始碼。發行工作流程以本儲存庫與 GHCR 為目標。
 
