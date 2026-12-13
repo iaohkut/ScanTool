@@ -383,6 +383,8 @@ ScopeWeaver의 이름이 ScanTool로 바뀌었습니다. 기존 설치는 아래
   바꿀 필요가 없으며 기본 데이터베이스와 역할은 `artex`로 유지됩니다.
 - **세션과 설정**: 이전 `scopeweaver_token`, `scopeweaver_locale` 쿠키와 브라우저 저장소 키도 계속
   읽으므로 로그인 상태와 저장된 언어가 이어집니다. 브라우저에 저장한 목록 정렬/필터 설정은 한 번 초기화됩니다.
+- **로그인 이름**: 관리자 사용자 이름이 이제 `admin`입니다. 이전 이름 `ARTEX`도 계속 사용할 수 있으며,
+  비밀번호와 기존 로그인 상태는 그대로 유지됩니다.
 - **프로그램 파일**: 실행 파일은 `scantool`(`scantool.exe`), 업데이트 파일은 `scantool.new`,
   `scantool.old`, `scantool.failed`입니다. 이전 `scopeweaver` 바이너리를 `start.sh`/`start.bat`와
   함께 교체하세요. 이름 변경 이전 설치는 이름이 바뀐 첫 릴리스로 앱 내 업데이트를 할 수 없으므로

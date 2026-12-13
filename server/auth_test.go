@@ -65,7 +65,7 @@ func TestAuthFailsClosedWhenDataSourceUnavailable(t *testing.T) {
 			}
 			for _, route := range []string{"status", "init", "login", "change-password"} {
 				t.Run(route, func(t *testing.T) {
-					body := `{"password":"correct horse battery","username":"ARTEX","old_password":"correct horse battery","new_password":"another good password"}`
+					body := `{"password":"correct horse battery","username":"admin","old_password":"correct horse battery","new_password":"another good password"}`
 					r := httptest.NewRequest("POST", "/api/auth/"+route, strings.NewReader(body))
 					r.Header.Set("Authorization", "Bearer "+token)
 					w := httptest.NewRecorder()

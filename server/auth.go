@@ -76,10 +76,23 @@ func loadOrCreateJWTKey(keyDir, dataDir string) ([]byte, error) {
 	return buf, nil
 }
 
-// signJWT issues a 7-day HS256 token for user ARTEX.
+// AdminUsername is the single administrator account name. legacyAdminUsername
+// is the name used before the ScanTool rename; it is still accepted at login so
+// older agent adapters, scripts and saved credentials keep working.
+const (
+	AdminUsername       = "admin"
+	legacyAdminUsername = "ARTEX"
+)
+
+// isAdminUsername reports whether name identifies the administrator account.
+func isAdminUsername(name string) bool {
+	return name == AdminUsername || name == legacyAdminUsername
+}
+
+// signJWT issues a 7-day HS256 token for the administrator account.
 func signJWT(key []byte) (string, error) {
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-		Subject:   "ARTEX",
+		Subject:   AdminUsername,
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(jwtTTL)),
 		IssuedAt:  jwt.NewNumericDate(time.Now()),
 	}).SignedString(key)
@@ -265,7 +278,7 @@ func (s *Server) authLogin(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 400, locale.Text(responseLanguage(w), "Invalid request format"))
 		return
 	}
-	if req.Username != "ARTEX" {
+	if !isAdminUsername(req.Username) {
 		writeErr(w, 401, locale.Text(responseLanguage(w), "Incorrect username or password"))
 		return
 	}

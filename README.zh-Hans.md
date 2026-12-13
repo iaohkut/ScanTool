@@ -352,6 +352,7 @@ ScopeWeaver 已更名为 ScanTool。现有安装在以下例外之外可继续�
   默认数据库和角色仍为 `artex`。
 - **会话与偏好**：旧的 `scopeweaver_token`、`scopeweaver_locale` Cookie 及浏览器存储键仍会读取，
   因此登录状态和已保存的语言会保留。浏览器中保存的列表排序/筛选偏好会重置一次。
+- **登录名**：管理员用户名现为 `admin`。旧名称 `ARTEX` 仍可使用，密码与现有登录状态保持不变。
 - **程序文件**：可执行文件现为 `scantool`（`scantool.exe`），更新文件为 `scantool.new`、
   `scantool.old` 和 `scantool.failed`。请将旧的 `scopeweaver` 二进制文件与 `start.sh`/`start.bat`
   一并替换。更名之前的安装无法在应用内更新到首个更名后的版本，请手动下载一次压缩包。

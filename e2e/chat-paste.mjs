@@ -168,7 +168,7 @@ if (process.argv[1]?.endsWith("chat-paste.mjs")) {
   assert.ok(dsn.pathname.slice(1).startsWith("scantool_test_"), "requires disposable database");
   const api = await request.newContext({ baseURL: base });
   await api.post("/api/auth/init", { data: { password: "chat-test-pass-1234" } });
-  const login = await api.post("/api/auth/login", { data: { username: "ARTEX", password: "chat-test-pass-1234" } });
+  const login = await api.post("/api/auth/login", { data: { username: "admin", password: "chat-test-pass-1234" } });
   assert.ok(login.ok(), `login ${login.status()}`);
   const { token } = await login.json();
   const browser = await chromium.launch();

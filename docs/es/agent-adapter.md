@@ -15,7 +15,7 @@ export SCANTOOL_URL=http://127.0.0.1:8787
 export SCANTOOL_PASSWORD='your-existing-admin-password'
 ```
 
-La contraseña inicia sesión como el administrador `ARTEX` existente. El JWT devuelto queda en memoria. También puedes establecer `SCANTOOL_TOKEN` a un JWT existente, que prevalece. Los tokens caducados/no válidos dan error y no se sustituyen silenciosamente. Conserva credenciales en entorno o gestor de secretos; no las confirmes en configuración del cliente.
+La contraseña inicia sesión como el administrador `admin` existente. El JWT devuelto queda en memoria. También puedes establecer `SCANTOOL_TOKEN` a un JWT existente, que prevalece. Los tokens caducados/no válidos dan error y no se sustituyen silenciosamente. Conserva credenciales en entorno o gestor de secretos; no las confirmes en configuración del cliente.
 
 Lecturas activadas por defecto. Para crear y pausar/reanudar tareas, establece explícitamente `SCANTOOL_ALLOW_WRITES=true` antes de iniciar. Crear programa trabajo inmediatamente si hay LLM configurado. Mantén las [restricciones de uso aislado local](../../README.es.md#licencia-y-exención-de-responsabilidad) y confirma el alcance antes de crear.
 

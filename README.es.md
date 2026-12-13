@@ -384,6 +384,8 @@ ScopeWeaver pasó a llamarse ScanTool. Las instalaciones existentes siguen funci
 - **Sesiones y preferencias**: las cookies `scopeweaver_token` y `scopeweaver_locale` y las claves de
   almacenamiento del navegador anteriores se siguen leyendo, así que las sesiones iniciadas y los idiomas
   guardados se conservan. Las preferencias de orden/filtro de listas guardadas en el navegador se restablecen una vez.
+- **Nombre de inicio de sesión**: el usuario administrador ahora es `admin`. El nombre anterior `ARTEX` se sigue
+  aceptando, y la contraseña y las sesiones iniciadas no cambian.
 - **Archivos del programa**: el ejecutable ahora es `scantool` (`scantool.exe`) y los archivos de
   actualización son `scantool.new`, `scantool.old` y `scantool.failed`. Sustituya el binario `scopeweaver`
   anterior junto con `start.sh`/`start.bat`. Una instalación anterior al cambio de nombre no puede

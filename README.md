@@ -384,6 +384,8 @@ ScopeWeaver was renamed ScanTool. Existing installs keep working with these exce
 - **Sessions and preferences**: the old `scopeweaver_token` and `scopeweaver_locale` cookies and
   browser-storage keys are still read, so signed-in users and saved languages carry over. Saved list
   sort/filter preferences in the browser reset once.
+- **Login name**: the administrator username is now `admin`. The old `ARTEX` name is still accepted, and
+  your password and existing sign-ins are unchanged.
 - **Program files**: the executable is now `scantool` (`scantool.exe`) and the update files are
   `scantool.new`, `scantool.old` and `scantool.failed`. Replace the old `scopeweaver` binary together
   with `start.sh`/`start.bat`. A pre-rename install cannot update itself in-app to the first renamed

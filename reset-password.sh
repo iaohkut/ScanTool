@@ -62,7 +62,7 @@ die() { echo "$(msg "Error: $*" "오류: $*" "错误：$*" "錯誤：$*" "エラ
 info() { echo "· $*" >&2; }
 
 usage() {
-  echo "$(msg 'Reset ScanTool administrator password (legacy username ARTEX).' 'ScanTool 관리자 비밀번호 재설정 (기존 사용자 이름 ARTEX).' "重置 ScanTool 管理员密码（旧用户名为 ARTEX）。" "重設 ScanTool 管理員密碼（原使用者名稱為 ARTEX）。" "ScanTool の管理者パスワードをリセットします（従来のユーザー名は ARTEX）。" "Restablece la contraseña de administrador de ScanTool (nombre de usuario heredado: ARTEX).")"
+  echo "$(msg 'Reset ScanTool administrator password (username admin).' 'ScanTool 관리자 비밀번호 재설정 (사용자 이름 admin).' "重置 ScanTool 管理员密码（用户名为 admin）。" "重設 ScanTool 管理員密碼（使用者名稱為 admin）。" "ScanTool の管理者パスワードをリセットします（ユーザー名は admin）。" "Restablece la contraseña de administrador de ScanTool (nombre de usuario: admin).")"
   echo "$(msg 'Usage: ./reset-password.sh [options]; prompts for a password when omitted.' '사용법: ./reset-password.sh [옵션]; 비밀번호 생략 시 입력을 요청합니다.' "用法：./reset-password.sh [options]；省略密码时将提示输入。" "用法：./reset-password.sh [options]；未提供密碼時會提示輸入。" "使用法: ./reset-password.sh [options]。パスワードを省略すると入力を求めます。" "Uso: ./reset-password.sh [options]; se pedirá la contraseña si se omite.")"
   echo '-m/--mode local|docker; --dsn DSN; --config PATH; --sslmode MODE'
   echo '-H/--host HOST; -P/--port PORT; -U/--user USER; -W/--db-password PASSWORD'
@@ -153,7 +153,7 @@ info "$(msg "Deployment mode: $MODE" "배포 방식: $MODE" "部署方式：${MO
 
 # Collect and confirm the new password.
 if [[ -z "$NEWPASS" ]]; then
-  read -r -s -p "$(msg "New password (legacy username ARTEX): " "새 비밀번호 (기존 사용자 이름 ARTEX): " "新密码（旧用户名为 ARTEX）： " "新密碼（原使用者名稱為 ARTEX）： " "新しいパスワード（従来のユーザー名は ARTEX）: " "Nueva contraseña (nombre de usuario heredado: ARTEX): ")" NEWPASS; echo >&2
+  read -r -s -p "$(msg "New password (username admin): " "새 비밀번호 (사용자 이름 admin): " "新密码（用户名为 admin）： " "新密碼（使用者名稱為 admin）： " "新しいパスワード（ユーザー名は admin）: " "Nueva contraseña (nombre de usuario: admin): ")" NEWPASS; echo >&2
   [[ -n "$NEWPASS" ]] || die "$(msg "Password cannot be empty" "비밀번호는 비어 있을 수 없습니다" "密码不能为空" "密碼不可為空" "パスワードは空にできません" "La contraseña no puede estar vacía")"
   read -r -s -p "$(msg "Confirm password: " "비밀번호 확인: " "确认密码： " "確認密碼： " "パスワードの確認: " "Confirma la contraseña: ")" NEWPASS2; echo >&2
   [[ "$NEWPASS" == "$NEWPASS2" ]] || die "$(msg "Passwords do not match" "비밀번호가 일치하지 않습니다" "两次输入的密码不一致" "兩次輸入的密碼不一致" "パスワードが一致しません" "Las contraseñas no coinciden")"
