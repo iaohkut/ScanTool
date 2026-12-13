@@ -22,7 +22,7 @@ func withLiveDSN(t *testing.T, dsn string) {
 }
 
 func TestSameAsLive(t *testing.T) {
-	const live = "postgres://sw_user@fedora:5432/scopeweaver?sslmode=disable"
+	const live = "postgres://sw_user@fedora:5432/scantool?sslmode=disable"
 	cases := []struct {
 		name string
 		live string
@@ -30,13 +30,13 @@ func TestSameAsLive(t *testing.T) {
 		want bool
 	}{
 		{"identical url", live, live, true},
-		{"same host port db different user/password", live, "postgres://other:pw@fedora:5432/scopeweaver", true},
-		{"host case-insensitive", live, "postgres://sw_user@FEDORA:5432/scopeweaver", true},
-		{"database case-insensitive", live, "postgres://sw_user@fedora:5432/SCOPEWEAVER", true},
-		{"url form vs keyword form", live, "host=fedora port=5432 dbname=scopeweaver user=sw_user", true},
-		{"different database", live, "postgres://sw_user@fedora:5432/scopeweaver_test_1", false},
-		{"different host", live, "postgres://sw_user@otherhost:5432/scopeweaver", false},
-		{"different port", live, "postgres://sw_user@fedora:6543/scopeweaver", false},
+		{"same host port db different user/password", live, "postgres://other:pw@fedora:5432/scantool", true},
+		{"host case-insensitive", live, "postgres://sw_user@FEDORA:5432/scantool", true},
+		{"database case-insensitive", live, "postgres://sw_user@fedora:5432/SCANTOOL", true},
+		{"url form vs keyword form", live, "host=fedora port=5432 dbname=scantool user=sw_user", true},
+		{"different database", live, "postgres://sw_user@fedora:5432/scantool_test_1", false},
+		{"different host", live, "postgres://sw_user@otherhost:5432/scantool", false},
+		{"different port", live, "postgres://sw_user@fedora:6543/scantool", false},
 		{"empty live dsn means nothing to protect", "", live, false},
 		{"unparseable test dsn", live, "::not a dsn::", false},
 	}
@@ -83,7 +83,7 @@ func TestResolveDSNSkipsWhenUnset(t *testing.T) {
 		t.Fatalf("resolveDSN = %q, want empty", got)
 	}
 	if !f.skipped {
-		t.Fatal("expected Skip to be called when SCOPEWEAVER_TEST_DSN is unset")
+		t.Fatal("expected Skip to be called when SCANTOOL_TEST_DSN is unset")
 	}
 	if f.fataled {
 		t.Fatalf("unexpected Fatalf: %s", f.fatalMsg)
@@ -91,7 +91,7 @@ func TestResolveDSNSkipsWhenUnset(t *testing.T) {
 }
 
 func TestResolveDSNFatalsOnLiveDSN(t *testing.T) {
-	const live = "postgres://sw_user@fedora:5432/scopeweaver?sslmode=disable"
+	const live = "postgres://sw_user@fedora:5432/scantool?sslmode=disable"
 	withLiveDSN(t, live)
 	t.Setenv(EnvTestDSN, live)
 	t.Setenv(LegacyEnvTestDSN, "")
@@ -102,7 +102,7 @@ func TestResolveDSNFatalsOnLiveDSN(t *testing.T) {
 		t.Fatalf("resolveDSN = %q, want empty on same-as-live", got)
 	}
 	if !f.fataled {
-		t.Fatal("expected Fatalf when SCOPEWEAVER_TEST_DSN points at the live database")
+		t.Fatal("expected Fatalf when SCANTOOL_TEST_DSN points at the live database")
 	}
 	if f.skipped {
 		t.Fatalf("unexpected Skip: %s", f.skipMsg)
@@ -110,8 +110,8 @@ func TestResolveDSNFatalsOnLiveDSN(t *testing.T) {
 }
 
 func TestResolveDSNReturnsThrowawayDSN(t *testing.T) {
-	const live = "postgres://sw_user@fedora:5432/scopeweaver?sslmode=disable"
-	const testDSN = "postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable"
+	const live = "postgres://sw_user@fedora:5432/scantool?sslmode=disable"
+	const testDSN = "postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable"
 	withLiveDSN(t, live)
 	t.Setenv(EnvTestDSN, testDSN)
 	t.Setenv(LegacyEnvTestDSN, "")
@@ -127,8 +127,8 @@ func TestResolveDSNReturnsThrowawayDSN(t *testing.T) {
 }
 
 func TestResolveDSNFallsBackToLegacyEnv(t *testing.T) {
-	const live = "postgres://sw_user@fedora:5432/scopeweaver?sslmode=disable"
-	const testDSN = "postgres://sw_user_test@/scopeweaver_test_legacy?host=/tmp&sslmode=disable"
+	const live = "postgres://sw_user@fedora:5432/scantool?sslmode=disable"
+	const testDSN = "postgres://sw_user_test@/scantool_test_legacy?host=/tmp&sslmode=disable"
 	withLiveDSN(t, live)
 	t.Setenv(EnvTestDSN, "")
 	t.Setenv(LegacyEnvTestDSN, testDSN)
@@ -139,17 +139,17 @@ func TestResolveDSNFallsBackToLegacyEnv(t *testing.T) {
 	}
 }
 
-// TestDisabledDSNShadowsLiveConfig checks the value Main exports as SCOPEWEAVER_PG_DSN
-// when SCOPEWEAVER_TEST_DSN is unset: it must win over a config.json that names the
+// TestDisabledDSNShadowsLiveConfig checks the value Main exports as SCANTOOL_PG_DSN
+// when SCANTOOL_TEST_DSN is unset: it must win over a config.json that names the
 // live database, and connecting to it must fail without reaching any server.
 func TestDisabledDSNShadowsLiveConfig(t *testing.T) {
 	cfg := filepath.Join(t.TempDir(), "config.json")
-	live := `{"database":{"dsn":"postgres://sw_user@127.0.0.1:5432/scopeweaver?sslmode=disable"}}`
+	live := `{"database":{"dsn":"postgres://sw_user@127.0.0.1:5432/scantool?sslmode=disable"}}`
 	if err := os.WriteFile(cfg, []byte(live), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("SCOPEWEAVER_CONFIG", cfg)
-	t.Setenv("SCOPEWEAVER_PG_DSN", disabledDSN)
+	t.Setenv("SCANTOOL_CONFIG", cfg)
+	t.Setenv("SCANTOOL_PG_DSN", disabledDSN)
 	t.Setenv("ARTEX_PG_DSN", "")
 
 	got, _, err := config.PostgresDSN()

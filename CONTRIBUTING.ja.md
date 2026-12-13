@@ -1,7 +1,7 @@
 [English](CONTRIBUTING.md) | [한국어](CONTRIBUTING.ko.md) | [简体中文](CONTRIBUTING.zh-Hans.md) | [繁體中文](CONTRIBUTING.zh-Hant.md) | [日本語](CONTRIBUTING.ja.md) | [Español](CONTRIBUTING.es.md)
 
-<a id="contributing-to-scopeweaver"></a>
-# ScopeWeaver への貢献
+<a id="contributing-to-scantool"></a>
+# ScanTool への貢献
 
 
 バグ修正、上流 ARTEX からのバックポート、依存関係の更新、ドキュメント、テストの貢献を歓迎します。
@@ -24,7 +24,7 @@
 - **変更した動作のテスト。** その変更がなければ失敗するテストを追加・更新してください。
   合格させるために既存の検査を無効化・スキップ・緩和してはいけません。
 - **使い捨てデータベースのみ。** PostgreSQL に書き込むテストでは、
-  `scopeweaver_test_*`（エージェントアダプターの E2E テストは `scopeweaver_adapter_*`）という名前の新しいデータベースを使用してください。
+  `scantool_test_*`（エージェントアダプターの E2E テストは `scantool_adapter_*`）という名前の新しいデータベースを使用してください。
 - **上流の作業を明記する。** ARTEX のバックポートでは、`Upstream-commit: mhtsec/ARTEX@<sha>` と、
   元の作者の `Co-authored-by:` トレーラーを追加し、`docs/PROVENANCE.md` と `docs/ko/PROVENANCE.md` を更新してください。
 - **ライセンス。** 貢献はリポジトリの [AGPL-3.0](LICENSE) ライセンスの下で受け入れます。
@@ -45,27 +45,27 @@
 
 
 # backend database-backed suites (db, server, agent): against a throwaway database
-# that is created and dropped for you. They require SCOPEWEAVER_TEST_DSN and skip (never
+# that is created and dropped for you. They require SCANTOOL_TEST_DSN and skip (never
 # fall back to the live DSN) without it — see docs/VERIFICATION.md.
 make test-db
 
-# backend: every Go package (set SCOPEWEAVER_TEST_DSN to a disposable scopeweaver_test_* database)
-SCOPEWEAVER_TEST_DSN=postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable go test ./... -count=1
+# backend: every Go package (set SCANTOOL_TEST_DSN to a disposable scantool_test_* database)
+SCANTOOL_TEST_DSN=postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable go test ./... -count=1
 
 # frontend
 cd web && npm ci && npm test && npm run build:static
 
-# agent adapter (and its real-backend E2E test against a scopeweaver_adapter_* database)
+# agent adapter (and its real-backend E2E test against a scantool_adapter_* database)
 cd adapters/agent && npm ci && npm test && npm run check
-SCOPEWEAVER_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
+SCANTOOL_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
 ```
 
-`e2e` ワークフローは、すべての PR とマージ後に、実際のバイナリに対する必須のブラウザースモークテストも実行します。実行中のサーバーと新しい `scopeweaver_test_*` データベースに対し、ローカルで実行する方法は次のとおりです（`psql` と、同じチェックアウトからビルドした UI 埋め込みバイナリが必要）:
+`e2e` ワークフローは、すべての PR とマージ後に、実際のバイナリに対する必須のブラウザースモークテストも実行します。実行中のサーバーと新しい `scantool_test_*` データベースに対し、ローカルで実行する方法は次のとおりです（`psql` と、同じチェックアウトからビルドした UI 埋め込みバイナリが必要）:
 
 ```bash
 cd e2e && npm ci && npx playwright install chromium
-SCOPEWEAVER_URL=http://127.0.0.1:8787 SCOPEWEAVER_PG_DSN=postgres://.../scopeweaver_test_e2e \
-  SCOPEWEAVER_BINARY=/absolute/path/to/scopeweaver npm run smoke
+SCANTOOL_URL=http://127.0.0.1:8787 SCANTOOL_PG_DSN=postgres://.../scantool_test_e2e \
+  SCANTOOL_BINARY=/absolute/path/to/scantool npm run smoke
 ```
 
 既存のスモークテストがパスワードを初期化した後、ダッシュボードの回帰テストは、同じテスト DB に対して、そのバイナリの隔離したコピーを空いているループバックポートで開始します。英語・韓国語の従来方式・新方式のトークン積み上げ表示とプロファイルの絞り込みを確認し、サーバーを停止してテストデータを削除します。ダッシュボードの証拠と子サーバーのログは `e2e/e2e-results/dashboard-token-chart/` に保存します。

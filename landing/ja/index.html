@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-<title>ScopeWeaver — 複数エージェントによるセキュリティ研究のセルフホスト型コンソール</title>
-<meta content="ScopeWeaver は、ローカルの隔離されたセキュリティ研究向けに、目標の計画、自律エージェント、資産のスコープ、カバレッジ、記録した検出事項を連携させるセルフホスト型コンソールです。Go バックエンド、埋め込み Next.js、PostgreSQL。AGPL-3.0 ライセンス。" name="description"/>
+<title>ScanTool — 複数エージェントによるセキュリティ研究のセルフホスト型コンソール</title>
+<meta content="ScanTool は、ローカルの隔離されたセキュリティ研究向けに、目標の計画、自律エージェント、資産のスコープ、カバレッジ、記録した検出事項を連携させるセルフホスト型コンソールです。Go バックエンド、埋め込み Next.js、PostgreSQL。AGPL-3.0 ライセンス。" name="description"/>
 <link href="https://cskwork.github.io/scopeweaver/ja/" rel="canonical"/>
 <link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/"/>
 <link rel="alternate" hreflang="ko" href="https://cskwork.github.io/scopeweaver/ko/"/>
@@ -18,8 +18,8 @@
 <link rel="alternate" hreflang="x-default" href="https://cskwork.github.io/scopeweaver/"/>
 <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
 <meta content="website" property="og:type"/>
-<meta content="ScopeWeaver" property="og:site_name"/>
-<meta content="ScopeWeaver — 複数エージェントによるセキュリティ研究のセルフホスト型コンソール" property="og:title"/>
+<meta content="ScanTool" property="og:site_name"/>
+<meta content="ScanTool — 複数エージェントによるセキュリティ研究のセルフホスト型コンソール" property="og:title"/>
 <meta content="ローカルの隔離された研究向けに、目標の計画、自律エージェント、資産のスコープ、カバレッジ、検出事項を 1 つのセルフホスト型コンソールで連携させます。" property="og:description"/>
 <meta content="https://cskwork.github.io/scopeweaver/ja/" property="og:url"/>
 <meta content="https://cskwork.github.io/scopeweaver/assets/img/og-en.jpg" property="og:image"/>
@@ -33,9 +33,9 @@
 <a class="skip-link" href="#main">本文に移動</a>
 <header class="site-header">
 <div class="wrap site-header__inner">
-<a aria-label="ScopeWeaver のホーム" class="brand" href="./">
-<img alt="" height="30" src="../assets/img/scopeweaver.svg" width="30"/>
-          ScopeWeaver
+<a aria-label="ScanTool のホーム" class="brand" href="./">
+<img alt="" height="30" src="../assets/img/scantool.svg" width="30"/>
+          ScanTool
         </a>
 <nav class="primary-nav" aria-label="メインナビゲーション">
           <button
@@ -84,7 +84,7 @@
               <span class="accent">複数エージェントによるセキュリティ探索を</span>を利用します。
             </h1>
 <p class="hero__offer">
-              ScopeWeaver は、目標の計画、自律エージェント、資産のスコープ、カバレッジ、記録した検出事項を、1 つの審査画面で連携させます。自分のマシン上で、ローカルの隔離した実験対象に使う設計です。
+              ScanTool は、目標の計画、自律エージェント、資産のスコープ、カバレッジ、記録した検出事項を、1 つの審査画面で連携させます。自分のマシン上で、ローカルの隔離した実験対象に使う設計です。
             </p>
 <div class="hero__actions">
 <a class="btn btn--primary" href="https://github.com/cskwork/scopeweaver/releases/tag/v0.1.0" rel="noopener noreferrer">
@@ -113,7 +113,7 @@
                 </div>
 <picture>
 <source media="(min-width: 700px)" srcset="../assets/img/en-dashboard-1440.webp" type="image/webp" width="1440" height="1000" />
-<img alt="英語画面で、実行中のタスク、エージェントの活動、カバレッジを示す ScopeWeaver のダッシュボード。" fetchpriority="high" height="1000" src="../assets/img/en-dashboard-960.webp" width="1440"/>
+<img alt="英語画面で、実行中のタスク、エージェントの活動、カバレッジを示す ScanTool のダッシュボード。" fetchpriority="high" height="1000" src="../assets/img/en-dashboard-960.webp" width="1440"/>
 </picture>
 </div>
 <figcaption class="demo">
@@ -129,7 +129,7 @@
 <div class="section__head">
 <h2 id="walk-h">実際の画面で、1 つのタスクの流れを見る</h2>
 <p>
-              ScopeWeaver は、 <em>対象が何か</em> と
+              ScanTool は、 <em>対象が何か</em> と
               <em>どこまでテストしたか</em> を、共有の資産グラフとタスク別の探索グラフという、連携する 2 つのグラフに分けます。画面を選び、各段階の場所を確認してください。
             </p>
 </div>
@@ -253,7 +253,7 @@
 <div class="section__head">
 <h2 id="bridge-h">コーディングエージェントから操作</h2>
 <p>
-              ローカルのアダプターにより、Claude Code、Codex、Pi から、ScopeWeaver 自身の認証付き API を通じて、タスクを作成し、進捗、カバレッジ、検出事項を取得できます。
+              ローカルのアダプターにより、Claude Code、Codex、Pi から、ScanTool 自身の認証付き API を通じて、タスクを作成し、進捗、カバレッジ、検出事項を取得できます。
             </p>
 </div>
 <div class="bridge-wrap"><div class="bridge">
@@ -261,7 +261,7 @@
 <p class="agent-line">
 <strong>操作用のインターフェースです。内部の仕組みはそのまま使います。</strong>
                 内部のプランナー、ワーカー、モデル設定を維持し、コーディングエージェントのサブスクリプションをモデル API キーへ変換しません。読み取りは既定で有効で、タスク作成と一時停止・再開は、次の設定で明示的に有効にします:
-                <code>SCOPEWEAVER_ALLOW_WRITES=true</code>を利用します。
+                <code>SCANTOOL_ALLOW_WRITES=true</code>を利用します。
               </p>
 <div aria-label="コーディングエージェント" class="agent-tabs" role="tablist">
 <button aria-controls="ap-claude" aria-selected="true" class="agent-tab" id="at-claude" role="tab" tabindex="0" type="button">Claude Code</button>
@@ -277,8 +277,8 @@
                       <span class="copy-btn__text">コピー</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Claude Code アダプターコマンド"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Claude Code アダプターコマンド"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
 </div>
 <div aria-labelledby="at-codex" class="agent-panel" hidden="until-found" id="ap-codex" role="tabpanel">
@@ -290,8 +290,8 @@
                       <span class="copy-btn__text">コピー</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Codex アダプターコマンド"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Codex アダプターコマンド"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
 </div>
 <div aria-labelledby="at-pi" class="agent-panel" hidden="until-found" id="ap-pi" role="tabpanel">
@@ -303,7 +303,7 @@
                       <span class="copy-btn__text">コピー</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Pi アダプターコマンド"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scopeweaver/adapters/agent/pi-extension.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Pi アダプターコマンド"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scantool/adapters/agent/pi-extension.js</code></pre>
                 </div>
 </div>
 <ul class="tool-list">
@@ -323,7 +323,7 @@
 <div class="bridge__aside">
 <figure class="shot">
 <div class="phone">
-<img alt="狭い幅のモバイルブラウザーで、タスクの概要を表示する ScopeWeaver。" height="844" loading="lazy" src="../assets/img/en-mobile-390.webp" width="390" decoding="async" />
+<img alt="狭い幅のモバイルブラウザーで、タスクの概要を表示する ScanTool。" height="844" loading="lazy" src="../assets/img/en-mobile-390.webp" width="390" decoding="async" />
 </div>
 <figcaption class="demo">モバイル表示 · 架空のデモデータ。</figcaption>
 </figure>
@@ -338,7 +338,7 @@
 <div class="section__head">
 <h2 id="install-h">ローカルにインストールして実行</h2>
 <p>
-              ScopeWeaver は自分のマシンでセルフホストします。方法を選び、 <code>http://localhost:8787</code> を開いてください。初回は <code>/setup</code> で管理者パスワードを設定します。
+              ScanTool は自分のマシンでセルフホストします。方法を選び、 <code>http://localhost:8787</code> を開いてください。初回は <code>/setup</code> で管理者パスワードを設定します。
             </p>
 </div>
 <div class="paths">
@@ -356,7 +356,7 @@
                     </button>
                   </div>
                   <pre class="code-scroll" tabindex="0" role="region" aria-label="ワンクリックスクリプトのインストールコマンド"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
-<span class="tok-cmd">cd</span> scopeweaver
+<span class="tok-cmd">cd</span> scantool
 <span class="tok-cmd">./install.sh</span></code></pre>
                 </div>
               </div>
@@ -417,7 +417,7 @@
 <div class="wrap">
 <div class="section__head">
 <h2 id="req-h">最初に必要なもの</h2>
-<p>ScopeWeaver はアプリケーションを提供します。データベースとモデルプロバイダーは利用者が用意します。</p>
+<p>ScanTool はアプリケーションを提供します。データベースとモデルプロバイダーは利用者が用意します。</p>
 </div>
 <div class="req-grid">
 <div class="req">
@@ -446,7 +446,7 @@
 <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect height="14" rx="2" width="20" x="2" y="4"></rect><path d="M8 20h8M12 18v2"></path></svg>
                 ローカルの実験対象
               </h3>
-<p>自分が所有するシステムを隔離環境で使用してください。ScopeWeaver はオンラインのテストではなく、ローカルの隔離された研究用です。</p>
+<p>自分が所有するシステムを隔離環境で使用してください。ScanTool はオンラインのテストではなく、ローカルの隔離された研究用です。</p>
 </div>
 </div>
 </div>
@@ -480,7 +480,7 @@
 <div class="aside-card">
 <h3>出典と謝辞</h3>
 <p>
-                  ScopeWeaver は AGPL-3.0 ライセンスのオープンソースソフトウェアです。エージェントの機能は
+                  ScanTool は AGPL-3.0 ライセンスのオープンソースソフトウェアです。エージェントの機能は
                   <a href="https://github.com/Autumn-27/norma" rel="noopener noreferrer">norma</a>
                   SDK、資産の同期は
                   <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener noreferrer">ScopeSentry</a>を利用します。
@@ -498,9 +498,9 @@
 <footer class="site-footer section--deferred">
 <div class="wrap">
 <div class="footer-top">
-<a aria-label="ScopeWeaver のホーム" class="brand" href="./">
-<img alt="" height="30" src="../assets/img/scopeweaver.svg" width="30"/>
-            ScopeWeaver
+<a aria-label="ScanTool のホーム" class="brand" href="./">
+<img alt="" height="30" src="../assets/img/scantool.svg" width="30"/>
+            ScanTool
           </a>
 <nav aria-label="フッター" class="footer-links">
 <a href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">GitHub</a>
@@ -513,7 +513,7 @@
 </div>
 <div class="footer-bottom">
 <p>
-            ScopeWeaver は AGPL-3.0 ライセンスのオープンソースソフトウェアです。ネットワークで提供する変更版は、ソースを公開する必要があります。ローカルの隔離された学習・検証にのみ使用してください。
+            ScanTool は AGPL-3.0 ライセンスのオープンソースソフトウェアです。ネットワークで提供する変更版は、ソースを公開する必要があります。ローカルの隔離された学習・検証にのみ使用してください。
           </p>
 <p>この静的ページは紹介用です。実際のスキャンやチャットのサービスではありません。</p>
 </div>

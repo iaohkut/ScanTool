@@ -12,6 +12,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/cskwork/scopeweaver/internal/envcompat"
 	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"log"
@@ -21,16 +22,16 @@ import (
 	"strings"
 	"time"
 
-	runtimeconfig "github.com/cskwork/scopeweaver/config"
-	"github.com/cskwork/scopeweaver/llmnet"
-	"github.com/cskwork/scopeweaver/llmrec"
-	"github.com/cskwork/scopeweaver/ollama"
-	"github.com/cskwork/scopeweaver/opencodesdk"
 	"github.com/Autumn-27/norma/agentcore"
 	"github.com/Autumn-27/norma/compaction"
 	"github.com/Autumn-27/norma/llm"
 	acperm "github.com/Autumn-27/norma/permission"
 	"github.com/Autumn-27/norma/transcript"
+	runtimeconfig "github.com/cskwork/scopeweaver/config"
+	"github.com/cskwork/scopeweaver/llmnet"
+	"github.com/cskwork/scopeweaver/llmrec"
+	"github.com/cskwork/scopeweaver/ollama"
+	"github.com/cskwork/scopeweaver/opencodesdk"
 )
 
 // Config describes the LLM backend resolved from the environment.
@@ -163,10 +164,10 @@ func compactionConfig(windowTokens int) *compaction.Config {
 
 // FromEnv resolves the LLM provider config:
 //
-//	SCOPEWEAVER_LLM_PROVIDER = anthropic|openai|opencode-go (default: inferred from keys)
-//	SCOPEWEAVER_LLM_MODEL    = model id        (default: per provider)
-//	SCOPEWEAVER_LLM_BASE_URL = endpoint        (optional)
-//	SCOPEWEAVER_LLM_PROXY    = proxy URL        (optional; http/https/socks5)
+//	SCANTOOL_LLM_PROVIDER = anthropic|openai|opencode-go (default: inferred from keys)
+//	SCANTOOL_LLM_MODEL    = model id        (default: per provider)
+//	SCANTOOL_LLM_BASE_URL = endpoint        (optional)
+//	SCANTOOL_LLM_PROXY    = proxy URL        (optional; http/https/socks5)
 //	ANTHROPIC_API_KEY / OPENAI_API_KEY / OPENCODE_API_KEY = credentials
 func FromEnv() (Config, bool) {
 	file := runtimeconfig.ResolveLLM()
@@ -188,7 +189,7 @@ func FromEnv() (Config, bool) {
 	_, explicitKey := runtimeconfig.LLMEnv("API_KEY")
 	if c.APIKey == "" && !explicitKey {
 		if prov == opencodesdk.Format {
-			c.APIKey = os.Getenv("SCOPEWEAVER_OPENCODE_TOKEN")
+			c.APIKey = envcompat.Get("OPENCODE_TOKEN")
 		} else if prov == "opencode-go" {
 			// The wire format resolved to "openai", but the credential is the
 			// OpenCode subscription key — never OPENAI_API_KEY.
@@ -355,7 +356,7 @@ func (c Config) NewProvider() (llm.Provider, error) {
 		if !llmnet.IsLocalEndpoint(c.BaseURL) {
 			return nil, locale.Errorf("llm: API key required for non-local compatible endpoint")
 		}
-		c.APIKey = "scopeweaver-local"
+		c.APIKey = "scantool-local"
 	}
 	lc := llm.Config{
 		Format:     c.Format,
@@ -462,7 +463,7 @@ type quotaAwareTransport struct {
 
 func (t quotaAwareTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	if _, explicit := req.Header["User-Agent"]; !explicit {
-		req.Header.Set("User-Agent", "scopeweaver")
+		req.Header.Set("User-Agent", "scantool")
 	}
 	if t.claude != nil {
 		if err := t.claude.rewrite(req); err != nil {

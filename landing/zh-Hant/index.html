@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>ScopeWeaver — 自行代管的多代理程式安全研究控制台</title>
+    <title>ScanTool — 自行代管的多代理程式安全研究控制台</title>
     <meta
       name="description"
-      content="ScopeWeaver 是自行代管的控制台，協調目標規劃、自主代理程式、資產範圍、覆蓋率與發現記錄，僅供本機隔離安全研究。Go 後端、內嵌 Next.js、PostgreSQL。依 AGPL-3.0 開源授權。"
+      content="ScanTool 是自行代管的控制台，協調目標規劃、自主代理程式、資產範圍、覆蓋率與發現記錄，僅供本機隔離安全研究。Go 後端、內嵌 Next.js、PostgreSQL。依 AGPL-3.0 開源授權。"
     />
     <link rel="canonical" href="https://cskwork.github.io/scopeweaver/zh-Hant/" />
     <link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/" />
@@ -21,10 +21,10 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ScopeWeaver" />
+    <meta property="og:site_name" content="ScanTool" />
     <meta
       property="og:title"
-      content="ScopeWeaver — 自行代管的多代理程式安全研究控制台"
+      content="ScanTool — 自行代管的多代理程式安全研究控制台"
     />
     <meta
       property="og:description"
@@ -50,9 +50,9 @@
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="./" aria-label="ScopeWeaver 首頁">
-          <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
-          ScopeWeaver
+        <a class="brand" href="./" aria-label="ScanTool 首頁">
+          <img src="../assets/img/scantool.svg" alt="" width="30" height="30" />
+          ScanTool
         </a>
 
         <nav class="primary-nav" aria-label="主要導覽">
@@ -112,7 +112,7 @@
           <div class="hero__lede">
             <h1>自行代管的控制台，協調<span class="accent">多代理程式安全探索</span>.
             </h1>
-            <p class="hero__offer">ScopeWeaver 在同一審查介面中協調目標規劃、自主代理程式、資產範圍、覆蓋率與已記錄的發現；在您自己的電腦上執行，僅適用於本機隔離的實驗室目標。</p>
+            <p class="hero__offer">ScanTool 在同一審查介面中協調目標規劃、自主代理程式、資產範圍、覆蓋率與已記錄的發現；在您自己的電腦上執行，僅適用於本機隔離的實驗室目標。</p>
             <div class="hero__actions">
               <a
                 class="btn btn--primary"
@@ -145,7 +145,7 @@
                     src="../assets/img/en-dashboard-960.webp"
                     width="1440"
                     height="1000"
-                    alt="英文介面的 ScopeWeaver 儀表板，顯示執行中任務、代理程式活動與覆蓋率摘要。"
+                    alt="英文介面的 ScanTool 儀表板，顯示執行中任務、代理程式活動與覆蓋率摘要。"
                     fetchpriority="high"
                   />
                 </picture>
@@ -161,7 +161,7 @@
         <div class="wrap">
           <div class="section__head">
             <h2 id="walk-h">透過實際畫面走完一項任務</h2>
-            <p>ScopeWeaver 將<em>目標是什麼</em>與<em>已測試到哪裡</em>分為兩張相連的圖：共用資產圖及各任務的探索圖。選取畫面，即可查看各階段的位置。</p>
+            <p>ScanTool 將<em>目標是什麼</em>與<em>已測試到哪裡</em>分為兩張相連的圖：共用資產圖及各任務的探索圖。選取畫面，即可查看各階段的位置。</p>
           </div>
 
           <div class="walk-wrap"><div class="walk">
@@ -289,13 +289,13 @@
         <div class="wrap">
           <div class="section__head">
             <h2 id="bridge-h">透過程式開發代理程式操作</h2>
-            <p>本機配接器讓 Claude Code、Codex 與 Pi 透過 ScopeWeaver 自身的已驗證 API，建立任務並讀取進度、覆蓋率與發現。</p>
+            <p>本機配接器讓 Claude Code、Codex 與 Pi 透過 ScanTool 自身的已驗證 API，建立任務並讀取進度、覆蓋率與發現。</p>
           </div>
 
           <div class="bridge-wrap"><div class="bridge">
             <div class="bridge__body">
               <p class="agent-line">
-                <strong>這是控制介面，並不取代內部代理程式。</strong>配接器保留 ScopeWeaver 內部規劃器、工作代理程式與模型設定，也不會將程式開發代理程式訂閱轉換為模型 API 金鑰。預設允許讀取；建立任務與暫停／繼續需選擇性啟用 <code>SCOPEWEAVER_ALLOW_WRITES=true</code>.
+                <strong>這是控制介面，並不取代內部代理程式。</strong>配接器保留 ScanTool 內部規劃器、工作代理程式與模型設定，也不會將程式開發代理程式訂閱轉換為模型 API 金鑰。預設允許讀取；建立任務與暫停／繼續需選擇性啟用 <code>SCANTOOL_ALLOW_WRITES=true</code>.
               </p>
 
               <div class="agent-tabs" role="tablist" aria-label="程式開發代理程式">
@@ -313,8 +313,8 @@
                       <span class="copy-btn__text">複製</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Claude Code 配接器指令"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Claude Code 配接器指令"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
@@ -327,8 +327,8 @@
                       <span class="copy-btn__text">複製</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Codex 配接器指令"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Codex 配接器指令"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
@@ -341,7 +341,7 @@
                       <span class="copy-btn__text">複製</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Pi 配接器指令"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scopeweaver/adapters/agent/pi-extension.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Pi 配接器指令"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scantool/adapters/agent/pi-extension.js</code></pre>
                 </div>
               </div>
 
@@ -366,7 +366,7 @@
                     src="../assets/img/en-mobile-390.webp"
                     width="390"
                     height="844"
-                    alt="ScopeWeaver 在行動瀏覽器中執行，以窄版呈現任務概覽。"
+                    alt="ScanTool 在行動瀏覽器中執行，以窄版呈現任務概覽。"
                     loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="demo">行動版檢視 · 虛構示範資料。</figcaption>
@@ -382,7 +382,7 @@
         <div class="wrap install">
           <div class="section__head">
             <h2 id="install-h">安裝並在本機執行</h2>
-            <p>ScopeWeaver 由您自行代管，在您的電腦上執行。選擇安裝方式，然後開啟 <code>http://localhost:8787</code>；首次造訪會進入 <code>/setup</code> 以設定管理員密碼。</p>
+            <p>ScanTool 由您自行代管，在您的電腦上執行。選擇安裝方式，然後開啟 <code>http://localhost:8787</code>；首次造訪會進入 <code>/setup</code> 以設定管理員密碼。</p>
           </div>
 
           <div class="paths">
@@ -400,7 +400,7 @@
                     </button>
                   </div>
                   <pre class="code-scroll" tabindex="0" role="region" aria-label="一鍵安裝指令碼指令"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
-<span class="tok-cmd">cd</span> scopeweaver
+<span class="tok-cmd">cd</span> scantool
 <span class="tok-cmd">./install.sh</span></code></pre>
                 </div>
               </div>
@@ -463,7 +463,7 @@
         <div class="wrap">
           <div class="section__head">
             <h2 id="req-h">事前需求</h2>
-            <p>ScopeWeaver 提供應用程式；資料庫與模型供應商由您準備。</p>
+            <p>ScanTool 提供應用程式；資料庫與模型供應商由您準備。</p>
           </div>
           <div class="req-grid">
             <div class="req">
@@ -486,7 +486,7 @@
             <div class="req">
               <h3>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 20h8M12 18v2" /></svg>本機實驗室目標</h3>
-              <p>僅能用於您擁有且隔離執行的系統。ScopeWeaver 適用於本機隔離研究，禁止線上測試。</p>
+              <p>僅能用於您擁有且隔離執行的系統。ScanTool 適用於本機隔離研究，禁止線上測試。</p>
             </div>
           </div>
         </div>
@@ -519,7 +519,7 @@
 
               <div class="aside-card">
                 <h3>來源與致謝</h3>
-                <p>ScopeWeaver 為依 AGPL-3.0 授權的開源專案。代理程式能力採用 <a href="https://github.com/Autumn-27/norma" rel="noopener noreferrer">norma</a> SDK；資產同步來自 <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener noreferrer">ScopeSentry</a>.
+                <p>ScanTool 為依 AGPL-3.0 授權的開源專案。代理程式能力採用 <a href="https://github.com/Autumn-27/norma" rel="noopener noreferrer">norma</a> SDK；資產同步來自 <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener noreferrer">ScopeSentry</a>.
                 </p>
                 <p class="credits">畫面展示隨附的虛構示範資料，並清楚標示為示範，並非真實目標掃描。標題字型為自行代管的 Schibsted Grotesk 與 JetBrains Mono（SIL Open Font License）。韓文使用讀者系統的韓文字型。</p>
               </div>
@@ -533,9 +533,9 @@
     <footer class="site-footer section--deferred">
       <div class="wrap">
         <div class="footer-top">
-          <a class="brand" href="./" aria-label="ScopeWeaver 首頁">
-            <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
-            ScopeWeaver
+          <a class="brand" href="./" aria-label="ScanTool 首頁">
+            <img src="../assets/img/scantool.svg" alt="" width="30" height="30" />
+            ScanTool
           </a>
           <nav class="footer-links" aria-label="頁尾">
             <a href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">GitHub</a>
@@ -547,7 +547,7 @@
           </nav>
         </div>
         <div class="footer-bottom">
-          <p>ScopeWeaver 依 AGPL-3.0 開源授權。透過網路代管的修改版本必須公開原始碼。僅限本機隔離學習與驗證。</p>
+          <p>ScanTool 依 AGPL-3.0 開源授權。透過網路代管的修改版本必須公開原始碼。僅限本機隔離學習與驗證。</p>
           <p>本靜態頁面僅供介紹，不提供即時掃描或對話服務。</p>
         </div>
       </div>

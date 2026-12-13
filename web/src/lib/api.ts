@@ -114,7 +114,11 @@ import type {
 
 function getToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("scopeweaver_token") ?? localStorage.getItem("artex_token");
+  return (
+    localStorage.getItem("scantool_token") ??
+    localStorage.getItem("scopeweaver_token") ??
+    localStorage.getItem("artex_token")
+  );
 }
 
 export class HTTPError extends Error { constructor(message:string,readonly status:number){super(message);this.name="HTTPError";} }
@@ -132,8 +136,10 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
   });
   if (r.status === 401) {
     if (typeof window !== "undefined") {
+      localStorage.removeItem("scantool_token");
       localStorage.removeItem("scopeweaver_token");
       localStorage.removeItem("artex_token");
+      document.cookie = "scantool_token=; path=/; max-age=0";
       document.cookie = "scopeweaver_token=; path=/; max-age=0";
       document.cookie = "artex_token=; path=/; max-age=0";
       window.location.href = "/login";

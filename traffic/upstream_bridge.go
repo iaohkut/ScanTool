@@ -85,7 +85,7 @@ func (b *upstreamBridge) Close() error {
 func (b *upstreamBridge) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	got := r.Header.Get("Proxy-Authorization")
 	if subtle.ConstantTimeCompare([]byte(got), []byte(b.authHdr)) != 1 {
-		w.Header().Set("Proxy-Authenticate", `Basic realm="scopeweaver-internal"`)
+		w.Header().Set("Proxy-Authenticate", `Basic realm="scantool-internal"`)
 		http.Error(w, "Proxy Authentication Required", http.StatusProxyAuthRequired)
 		return
 	}

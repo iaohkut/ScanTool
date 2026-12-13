@@ -38,7 +38,7 @@ func TestPlannerTriggerEvidenceFirstRequest(t *testing.T) {
 			}
 			defer d.Close()
 			var databaseName string
-			if err := d.QueryRow("SELECT current_database()").Scan(&databaseName); err != nil || !strings.HasPrefix(databaseName, "scopeweaver_test_") {
+			if err := d.QueryRow("SELECT current_database()").Scan(&databaseName); err != nil || !strings.HasPrefix(databaseName, "scantool_test_") {
 				t.Fatalf("disposable database identity rejected: name=%q err=%v", databaseName, err)
 			}
 			row, err := d.CreateTask("R23 independent controlled evidence oracle", "Prove the single stored synthetic finding using full recorded observations", nil, 0, 600)

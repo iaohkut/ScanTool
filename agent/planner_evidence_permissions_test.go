@@ -39,7 +39,7 @@ func TestPlannerResolvedEvidenceBoundary(t *testing.T) {
 			}
 			defer d.Close()
 			var dbname string
-			if err := d.QueryRow("SELECT current_database()").Scan(&dbname); err != nil || !strings.HasPrefix(dbname, "scopeweaver_test_") {
+			if err := d.QueryRow("SELECT current_database()").Scan(&dbname); err != nil || !strings.HasPrefix(dbname, "scantool_test_") {
 				t.Fatal("not an owned disposable database")
 			}
 			row, err := d.CreateTask("R23 resolved boundary fixture", "Assess only actual permitted evidence; no automatic proof", nil, 0, 600)

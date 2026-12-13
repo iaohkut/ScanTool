@@ -2,11 +2,13 @@
 
 English · [한국어](ko/PROVENANCE.md) · [简体中文](zh-Hans/PROVENANCE.md) · [繁體中文](zh-Hant/PROVENANCE.md) · [日本語](ja/PROVENANCE.md) · [Español](es/PROVENANCE.md)
 
+> **Renamed to ScanTool.** The product name changed from ScopeWeaver to ScanTool; see [Upgrading from ScopeWeaver](../README.md#upgrading-from-scopeweaver). The entries below keep the name in use on their dates. The GitHub repository, container-image path and Go module path are unchanged, and the `SCOPEWEAVER_*` and `ARTEX_*` environment names remain supported.
+
 ScopeWeaver is a standalone derivative of [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX), based on commit `160fe13`. It is maintained separately at [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver), without a GitHub fork-network relationship.
 
 The ScopeWeaver modifications dated **2026-10-02** cover the product name, English-default/Korean-selectable interface and messages, documentation and bundled agent guidance, setup/build/start/update/password-reset prompts, report and agent language handling, and distribution naming. The executable is `scopeweaver` (`scopeweaver.exe` on Windows); archive names follow `scopeweaver-<version>-<os>-<arch>.zip`. Docker Compose builds the checked-out source locally. The configured release workflow targets this repository and GHCR.
 
-The original `LICENSE` is retained unchanged. Original authorship, contributor acknowledgments and upstream changelog history remain attributed to ARTEX. The Go module is `github.com/cskwork/scopeweaver`, the source entry point is `./cmd/scopeweaver`, and `SCOPEWEAVER_*` configuration variables are primary; legacy `ARTEX_*` environment variable fallbacks, `artex` database defaults, and the `ARTEX` login username remain for upgrade compatibility.
+The original `LICENSE` is retained unchanged. Original authorship, contributor acknowledgments and upstream changelog history remain attributed to ARTEX. The Go module is `github.com/cskwork/scopeweaver`, the source entry point is `./cmd/scantool`, and `SCOPEWEAVER_*` configuration variables are primary; legacy `ARTEX_*` environment variable fallbacks, `artex` database defaults, and the `ARTEX` login username remain for upgrade compatibility.
 
 This modification date is not a release tag. It does not assert that binary releases or container images have been published. Historical validation documents under `sidequestion/` describe upstream runs; they are not new ScopeWeaver verification receipts. Translated historical JSON preserves technical identifiers and measurements while labeling translated narrative.
 
@@ -39,7 +41,7 @@ increasing, and distinguish output-length errors from context overflow. Raw
 history and archives remain intact; irreducible views still fail explicitly.
 The stale small-window limitation test becomes a positive consolidation test.
 
-`third_party/norma/README.scopeweaver.md` lists all ten modified upstream files
+`third_party/norma/README.scantool.md` lists all ten modified upstream files
 and four additions. Each modified upstream file carries a prominent modification
 notice. Other upstream files, the original license and module metadata are
 unchanged. Exported signatures and serialized formats are unchanged; the listed

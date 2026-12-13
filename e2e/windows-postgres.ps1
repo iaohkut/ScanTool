@@ -10,10 +10,10 @@ $scratch = Join-Path $repo ".windows-postgres-$runID"
 $package = Join-Path $scratch 'package'
 $work = Join-Path $scratch 'work'
 $cluster = Join-Path $scratch 'postgres'
-$evidence = Join-Path $env:RUNNER_TEMP 'scopeweaver-windows-postgres'
+$evidence = Join-Path $env:RUNNER_TEMP 'scantool-windows-postgres'
 $password = "synthetic_$runID"
 $dbUser = "sw_$runID"
-$database = "scopeweaver_test_$runID"
+$database = "scantool_test_$runID"
 $children = [System.Collections.Generic.List[object]]::new()
 $logs = [System.Text.StringBuilder]::new()
 $clusterStarted = $false
@@ -29,7 +29,7 @@ function Start-Probe([string]$File, [string[]]$Arguments, [string]$Directory, [h
     $info.RedirectStandardOutput = $true
     $info.RedirectStandardError = $true
     foreach ($key in @($info.Environment.Keys)) {
-        if ($key -match '^(ARTEX_|SCOPEWEAVER_|PG)') { [void]$info.Environment.Remove($key) }
+        if ($key -match '^(ARTEX_|SCANTOOL_|PG)') { [void]$info.Environment.Remove($key) }
     }
     # An inherited pgpass must never rescue the missing-password case.
     $info.Environment['PGPASSFILE'] = Join-Path $scratch 'empty-pgpass'
@@ -85,8 +85,8 @@ function Start-App([int]$Port, [string]$Credential) {
     $configPath = Join-Path $scratch 'config.json'
     $config | ConvertTo-Json -Depth 10 | Set-Content $configPath -Encoding utf8NoBOM
     return Start-Probe $binary @('-addr', "127.0.0.1:$httpPort", '-data', (Join-Path $scratch 'data'), '-proxy=') $work @{
-        SCOPEWEAVER_CONFIG = $configPath
-        SCOPEWEAVER_LANGUAGE = 'en'
+        SCANTOOL_CONFIG = $configPath
+        SCANTOOL_LANGUAGE = 'en'
     }
 }
 
@@ -107,8 +107,8 @@ try {
     if (-not $pgBin) { throw 'Runner-installed PostgreSQL 17 tools are required; no install or service fallback is permitted.' }
     Write-Host "Using native $version"
     $pgCtl = Join-Path $pgBin 'pg_ctl.exe'
-    $binary = Join-Path $package 'scopeweaver.exe'
-    [void](Invoke-Checked 'go' @('build', '-tags', 'embedui', '-o', $binary, './cmd/scopeweaver') @{} 180000)
+    $binary = Join-Path $package 'scantool.exe'
+    [void](Invoke-Checked 'go' @('build', '-tags', 'embedui', '-o', $binary, './cmd/scantool') @{} 180000)
     $passwordFile = Join-Path $scratch 'init-password'
     Set-Content $passwordFile $password -Encoding ascii
     [void](Invoke-Checked (Join-Path $pgBin 'initdb.exe') @('-D', $cluster, '--username', $dbUser, '--pwfile', $passwordFile, '--auth=scram-sha-256', '--encoding=UTF8', '--no-locale', '--no-instructions'))

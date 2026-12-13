@@ -2,7 +2,7 @@
 
 [English](../llm-providers.md) · 한국어 · [简体中文](../zh-Hans/llm-providers.md) · [繁體中文](../zh-Hant/llm-providers.md) · [日本語](../ja/llm-providers.md) · [Español](../es/llm-providers.md)
 
-ScopeWeaver의 기존 네 가지 프로필 형식은 **Anthropic**, **OpenAI Chat Completions**, **OpenAI Responses**, 기본 **Ollama**입니다. 모든 형식에서 사용자 지정 기본 URL, 프록시, 세션 헤더, 재시도, 속도 제한, 동시 요청 설정을 그대로 사용할 수 있으므로 클라우드 제공자, 게이트웨이, 직접 운영하는 OpenAI 호환 서버도 이전처럼 동작합니다. Ollama는 선택 사항이며 클라우드 제공자는 기본적으로 계속 호환됩니다.
+ScanTool의 기존 네 가지 프로필 형식은 **Anthropic**, **OpenAI Chat Completions**, **OpenAI Responses**, 기본 **Ollama**입니다. 모든 형식에서 사용자 지정 기본 URL, 프록시, 세션 헤더, 재시도, 속도 제한, 동시 요청 설정을 그대로 사용할 수 있으므로 클라우드 제공자, 게이트웨이, 직접 운영하는 OpenAI 호환 서버도 이전처럼 동작합니다. Ollama는 선택 사항이며 클라우드 제공자는 기본적으로 계속 호환됩니다.
 
 선택형 **OpenCode SDK 브리지**는 별도 자격 증명과 아래의 제약을 사용하는 프로필 형식을 추가합니다. 기존 API나 OpenCode Go 게이트웨이 경로를 대체하지 않습니다.
 
@@ -14,7 +14,7 @@ ScopeWeaver의 기존 네 가지 프로필 형식은 **Anthropic**, **OpenAI Cha
 
 API 키를 입력하지 않은 템플릿 화면이며 실제 제공자 연결 결과가 아닙니다.
 
-**LLM → 새로 만들기 → 설정 템플릿**을 여세요. API 과금에는 **일반 API(권장)**를 선택합니다. **Coding Plan(참고용)**은 ScopeWeaver 사용에 대해 Z.ai의 허가를 받은 경우에만 사용하세요.
+**LLM → 새로 만들기 → 설정 템플릿**을 여세요. API 과금에는 **일반 API(권장)**를 선택합니다. **Coding Plan(참고용)**은 ScanTool 사용에 대해 Z.ai의 허가를 받은 경우에만 사용하세요.
 
 | 항목 | 일반 API | Coding Plan 참고용 |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ API 키를 입력하지 않은 템플릿 화면이며 실제 제공자 연결 �
 
 GLM-5.3은 텍스트 입력과 100만 토큰의 문맥 창을 지원하며 추론을 항상 켜야 합니다. 지원 강도는 `low`, `high`, `max`이며 템플릿은 `low`를 사용합니다. 작은 작업에서 `low`는 같은 결과를 내면서 `max`의 절반 미만 토큰을 썼습니다([측정 결과](#측정-결과glm-대리-측정)). 어려운 작업에는 강도를 올리세요. 모델 이름은 수정할 수 있으므로 다른 모델을 선택하면 추론과 문맥 설정도 확인하세요. [공식 GLM-5.3 안내](https://docs.z.ai/guides/llm/glm-5.3)를 참고하세요.
 
-**Coding Plan 지원 범위:** Z.ai는 공식 지원 도구로 사용을 제한하며 ScopeWeaver는 목록에 없습니다. 엔드포인트 템플릿이 사용 허가나 공식 지원을 의미하지는 않습니다. 여기서 사용하려면 먼저 Z.ai의 허가를 받으세요. [도구 연동 안내](https://docs.z.ai/devpack/tool/others)와 [이용 정책](https://docs.z.ai/devpack/usage-policy)을 확인하세요. ScopeWeaver는 지원 도구로 위장하거나 과금 엔드포인트를 자동으로 바꾸지 않습니다.
+**Coding Plan 지원 범위:** Z.ai는 공식 지원 도구로 사용을 제한하며 ScanTool는 목록에 없습니다. 엔드포인트 템플릿이 사용 허가나 공식 지원을 의미하지는 않습니다. 여기서 사용하려면 먼저 Z.ai의 허가를 받으세요. [도구 연동 안내](https://docs.z.ai/devpack/tool/others)와 [이용 정책](https://docs.z.ai/devpack/usage-policy)을 확인하세요. ScanTool는 지원 도구로 위장하거나 과금 엔드포인트를 자동으로 바꾸지 않습니다.
 
 프로필 이름과 본인의 API 키를 입력하세요. 템플릿을 적용해도 기존에 입력한 이름, 키, 프록시, 세션 헤더 및 관련 없는 설정은 유지합니다. 준비되면 저장하고, 새 프로필은 별도로 활성화하세요. 기존 **연결 테스트**와 **모델 불러오기** 버튼을 클릭하면 실제 제공자 요청이 발생합니다. 이번 변경에서는 실제 제공자 테스트를 수행하지 않았습니다.
 
@@ -40,9 +40,9 @@ GLM-5.3은 텍스트 입력과 100만 토큰의 문맥 창을 지원하며 추�
 
 ## OpenCode SDK 브리지
 
-같은 `opencode-sdk` 프로필 형식으로 고정된 두 런타임을 연결하는 별도 백엔드입니다. 호스트 도구 실행과 승인 검사는 ScopeWeaver의 기존 Norma 런타임이 계속 관리합니다.
+같은 `opencode-sdk` 프로필 형식으로 고정된 두 런타임을 연결하는 별도 백엔드입니다. 호스트 도구 실행과 승인 검사는 ScanTool의 기존 Norma 런타임이 계속 관리합니다.
 
-| `SCOPEWEAVER_OPENCODE_RUNTIME` | 고정 런타임 | 지원하는 입력 범위 |
+| `SCANTOOL_OPENCODE_RUNTIME` | 고정 런타임 | 지원하는 입력 범위 |
 | --- | --- | --- |
 | `native`(기본값) | 공식 CLI·`@opencode/client` 2.3.0 | 응답과 호스트 기록에서 64비트 정수를 포함한 도구 인자의 원본 JSON을 보존합니다. 원본 도구 인자 밖의 안전하지 않은 숫자는 거부합니다. |
 | `legacy` | SDK·CLI 1.19.4 | 구조가 유효하고 안전하게 표현할 수 있는 JSON 기록과 JavaScript 안전 정수를 허용합니다(절댓값 9,007,199,254,740,991 이하). 무해한 공백이나 같은 값을 나타내는 HTML·Unicode 이스케이프는 정규화될 수 있으며 원본 표기 바이트는 보존하지 않습니다. 안전하지 않은 정수와 불투명하거나 서명된 사고 기록은 명시적으로 거부합니다. 도구 인자 원본을 손실 없이 보존해야 하면 `native`를 사용하세요. |
@@ -51,27 +51,27 @@ GLM-5.3은 텍스트 입력과 100만 토큰의 문맥 창을 지원하며 추�
 
 `legacy`의 사용자 지정 제공자는 어댑터 안내의 명시적인 OpenAI 호환 매핑을 사용합니다. 필요한 POSIX 프로세스 트리 정리 경계가 구현되지 않아 **두 런타임 모두 Windows에서 지원하지 않습니다.** 로컬 런타임 검증 범위는 **macOS arm64**입니다. CI는 **Linux x64**에서 실제 런타임 테스트를 실행하며, 그 밖의 플랫폼을 검증했다고 주장하지 않습니다. 테스트하지 않은 SDK 버전은 별도 검증이 필요합니다.
 
-[어댑터 설정 안내](../../adapters/opencode-sdk/README.ko.md)에 따라 Bun 브리지를 실행하세요. 브리지는 자체 제공자 설정을 사용하며, 사용자가 저장한 OpenCode 또는 클라우드 제공자 자격 증명을 가져오지 않습니다. 브리지에 별도의 `SCOPEWEAVER_OPENCODE_TOKEN`을 설정한 뒤(공백 없는 32자 이상), **LLM → 새로 만들기 → 설정 템플릿 → OpenCode SDK · 브리지**를 선택하세요.
+[어댑터 설정 안내](../../adapters/opencode-sdk/README.ko.md)에 따라 Bun 브리지를 실행하세요. 브리지는 자체 제공자 설정을 사용하며, 사용자가 저장한 OpenCode 또는 클라우드 제공자 자격 증명을 가져오지 않습니다. 브리지에 별도의 `SCANTOOL_OPENCODE_TOKEN`을 설정한 뒤(공백 없는 32자 이상), **LLM → 새로 만들기 → 설정 템플릿 → OpenCode SDK · 브리지**를 선택하세요.
 
 검증한 **Bun 1.3.14**를 사용하세요. 이후 Bun 버전은 아직 검증하지 않았습니다. 저장소 루트에서 실행하세요.
 
 ```bash
 cd adapters/opencode-sdk
 bun install --frozen-lockfile --ignore-scripts
-export SCOPEWEAVER_OPENCODE_TOKEN="$(openssl rand -hex 32)"
+export SCANTOOL_OPENCODE_TOKEN="$(openssl rand -hex 32)"
 bun run start
 ```
 
-생성한 토큰은 프로필의 **브리지 토큰** 필드에도 입력해야 합니다. 기본 런타임은 `native`(SDK 2.3.0)입니다. SDK 1.19.4를 선택하려면 브리지 실행 전에 `SCOPEWEAVER_OPENCODE_RUNTIME=legacy`를 설정하세요. 기본 수신 주소는 `127.0.0.1:4097`입니다. 제공자를 직접 설정하려면 전용 JSON 파일을 `SCOPEWEAVER_OPENCODE_PROVIDER_CONFIG`로 지정하세요. 사용자 인증 파일을 지정하지 말고 어댑터 안내의 스키마를 따르세요.
+생성한 토큰은 프로필의 **브리지 토큰** 필드에도 입력해야 합니다. 기본 런타임은 `native`(SDK 2.3.0)입니다. SDK 1.19.4를 선택하려면 브리지 실행 전에 `SCANTOOL_OPENCODE_RUNTIME=legacy`를 설정하세요. 기본 수신 주소는 `127.0.0.1:4097`입니다. 제공자를 직접 설정하려면 전용 JSON 파일을 `SCANTOOL_OPENCODE_PROVIDER_CONFIG`로 지정하세요. 사용자 인증 파일을 지정하지 말고 어댑터 안내의 스키마를 따르세요.
 
-`SCOPEWEAVER_OPENCODE_TIMEOUT_MS`는 0~86,400,000ms를 받습니다. 기본값 `0`에서는 호스트의 취소가 실행 시간을 제어합니다. 요청 본문은 **16 MiB**로 제한하며 초과 입력은 오류로 알립니다. 나머지 출력·정리 한도는 어댑터 안내를 참고하세요.
+`SCANTOOL_OPENCODE_TIMEOUT_MS`는 0~86,400,000ms를 받습니다. 기본값 `0`에서는 호스트의 취소가 실행 시간을 제어합니다. 요청 본문은 **16 MiB**로 제한하며 초과 입력은 오류로 알립니다. 나머지 출력·정리 한도는 어댑터 안내를 참고하세요.
 
 | 필드 | 값 |
 | --- | --- |
 | 형식 | `opencode-sdk` |
 | 브리지 URL | `http://127.0.0.1:4097` |
 | 모델 | **모델 불러오기**로 선택하거나 직접 입력하는 `providerID/modelID` |
-| 브리지 토큰 | 클라우드 API 키가 아닌 브리지의 `SCOPEWEAVER_OPENCODE_TOKEN` |
+| 브리지 토큰 | 클라우드 API 키가 아닌 브리지의 `SCANTOOL_OPENCODE_TOKEN` |
 | 스트리밍 | 켜짐, 선택한 고정 런타임의 스트리밍 |
 | 추론 / 추론 강도 | 템플릿에서는 생략, 선택한 모델이 지원하는 값만 설정 |
 | 출력 한도 | `0`은 기존 호스트 호출 경로의 기본값을 사용하며, 브리지가 네이티브 모델에 선언된 출력 한도 이내로 제한 |
@@ -83,7 +83,7 @@ bun run start
 
 수정할 때 토큰을 비우면 같은 SDK 엔드포인트에 저장된 값만 유지합니다. URL을 수정하면 입력한 토큰을 지웁니다. 엔드포인트나 형식을 바꾼 뒤 토큰을 비우면 저장된 자격 증명을 재사용하지 않습니다. `localhost`, `127.0.0.1`, `::1` 같은 호스트 별칭은 서로 다른 토큰 범위입니다. 모델 ID와 출력 한도는 현재 네이티브 모델의 메타데이터를 따릅니다. 추론 설정은 모델·제공자의 지원 여부에 따라 제공자에서 실패할 수 있으며, 오류는 명시적으로 알립니다.
 
-**네트워크와 계정 제약:** 루프백 전용 브리지는 ScopeWeaver와 같은 네트워크 네임스페이스에서 실행하세요. Docker 안의 localhost는 해당 컨테이너를 가리킵니다. 하위 제공자는 클라우드 서비스일 수 있습니다. 따라서 SDK 프로필은 **로컬 전용 LLM** 모드에서 거부됩니다. 브리지 프록시는 지원하지 않으며, 하위 제공자의 연결은 브리지에서 구성하세요. 무료 모델 ID는 현재 이용 가능하다는 뜻일 뿐 구독 사용 권한, 영구 제공, 무제한 이용을 보장하지 않습니다. 제공자의 약관과 현재 한도를 확인하세요. 브리지는 유료 대체 모델을 선택하거나 사용자 계정을 가져오지 않으며, 호스트에 설정한 장애 조치 정책은 별도로 유지됩니다. 기존 API와 OpenCode Go 프로필은 별도로 유지됩니다.
+**네트워크와 계정 제약:** 루프백 전용 브리지는 ScanTool와 같은 네트워크 네임스페이스에서 실행하세요. Docker 안의 localhost는 해당 컨테이너를 가리킵니다. 하위 제공자는 클라우드 서비스일 수 있습니다. 따라서 SDK 프로필은 **로컬 전용 LLM** 모드에서 거부됩니다. 브리지 프록시는 지원하지 않으며, 하위 제공자의 연결은 브리지에서 구성하세요. 무료 모델 ID는 현재 이용 가능하다는 뜻일 뿐 구독 사용 권한, 영구 제공, 무제한 이용을 보장하지 않습니다. 제공자의 약관과 현재 한도를 확인하세요. 브리지는 유료 대체 모델을 선택하거나 사용자 계정을 가져오지 않으며, 호스트에 설정한 장애 조치 정책은 별도로 유지됩니다. 기존 API와 OpenCode Go 프로필은 별도로 유지됩니다.
 
 **다운그레이드 준비:** 이 변경은 프로필 형식의 데이터베이스 `CHECK` 제약에 `opencode-sdk`를 추가합니다. SDK 프로필이 남아 있으면 이전 바이너리는 시작할 수 없습니다. 다운그레이드 전에 데이터베이스를 백업하고 현재 버전에서 이전 버전이 지원하는 프로필 형식으로 변환하거나 SDK 프로필을 제거할 준비를 하세요. 검증은 임시 데이터베이스에서 수행했으며 여기서 실제 운영 데이터베이스를 마이그레이션하지 않았습니다.
 
@@ -102,19 +102,19 @@ bun run start
 | 출력 한도 | `16384`, `max_tokens`로 전송 |
 | 세션 헤더 | `x-opencode-session`(게이트웨이 필수, 템플릿이 채움) |
 
-게이트웨이는 OpenAI 호환입니다. opencode 1.18.5의 제공자 정의(`opencode-go`)는 `https://opencode.ai/zen/go/v1`의 `@ai-sdk/openai-compatible`과 `OPENCODE_API_KEY` 환경 키를 사용합니다(2026-10-20 확인). GLM 계열 모델은 강도 `low`, `high`, `max`를 받으며, 이 템플릿은 운영자의 요청에 따라 의도적으로 `max`를 채우므로 추론 토큰 사용량이 가장 큽니다. **모델 불러오기**는 게이트웨이의 모델 목록을 읽으며, 모델 필드는 `qwen3.7-plus` 같은 다른 ID로 수정할 수 있습니다. 모든 요청에는 `x-opencode-session` 헤더가 필요하고(없으면 `400 MissingSessionID`) 템플릿이 프로필의 **세션 헤더** 필드에 이 이름을 채우며, 값으로는 ScopeWeaver 자체 세션 ID를 보냅니다.
+게이트웨이는 OpenAI 호환입니다. opencode 1.18.5의 제공자 정의(`opencode-go`)는 `https://opencode.ai/zen/go/v1`의 `@ai-sdk/openai-compatible`과 `OPENCODE_API_KEY` 환경 키를 사용합니다(2026-10-20 확인). GLM 계열 모델은 강도 `low`, `high`, `max`를 받으며, 이 템플릿은 운영자의 요청에 따라 의도적으로 `max`를 채우므로 추론 토큰 사용량이 가장 큽니다. **모델 불러오기**는 게이트웨이의 모델 목록을 읽으며, 모델 필드는 `qwen3.7-plus` 같은 다른 ID로 수정할 수 있습니다. 모든 요청에는 `x-opencode-session` 헤더가 필요하고(없으면 `400 MissingSessionID`) 템플릿이 프로필의 **세션 헤더** 필드에 이 이름을 채우며, 값으로는 ScanTool 자체 세션 ID를 보냅니다.
 
-**자격 증명과 약관:** 키는 opencode 구독에 속하며 opencode가 자체 인증 파일에 저장합니다. ScopeWeaver는 이 파일을 읽지 않습니다. 키를 프로필에 직접 붙여넣거나 `OPENCODE_API_KEY`를 설정하세요. 키는 opencode 구독 약관의 적용을 받으므로 다른 도구에서 사용해도 되는지 먼저 확인하세요. Z.ai Coding Plan 범위와 마찬가지로, 여기의 템플릿은 사용 허가를 의미하지 않습니다.
+**자격 증명과 약관:** 키는 opencode 구독에 속하며 opencode가 자체 인증 파일에 저장합니다. ScanTool는 이 파일을 읽지 않습니다. 키를 프로필에 직접 붙여넣거나 `OPENCODE_API_KEY`를 설정하세요. 키는 opencode 구독 약관의 적용을 받으므로 다른 도구에서 사용해도 되는지 먼저 확인하세요. Z.ai Coding Plan 범위와 마찬가지로, 여기의 템플릿은 사용 허가를 의미하지 않습니다.
 
 환경 설정:
 
 ```bash
-SCOPEWEAVER_LLM_PROVIDER=opencode-go
-SCOPEWEAVER_LLM_MODEL=glm-5.3-flash
-# 키: 일반 키가 없으면 OPENCODE_API_KEY를 사용하며, SCOPEWEAVER_LLM_API_KEY가 우선합니다.
+SCANTOOL_LLM_PROVIDER=opencode-go
+SCANTOOL_LLM_MODEL=glm-5.3-flash
+# 키: 일반 키가 없으면 OPENCODE_API_KEY를 사용하며, SCANTOOL_LLM_API_KEY가 우선합니다.
 ```
 
-`SCOPEWEAVER_LLM_PROVIDER=opencode-go`는 OpenAI Chat Completions 와이어 형식으로 해석되며, 기본 URL과 모델이 비어 있으면 위 표의 기본값을 사용합니다.
+`SCANTOOL_LLM_PROVIDER=opencode-go`는 OpenAI Chat Completions 와이어 형식으로 해석되며, 기본 URL과 모델이 비어 있으면 위 표의 기본값을 사용합니다.
 
 ## Cheaper Inference(OpenAI 호환 게이트웨이)
 
@@ -164,7 +164,7 @@ Cheaper Inference는 OpenAI 호환 LLM 게이트웨이이며, API 키 하나로 
 아래 규칙은 공식 호스트(`https://api.anthropic.com` 또는 빈 기본 URL)에서 `claude-…-5-5` 형태(날짜 스냅숏 `claude-…-5-5-YYYYMMDD` 포함)의 모델 ID에만 적용합니다.
 
 - 추론을 비워 두면(**생략**) 이제 `thinking: {type: adaptive, display: summarized}`를 보냅니다. 새 **적응형** 옵션도 같은 값을 보내고, **켜기**(`enabled`)에도 `display: summarized`를 붙입니다.
-- 도구 반복에서는 추론 블록을 해당 도구 호출과 함께 다시 보냅니다. 텍스트가 빈 블록과 `redacted_thinking` 블록도 포함합니다. ScopeWeaver는 제공자마다 최근 도구 호출 128개(최대 4MiB)의 블록을 메모리에 둡니다. 요약 텍스트가 있는 블록은 세션 기록에도 저장되지만, 빈 블록과 `redacted_thinking` 블록은 도구 반복 도중 재시작하면 사라집니다.
+- 도구 반복에서는 추론 블록을 해당 도구 호출과 함께 다시 보냅니다. 텍스트가 빈 블록과 `redacted_thinking` 블록도 포함합니다. ScanTool는 제공자마다 최근 도구 호출 128개(최대 4MiB)의 블록을 메모리에 둡니다. 요약 텍스트가 있는 블록은 세션 기록에도 저장되지만, 빈 블록과 `redacted_thinking` 블록은 도구 반복 도중 재시작하면 사라집니다.
 - 요약 호출과 승인 판정 호출은 더 이상 `temperature`를 보내지 않습니다. 또 Sonnet, Opus, 강도 `xhigh`·`max`의 Haiku는 `disabled`를 거부하므로 이 호출의 `disabled` 추론을 빼고 프로필의 추론 설정을 씁니다.
 - 프로필을 **끄기**(`disabled`)로 두면 에이전트 턴은 여전히 `disabled`를 보냅니다. 그래서 Sonnet과 Opus 5.5에는 **생략** 또는 **적응형**이 필요합니다.
 - 제3자 Anthropic 호환 엔드포인트(DeepSeek, Kimi, Z.ai)와 다른 모델 ID는 바뀌지 않았습니다. 빈 추론은 여전히 생략합니다.
@@ -181,7 +181,7 @@ Cheaper Inference는 OpenAI 호환 LLM 게이트웨이이며, API 키 하나로 
 
 - 기준 대비 절약형: 중앙값 기준 입력 + 출력 토큰 54%, 크레딧 65% 감소. 절약형의 모든 실행이 가장 저렴한 기준 실행보다 적었습니다. 가장 큰 단일 호출도 입력 13,287, 출력 3,829 토큰이어서 200K 창이나 출력 한도에 닿지 않았습니다. 즉 이번 절감은 강도 `low`에서 나왔습니다. 출력 한도와 문맥 창은 큰 작업의 상한이며 측정하지 않았습니다. 실행 간 편차: 가장 큰 실행/가장 작은 실행이 기준 1.25배, 절약형 1.10배.
 - 레인별 비중: 기준 크레딧: 워커 29.6%, 플래너 29.3%, 보고서 작성자 29.1%, 목표 설정 12.0%. 절약형 크레딧: 보고서 작성자 38.8%, 플래너 34.1%, 워커 20.2%, 목표 설정 6.9%. 압축이 일어나지 않아 세션 요약 호출은 없었고, 판정기와 웹 검색은 꺼져 있었습니다.
-- 입력 중 캐시 비중: 기준 85.2%, 절약형 92.3%. 추론 비중: 추론을 포함한 출력이 기준 크레딧의 39.3%, 절약형 크레딧의 23.4%였습니다. 이 측정 당시 ScopeWeaver는 추론 토큰을 따로 기록하지 않았습니다.
+- 입력 중 캐시 비중: 기준 85.2%, 절약형 92.3%. 추론 비중: 추론을 포함한 출력이 기준 크레딧의 39.3%, 절약형 크레딧의 23.4%였습니다. 이 측정 당시 ScanTool는 추론 토큰을 따로 기록하지 않았습니다.
 
 GLM-5.3은 항상 추론하므로 이 측정으로는 추론을 끈 효과를 알 수 없습니다.
 
@@ -219,7 +219,7 @@ GLM-5.3은 항상 추론하므로 이 측정으로는 추론을 끈 효과를 �
 
 **프롬프트 캐시:**
 
-- Claude: ScopeWeaver는 이제 플래너, 워커, 메인 에이전트, 채팅 세션(보고서 작성자 포함)에서 시스템 프롬프트와 그 앞의 도구 스키마를 항상 캐시 대상으로 표시합니다. 시스템 프롬프트가 있고 경계가 없는 나머지 Anthropic 형식 요청도 이제 시스템 프롬프트 전체를 표시합니다. 목표 설정, 대화·그래프 요약, 곁가지 질문 준비, 승인 판정이 여기에 해당합니다. 모델의 최소 캐시 길이보다 짧은 프롬프트는 표시가 있어도 캐시되지 않습니다. 서로 다른 시스템 프롬프트를 처음 쓸 때마다 입력 요금의 1.25배로 캐시를 기록하고, 캐시 유지 시간 안의 이후 호출은 캐시 요금으로 읽습니다. 워커 프롬프트는 의도마다 다르므로 의도마다 한 번 기록합니다. 표시 위치는 테스트로 확인했지만 **실제 절감은 검증되지 않았습니다**(Claude 키 없음).
+- Claude: ScanTool는 이제 플래너, 워커, 메인 에이전트, 채팅 세션(보고서 작성자 포함)에서 시스템 프롬프트와 그 앞의 도구 스키마를 항상 캐시 대상으로 표시합니다. 시스템 프롬프트가 있고 경계가 없는 나머지 Anthropic 형식 요청도 이제 시스템 프롬프트 전체를 표시합니다. 목표 설정, 대화·그래프 요약, 곁가지 질문 준비, 승인 판정이 여기에 해당합니다. 모델의 최소 캐시 길이보다 짧은 프롬프트는 표시가 있어도 캐시되지 않습니다. 서로 다른 시스템 프롬프트를 처음 쓸 때마다 입력 요금의 1.25배로 캐시를 기록하고, 캐시 유지 시간 안의 이후 호출은 캐시 요금으로 읽습니다. 워커 프롬프트는 의도마다 다르므로 의도마다 한 번 기록합니다. 표시 위치는 테스트로 확인했지만 **실제 절감은 검증되지 않았습니다**(Claude 키 없음).
 - DeepSeek, Kimi, Z.ai는 접두사를 자동으로 캐시합니다. DeepSeek와 Kimi는 Anthropic 호환 엔드포인트가 블록 캐시 표시를 무시한다고 문서화합니다. OpenAI, Qwen, OpenRouter(DeepSeek Flash)도 일치하는 접두사를 자동으로 캐시합니다.
 - 세 클라우드 형식 모두에서, 한 세션의 연속된 도구 턴은 시스템 프롬프트와 도구 스키마를 그대로 두고 기록만 덧붙인다는 것을 테스트로 확인했습니다. 압축, 마무리 턴, 새로 풀린 지연 도구는 접두사를 바꿉니다. 수정한 프롬프트 템플릿이 `{{.Now}}`를 쓰면 실행마다 시스템 프롬프트가 바뀝니다.
 
@@ -237,11 +237,11 @@ GLM-5.3은 항상 추론하므로 이 측정으로는 추론을 끈 효과를 �
 - 플래너: 깨어날 때마다(시작, 의도 완료, 새 발견, 유휴 하트비트) 새 세션을 만들고 매번 여러 턴을 실행합니다.
 - 목표 분해는 계획 전에 최대 8턴 실행합니다.
 - **보고서 작성자:** 기본으로 만들어지는 사용자 지정 에이전트이며, `report_finding` 도구 호출마다 실행되는 트리거가 켜져 있습니다. 발견마다 대화를 하나씩 시작하며 동시에 최대 5개입니다.
-- **DeepSeek 웹 검색:** 검색마다 활성 프로필의 키로 DeepSeek을 따로 호출합니다(출력 상한 1024, 호출당 검색 최대 3회). 에이전트 검색과 설정의 웹 검색 테스트는 이제 레인 `web_search`, 활성 프로필의 이름과 모델로 `llm_usage`에 기록됩니다. LLM 기록에는 남지 않습니다. DeepSeek은 이 검색 응답의 사용량 형식을 문서화하지 않았으므로 ScopeWeaver는 Anthropic 형식의 사용량 필드를 읽습니다. **사용량 프레임이 없는 응답은 토큰 0으로 기록됩니다. 호출 수는 세지만 토큰은 알 수 없습니다.** 과금된 토큰은 DeepSeek 콘솔에서 확인하세요.
+- **DeepSeek 웹 검색:** 검색마다 활성 프로필의 키로 DeepSeek을 따로 호출합니다(출력 상한 1024, 호출당 검색 최대 3회). 에이전트 검색과 설정의 웹 검색 테스트는 이제 레인 `web_search`, 활성 프로필의 이름과 모델로 `llm_usage`에 기록됩니다. LLM 기록에는 남지 않습니다. DeepSeek은 이 검색 응답의 사용량 형식을 문서화하지 않았으므로 ScanTool는 Anthropic 형식의 사용량 필드를 읽습니다. **사용량 프레임이 없는 응답은 토큰 0으로 기록됩니다. 호출 수는 세지만 토큰은 알 수 없습니다.** 과금된 토큰은 DeepSeek 콘솔에서 확인하세요.
 - 승인 판정(기본값 꺼짐): 일치하는 규칙이 없는 도구 동작마다 한 번 호출합니다. 곁가지 질문: 요청할 때만 실행하며, 답하기 전에 요약 호출을 최대 12회 할 수 있습니다.
 - **연결 테스트**는 실제 호출(출력 상한 8192)을 하며 기록되지 않습니다.
-- 수정된 집계 오류: Anthropic 형식 스트림(Claude와 Anthropic 호환 엔드포인트)은 `llm_usage`에 출력을 실제보다 많이 기록했습니다. 누적 출력 수가 10, 20인 테스트 스트림이 20이 아니라 30으로 기록됐습니다. 부풀려진 것은 ScopeWeaver의 수치뿐이며 제공자 과금은 아닙니다.
-- 수정됨: ScopeWeaver 내부의 세션·대화 기록 합계도 스트리밍 출력을 실제보다 많이 셌습니다(같은 10, 20 스트림을 30으로 계산). 이제 20으로 셉니다. 이 합계는 `llm_usage`가 아니며, 과다 계산은 압축 시점을 앞당길 뿐이었습니다.
+- 수정된 집계 오류: Anthropic 형식 스트림(Claude와 Anthropic 호환 엔드포인트)은 `llm_usage`에 출력을 실제보다 많이 기록했습니다. 누적 출력 수가 10, 20인 테스트 스트림이 20이 아니라 30으로 기록됐습니다. 부풀려진 것은 ScanTool의 수치뿐이며 제공자 과금은 아닙니다.
+- 수정됨: ScanTool 내부의 세션·대화 기록 합계도 스트리밍 출력을 실제보다 많이 셌습니다(같은 10, 20 스트림을 30으로 계산). 이제 20으로 셉니다. 이 합계는 `llm_usage`가 아니며, 과다 계산은 압축 시점을 앞당길 뿐이었습니다.
 - 수정됨: OpenAI Responses 프로필의 곁가지 질문은 스트림에 종료 이벤트가 없어 중단된 것으로 표시됐습니다. 이제 `response.completed` 이벤트가 오면 답이 정상적으로 끝납니다. `response.incomplete`는 여전히 중단으로 표시합니다.
 
 ### 토큰이 어디에 쓰였는지 확인하기
@@ -276,9 +276,9 @@ ORDER BY SUM(input_tokens) + SUM(output_tokens) DESC;
 
 ## 기본 Ollama(로컬 추론)
 
-ScopeWeaver는 Ollama의 기본 `/api/chat` API를 사용합니다. Ollama의 OpenAI 호환 엔드포인트에는 문맥 크기를 지정하는 방법이 없으므로([Ollama OpenAI 호환성](https://docs.ollama.com/api/openai-compatibility)) `/v1`을 가리키는 프로필은 `num_ctx`를 보장할 수 없습니다. 기본 형식은 요청마다 이 값을 보냅니다. `/v1`, `/api`, `/api/chat`으로 끝나는 기본 URL은 서버 루트로 정규화합니다.
+ScanTool는 Ollama의 기본 `/api/chat` API를 사용합니다. Ollama의 OpenAI 호환 엔드포인트에는 문맥 크기를 지정하는 방법이 없으므로([Ollama OpenAI 호환성](https://docs.ollama.com/api/openai-compatibility)) `/v1`을 가리키는 프로필은 `num_ctx`를 보장할 수 없습니다. 기본 형식은 요청마다 이 값을 보냅니다. `/v1`, `/api`, `/api/chat`으로 끝나는 기본 URL은 서버 루트로 정규화합니다.
 
-Ollama 공식 문서의 기본 문맥 값은 페이지마다 다릅니다. [FAQ](https://docs.ollama.com/faq)는 4,096 토큰이라고 설명하고, [문맥 길이 페이지](https://docs.ollama.com/context-length)는 VRAM에 따라 달라진다고 설명합니다(24GiB 미만 약 4K, 24–48GiB 32K, 그 이상 256K). 따라서 ScopeWeaver는 서버 기본값에 의존하지 않습니다.
+Ollama 공식 문서의 기본 문맥 값은 페이지마다 다릅니다. [FAQ](https://docs.ollama.com/faq)는 4,096 토큰이라고 설명하고, [문맥 길이 페이지](https://docs.ollama.com/context-length)는 VRAM에 따라 달라진다고 설명합니다(24GiB 미만 약 4K, 24–48GiB 32K, 그 이상 256K). 따라서 ScanTool는 서버 기본값에 의존하지 않습니다.
 
 ### 템플릿
 
@@ -300,7 +300,7 @@ Ollama 템플릿을 선택하면 해당 엔드포인트의 `/api/tags`와 모델
 
 Ollama 템플릿 선택과 Ollama 형식 전환은 조회 전에 저장하지 않은 키를 지웁니다. **API 키 동작:** Ollama 템플릿은 프로필 이름, 프록시, 세션 헤더 등 입력한 설정을 유지하지만 **저장하지 않은 API 키는 지웁니다**. 클라우드 자격 증명이 로컬 엔드포인트로 전송되지 않게 하기 위해서입니다. GLM 템플릿은 입력한 키를 계속 유지합니다. 로컬 Ollama는 키를 비워 두세요. Ollama 앞의 리버스 프록시가 요구할 때만 토큰을 입력하면 `Authorization: Bearer`로 전송합니다. 키 없는 Ollama 프로필도 테스트, 저장, 활성화, 장애 조치에 사용할 수 있으며, 프로필 카드에는 키 누락 경고 대신 **키 불필요**가 표시됩니다. 저장된 네이티브 Ollama 프로필을 수정할 때 키 칸을 비워 두면 저장된 토큰을 유지하고, 클라우드 프로필을 Ollama로 바꾸면서 비워 두면 기존 클라우드 키를 삭제합니다.
 
-**다른 형식의 키:** Anthropic·OpenAI 형식은 기본 URL이 명시적으로 로컬이 아니면 키가 필요합니다. 명시적 로컬이란 호스트가 루프백 또는 사설 주소로만 확인되는 경우입니다. 따라서 vLLM, LM Studio 같은 키 없는 로컬 OpenAI 호환 서버는 키를 비워 두어도 동작합니다. 이때 ScopeWeaver는 내부의 비밀이 아닌 자리표시 값을 보내 SDK가 환경 변수의 `OPENAI_API_KEY`나 `ANTHROPIC_API_KEY`를 물려받지 않게 합니다. 로컬이 아닌 엔드포인트에 키가 없으면 거부합니다(*llm: 로컬이 아닌 호환 엔드포인트에는 API 키가 필요합니다*).
+**다른 형식의 키:** Anthropic·OpenAI 형식은 기본 URL이 명시적으로 로컬이 아니면 키가 필요합니다. 명시적 로컬이란 호스트가 루프백 또는 사설 주소로만 확인되는 경우입니다. 따라서 vLLM, LM Studio 같은 키 없는 로컬 OpenAI 호환 서버는 키를 비워 두어도 동작합니다. 이때 ScanTool는 내부의 비밀이 아닌 자리표시 값을 보내 SDK가 환경 변수의 `OPENAI_API_KEY`나 `ANTHROPIC_API_KEY`를 물려받지 않게 합니다. 로컬이 아닌 엔드포인트에 키가 없으면 거부합니다(*llm: 로컬이 아닌 호환 엔드포인트에는 API 키가 필요합니다*).
 
 ### 문맥, 출력, 모델 유지 설정
 
@@ -330,13 +330,13 @@ Ollama 템플릿 선택과 Ollama 형식 전환은 조회 전에 저장하지 �
 
 ### 모델 불러오기와 연결 테스트
 
-**모델 불러오기**는 `/api/tags`와 `/api/show`를 읽습니다. 항목마다 매개변수 크기, 양자화 수준, `tools` / `thinking` / `vision` 배지를 표시합니다. 메타데이터에 `tools`가 없는 모델에는 *"경고: 이 모델은 기본 도구 호출 지원을 선언하지 않았습니다. ScopeWeaver 에이전트는 자산 그래프와 탐색 그래프를 갱신하려면 도구 호출이 필요합니다."*가 표시됩니다. 메타데이터를 가져오지 못한 경우에는 미지원이 아니라 알 수 없음으로 표시합니다.
+**모델 불러오기**는 `/api/tags`와 `/api/show`를 읽습니다. 항목마다 매개변수 크기, 양자화 수준, `tools` / `thinking` / `vision` 배지를 표시합니다. 메타데이터에 `tools`가 없는 모델에는 *"경고: 이 모델은 기본 도구 호출 지원을 선언하지 않았습니다. ScanTool 에이전트는 자산 그래프와 탐색 그래프를 갱신하려면 도구 호출이 필요합니다."*가 표시됩니다. 메타데이터를 가져오지 못한 경우에는 미지원이 아니라 알 수 없음으로 표시합니다.
 
-**연결 테스트**는 `/api/show`로 모델을 확인하고, 프로필의 `num_ctx`, `keep_alive`, `num_predict`로 한 차례 도구 호출을 점검한 뒤 `/api/ps`를 읽습니다. 결과 패널에는 할당된 문맥이 요청을 충족하는지, 도구 호출이 돌아왔는지, 초기 로드 시간(밀리초), 생성 속도(초당 토큰)가 표시됩니다. 모델이 없으면 서버에서 실행할 정확한 명령을 보여 줍니다. 예: `ollama pull qwen2.5-coder:32b`. ScopeWeaver는 모델을 내려받거나 Modelfile을 만들지 않습니다.
+**연결 테스트**는 `/api/show`로 모델을 확인하고, 프로필의 `num_ctx`, `keep_alive`, `num_predict`로 한 차례 도구 호출을 점검한 뒤 `/api/ps`를 읽습니다. 결과 패널에는 할당된 문맥이 요청을 충족하는지, 도구 호출이 돌아왔는지, 초기 로드 시간(밀리초), 생성 속도(초당 토큰)가 표시됩니다. 모델이 없으면 서버에서 실행할 정확한 명령을 보여 줍니다. 예: `ollama pull qwen2.5-coder:32b`. ScanTool는 모델을 내려받거나 Modelfile을 만들지 않습니다.
 
 ### 호스트와 컨테이너 경로
 
-| ScopeWeaver 실행 위치 | Ollama 실행 위치 | 기본 URL |
+| ScanTool 실행 위치 | Ollama 실행 위치 | 기본 URL |
 | --- | --- | --- |
 | 호스트 | 같은 호스트 | `http://127.0.0.1:11434` |
 | Docker Compose | 호스트 | `http://host.docker.internal:11434` |
@@ -348,31 +348,31 @@ Ollama 템플릿 선택과 Ollama 형식 전환은 조회 전에 저장하지 �
 
 ### 네트워크 정책(`local_llm_only`)
 
-기본값은 꺼짐이며 클라우드 제공자를 계속 사용할 수 있습니다. **시스템 설정 → 로컬 전용 LLM 네트워크** 또는 `SCOPEWEAVER_LOCAL_LLM_ONLY=true`로 켭니다. 켜면 다음과 같이 동작합니다.
+기본값은 꺼짐이며 클라우드 제공자를 계속 사용할 수 있습니다. **시스템 설정 → 로컬 전용 LLM 네트워크** 또는 `SCANTOOL_LOCAL_LLM_ONLY=true`로 켭니다. 켜면 다음과 같이 동작합니다.
 
 - LLM HTTP(추론, 모델 목록, 연결 테스트, 예열, 승인 판정)는 **루프백과 명시적 신뢰 CIDR**(`local_llm_allowed_cidrs`)만 허용합니다. 사설 IPv4, IPv6 ULA, LAN, Docker 주소는 더 이상 자동으로 신뢰하지 않습니다. 직접 관리하는 추론 서버 주소만 추가하고 IPv4는 `/32`, IPv6는 `/128`을 권장합니다.
 - 링크 로컬·멀티캐스트·지정되지 않은 주소는 허용 목록에 있어도 거부합니다. 연결을 열 때 DNS가 반환한 모든 주소를 검사하며 전부 허용되어야 합니다. 모든 리디렉션과 LLM 프로필 프록시를 거부합니다.
 - **Agent 웹 검색(모든 백엔드), 검색 연결 테스트, 업데이트 확인·다운로드를 차단합니다.** 업데이트 화면은 이 정책을 일반 연결 오류와 구분해 설명합니다. 현재 버전 확인·업데이트 진행 상태·로컬 롤백은 유지하며, 원격 릴리스 캐시로 정책을 우회하지 않습니다.
 - 변경은 재시작 없이 이미 생성된 세션에도 적용합니다. 다운로드 시작 후 strict 모드를 켜면 다음 네트워크 동작·응답 본문 읽기 검사에서 중단하고 부분 staging 파일을 정리합니다. 이미 전송한 트래픽은 회수할 수 없습니다.
-- `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS`(또는 기존 `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`)도 함께 적용하며 저장 목록에 복사하거나 UI에서 편집하지 않습니다. 정책 환경 변수의 `true`는 UI에서 끌 수 없습니다.
+- `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS`(또는 기존 `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`)도 함께 적용하며 저장 목록에 복사하거나 UI에서 편집하지 않습니다. 정책 환경 변수의 `true`는 UI에서 끌 수 없습니다.
 - 대상 트래픽·대상 도구·전역 프록시는 연결을 유지합니다. 애플리케이션 정책이며 암호학적 보장이나 호스트 전체의 오프라인 보장이 아닙니다.
 
-**기존 strict LAN/Docker 프로필 전환:** 같은 컴퓨터의 `http://127.0.0.1:11434`에는 CIDR이 필요 없습니다. LAN의 `http://192.168.1.20:11434`에는 `192.168.1.20/32`, IPv6 추론 주소 `fd00::20`에는 `fd00::20/128`을 추가하세요. Docker에서는 호스트와 컨테이너가 다른 주소를 볼 수 있으므로 **ScopeWeaver 컨테이너 안에서** 이름을 확인하세요.
+**기존 strict LAN/Docker 프로필 전환:** 같은 컴퓨터의 `http://127.0.0.1:11434`에는 CIDR이 필요 없습니다. LAN의 `http://192.168.1.20:11434`에는 `192.168.1.20/32`, IPv6 추론 주소 `fd00::20`에는 `fd00::20/128`을 추가하세요. Docker에서는 호스트와 컨테이너가 다른 주소를 볼 수 있으므로 **ScanTool 컨테이너 안에서** 이름을 확인하세요.
 
 ```bash
 # 기존 Compose 서비스의 실제 이름 해석과 네트워크 주소를 읽습니다.
-docker compose exec scopeweaver getent ahosts host.docker.internal
-docker compose exec scopeweaver getent ahosts ollama
+docker compose exec scantool getent ahosts host.docker.internal
+docker compose exec scantool getent ahosts ollama
 docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{.GlobalIPv6Address}}{{end}}' "$(docker compose ps -q ollama)"
 ```
 
-이미지에 `getent`가 없으면 `docker compose exec scopeweaver cat /etc/hosts`로 기존 호스트 게이트웨이 매핑을 확인하고 `docker inspect`로 Ollama 컨테이너 주소를 확인하세요. 예시 주소를 복사하거나 Docker 서브넷 전체를 허용하지 말고 ScopeWeaver가 실제 연결하는 추론 IP만 사용하세요. **추가 신뢰 CIDR** 또는 환경 변수에 추가합니다(예: `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`). `host.docker.internal`과 `ollama`라는 이름 자체는 신뢰 근거가 아닙니다. Docker가 서비스를 다시 만들거나 주소를 바꾸면 좁은 허용 목록을 갱신한 뒤 **모델 불러오기** 또는 **연결 테스트**를 다시 실행하세요.
+이미지에 `getent`가 없으면 `docker compose exec scantool cat /etc/hosts`로 기존 호스트 게이트웨이 매핑을 확인하고 `docker inspect`로 Ollama 컨테이너 주소를 확인하세요. 예시 주소를 복사하거나 Docker 서브넷 전체를 허용하지 말고 ScanTool가 실제 연결하는 추론 IP만 사용하세요. **추가 신뢰 CIDR** 또는 환경 변수에 추가합니다(예: `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`). `host.docker.internal`과 `ollama`라는 이름 자체는 신뢰 근거가 아닙니다. Docker가 서비스를 다시 만들거나 주소를 바꾸면 좁은 허용 목록을 갱신한 뒤 **모델 불러오기** 또는 **연결 테스트**를 다시 실행하세요.
 
-ScopeWeaver는 Ollama 서버가 이후에 하는 일을 볼 수 없습니다. **Ollama는 요청을 Ollama 클라우드 모델로 전달할 수 있습니다.** 번들 Compose 서비스는 `OLLAMA_NO_CLOUD=1`을 설정하지만, 호스트나 원격 Ollama는 별도로 클라우드를 꺼야 합니다(`OLLAMA_NO_CLOUD=1` 또는 `~/.ollama/server.json`의 `disable_ollama_cloud`, [FAQ](https://docs.ollama.com/faq) 참고).
+ScanTool는 Ollama 서버가 이후에 하는 일을 볼 수 없습니다. **Ollama는 요청을 Ollama 클라우드 모델로 전달할 수 있습니다.** 번들 Compose 서비스는 `OLLAMA_NO_CLOUD=1`을 설정하지만, 호스트나 원격 Ollama는 별도로 클라우드를 꺼야 합니다(`OLLAMA_NO_CLOUD=1` 또는 `~/.ollama/server.json`의 `disable_ollama_cloud`, [FAQ](https://docs.ollama.com/faq) 참고).
 
 ### 환경 변수와 설정 파일
 
-`SCOPEWEAVER_LLM_*`가 `ARTEX_LLM_*`보다 우선합니다. 명시적으로 비워 둔 새 변수도 이전 변수를 덮어씁니다. 두 변수 모두 `config.json`의 `llm` 블록보다 우선합니다(경로는 `SCOPEWEAVER_CONFIG` 또는 `ARTEX_CONFIG`).
+`SCANTOOL_LLM_*`가 `ARTEX_LLM_*`보다 우선합니다. 명시적으로 비워 둔 새 변수도 이전 변수를 덮어씁니다. 두 변수 모두 `config.json`의 `llm` 블록보다 우선합니다(경로는 `SCANTOOL_CONFIG` 또는 `ARTEX_CONFIG`).
 
 | 접미사 | 의미 |
 | --- | --- |
@@ -382,24 +382,24 @@ ScopeWeaver는 Ollama 서버가 이후에 하는 일을 볼 수 없습니다. **
 | `CONTEXT_WINDOW_K`, `MAX_TOKENS`, `KEEP_ALIVE`, `MAX_CONCURRENT` | 위에서 설명한 설정 |
 | `THINKING_TYPE`, `REASONING_EFFORT`, `STREAM` | 기존 추론 및 스트리밍 옵션 |
 
-정책 변수: `SCOPEWEAVER_LOCAL_LLM_ONLY` / `ARTEX_LOCAL_LLM_ONLY`, 쉼표로 구분한 `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS` / `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`.
+정책 변수: `SCANTOOL_LOCAL_LLM_ONLY` / `ARTEX_LOCAL_LLM_ONLY`, 쉼표로 구분한 `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS` / `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`.
 
-시작 시 Anthropic·OpenAI 형식에 공통 키가 설정되어 있지 않으면 `ANTHROPIC_API_KEY` 또는 `OPENAI_API_KEY`를 사용합니다. 인증이 필요한 로컬 게이트웨이도 같습니다. `opencode-go` 제공자는 `OPENAI_API_KEY`가 아니라 `OPENCODE_API_KEY`를 사용하며, `OPENCODE_API_KEY`만 설정되어 있으면 이 제공자를 추론합니다. 제공자 키가 설정된 환경에서 키 없는 로컬 프로필로 시작하려면 `SCOPEWEAVER_LLM_API_KEY=`(또는 `ARTEX_LLM_API_KEY=`)를 명시적으로 비워 설정하세요. 설정 파일의 키를 덮어쓰고 제공자 키도 사용하지 않습니다. 네이티브 Ollama는 `OLLAMA_API_KEY`만 사용하며 Anthropic·OpenAI·OpenCode 키를 가져오지 않습니다.
+시작 시 Anthropic·OpenAI 형식에 공통 키가 설정되어 있지 않으면 `ANTHROPIC_API_KEY` 또는 `OPENAI_API_KEY`를 사용합니다. 인증이 필요한 로컬 게이트웨이도 같습니다. `opencode-go` 제공자는 `OPENAI_API_KEY`가 아니라 `OPENCODE_API_KEY`를 사용하며, `OPENCODE_API_KEY`만 설정되어 있으면 이 제공자를 추론합니다. 제공자 키가 설정된 환경에서 키 없는 로컬 프로필로 시작하려면 `SCANTOOL_LLM_API_KEY=`(또는 `ARTEX_LLM_API_KEY=`)를 명시적으로 비워 설정하세요. 설정 파일의 키를 덮어쓰고 제공자 키도 사용하지 않습니다. 네이티브 Ollama는 `OLLAMA_API_KEY`만 사용하며 Anthropic·OpenAI·OpenCode 키를 가져오지 않습니다.
 
 UI에서 새 프로필의 키를 비워 저장하면 제공자 환경 변수의 키를 가져오지 않습니다. **연결 테스트**에서는 프로필 ID가 있으면 해당 프로필의 저장된 키를 사용할 수 있습니다. 프로필 ID 없이 로컬 Anthropic·OpenAI 연결을 테스트할 때는 형식, 정규화된 기본 URL, 프록시가 활성 서비스와 모두 같을 때만 활성 키를 사용합니다. 새 초안을 테스트할 때도 같은 기준입니다. 로컬 엔드포인트, 형식, 프록시 중 하나라도 다르면 활성 키를 가져오지 않으며, 네이티브 Ollama는 활성 클라우드 키를 가져오지 않습니다. 로컬이 아닌 연결 테스트는 기존처럼 활성 키를 사용할 수 있습니다.
 
 ```bash
-# Docker의 ScopeWeaver가 호스트 Ollama를 사용하는 .env 예
+# Docker의 ScanTool가 호스트 Ollama를 사용하는 .env 예
 # your-installed-tool-model은 모델 불러오기에 나온 도구 지원 태그로 바꾸세요.
-SCOPEWEAVER_LLM_PROVIDER=ollama
-SCOPEWEAVER_LLM_BASE_URL=http://host.docker.internal:11434
-SCOPEWEAVER_LLM_MODEL=your-installed-tool-model
-SCOPEWEAVER_LLM_CONTEXT_WINDOW_K=32
-SCOPEWEAVER_LLM_MAX_CONCURRENT=1
-SCOPEWEAVER_LLM_KEEP_ALIVE=30m
-SCOPEWEAVER_LLM_MAX_TOKENS=4096
-SCOPEWEAVER_LOCAL_LLM_ONLY=false   # strict 모드 전에 실제 호스트 /32 또는 /128 추가
-# SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # 실제 추론 IP로 교체
+SCANTOOL_LLM_PROVIDER=ollama
+SCANTOOL_LLM_BASE_URL=http://host.docker.internal:11434
+SCANTOOL_LLM_MODEL=your-installed-tool-model
+SCANTOOL_LLM_CONTEXT_WINDOW_K=32
+SCANTOOL_LLM_MAX_CONCURRENT=1
+SCANTOOL_LLM_KEEP_ALIVE=30m
+SCANTOOL_LLM_MAX_TOKENS=4096
+SCANTOOL_LOCAL_LLM_ONLY=false   # strict 모드 전에 실제 호스트 /32 또는 /128 추가
+# SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # 실제 추론 IP로 교체
 ```
 
 ```json
@@ -433,7 +433,7 @@ GPU VRAM 또는 Apple 통합 메모리 기준의 대략적인 출발점이며, �
 
 ### 모델 후보
 
-[Ollama 라이브러리](https://ollama.com/library) 페이지에 `tools` 기능이 표시된 모델만 실었습니다(2026-10-15 확인). 내려받기 크기는 기본 양자화 기준입니다. **메모리 안내는 추정치입니다.** 가중치에 더해 문맥 길이와 동시 요청 수에 따라 늘어나는 KV 캐시가 필요합니다. ScopeWeaver는 이 모델과 하드웨어를 성능 측정하지 않았으며, 도구 호출 품질은 모델마다 다릅니다.
+[Ollama 라이브러리](https://ollama.com/library) 페이지에 `tools` 기능이 표시된 모델만 실었습니다(2026-10-15 확인). 내려받기 크기는 기본 양자화 기준입니다. **메모리 안내는 추정치입니다.** 가중치에 더해 문맥 길이와 동시 요청 수에 따라 늘어나는 KV 캐시가 필요합니다. ScanTool는 이 모델과 하드웨어를 성능 측정하지 않았으며, 도구 호출 품질은 모델마다 다릅니다.
 
 | 모델 | 내려받기 | 참고 |
 | --- | --- | --- |
@@ -447,6 +447,6 @@ GPU VRAM 또는 Apple 통합 메모리 기준의 대략적인 출발점이며, �
 
 **관찰된 한계(2026-10-15):** `tools` 기능을 선언했다고 해서 실제 도구 호출이 보장되지는 않습니다. 브랜치 테스트에서 `qwen2.5-coder:7b`는 도구 호출처럼 보이는 JSON을 일반 텍스트로 써서 도구가 실행되지 않았고, `qwen3:4b`는 도구 호출 진단은 통과했지만 긴 자율 작업을 완료하지 못했습니다. 작은 모델은 주 에이전트로 검증되지 않은 것으로 보세요. [검증 결과](VERIFICATION.md#자율-작업-신뢰성은-검증되지-않음)를 참고하세요.
 
-[README](../../README.ko.md)의 사용 제한은 그대로 적용됩니다. 어떤 제공자를 선택하든 ScopeWeaver는 로컬에 격리된 환경에서만 실행하세요.
+[README](../../README.ko.md)의 사용 제한은 그대로 적용됩니다. 어떤 제공자를 선택하든 ScanTool는 로컬에 격리된 환경에서만 실행하세요.
 
 [English guide](../llm-providers.md)

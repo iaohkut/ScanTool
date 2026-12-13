@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>ScopeWeaver — consola autoalojada para investigación de seguridad multiagente</title>
+    <title>ScanTool — consola autoalojada para investigación de seguridad multiagente</title>
     <meta
       name="description"
-      content="ScopeWeaver es una consola autoalojada que coordina objetivos, agentes autónomos, alcance, cobertura y hallazgos para investigación de seguridad aislada localmente. Backend Go, Next.js integrado, PostgreSQL. Licencia AGPL-3.0."
+      content="ScanTool es una consola autoalojada que coordina objetivos, agentes autónomos, alcance, cobertura y hallazgos para investigación de seguridad aislada localmente. Backend Go, Next.js integrado, PostgreSQL. Licencia AGPL-3.0."
     />
     <link rel="canonical" href="https://cskwork.github.io/scopeweaver/es/" />
     <link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/" />
@@ -21,10 +21,10 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ScopeWeaver" />
+    <meta property="og:site_name" content="ScanTool" />
     <meta
       property="og:title"
-      content="ScopeWeaver — consola autoalojada para investigación de seguridad multiagente"
+      content="ScanTool — consola autoalojada para investigación de seguridad multiagente"
     />
     <meta
       property="og:description"
@@ -50,9 +50,9 @@
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="./" aria-label="Inicio de ScopeWeaver">
-          <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
-          ScopeWeaver
+        <a class="brand" href="./" aria-label="Inicio de ScanTool">
+          <img src="../assets/img/scantool.svg" alt="" width="30" height="30" />
+          ScanTool
         </a>
 
         <nav class="primary-nav" aria-label="Principal">
@@ -115,7 +115,7 @@
               <span class="accent">exploración de seguridad multiagente</span>.
             </h1>
             <p class="hero__offer">
-              ScopeWeaver coordina planificación de objetivos, agentes autónomos, alcance de activos, cobertura y hallazgos en una interfaz de revisión, diseñada para ejecutarse en tu equipo contra objetivos de laboratorio aislados localmente.
+              ScanTool coordina planificación de objetivos, agentes autónomos, alcance de activos, cobertura y hallazgos en una interfaz de revisión, diseñada para ejecutarse en tu equipo contra objetivos de laboratorio aislados localmente.
             </p>
             <div class="hero__actions">
               <a
@@ -153,7 +153,7 @@
                     src="../assets/img/en-dashboard-960.webp"
                     width="1440"
                     height="1000"
-                    alt="Panel de ScopeWeaver con tareas activas, actividad de agentes y resúmenes de cobertura en la interfaz inglesa."
+                    alt="Panel de ScanTool con tareas activas, actividad de agentes y resúmenes de cobertura en la interfaz inglesa."
                     fetchpriority="high"
                   />
                 </picture>
@@ -172,7 +172,7 @@
           <div class="section__head">
             <h2 id="walk-h">Sigue una tarea por las pantallas reales</h2>
             <p>
-              ScopeWeaver divide <em>qué es el objetivo</em> y
+              ScanTool divide <em>qué es el objetivo</em> y
               <em>hasta dónde se ha probado</em> en dos grafos vinculados: uno compartido de activos y otro de exploración por tarea. Selecciona una pantalla para ver cada etapa.
             </p>
           </div>
@@ -303,7 +303,7 @@
           <div class="section__head">
             <h2 id="bridge-h">Contrólalo desde tu agente de programación</h2>
             <p>
-              Un adaptador local permite a Claude Code, Codex y Pi crear tareas y leer progreso, cobertura y hallazgos mediante la API autenticada de ScopeWeaver.
+              Un adaptador local permite a Claude Code, Codex y Pi crear tareas y leer progreso, cobertura y hallazgos mediante la API autenticada de ScanTool.
             </p>
           </div>
 
@@ -312,7 +312,7 @@
               <p class="agent-line">
                 <strong>Es una interfaz de control, no un sustituto.</strong>
                 Conserva planificador, trabajadores y configuración internos y no convierte una suscripción de agente en clave API de modelo. Las lecturas están activadas por defecto; crear y pausar/reanudar se habilitan con
-                <code>SCOPEWEAVER_ALLOW_WRITES=true</code>.
+                <code>SCANTOOL_ALLOW_WRITES=true</code>.
               </p>
 
               <div class="agent-tabs" role="tablist" aria-label="Agente de programación">
@@ -330,8 +330,8 @@
                       <span class="copy-btn__text">Copiar</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando del adaptador Claude Code"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando del adaptador Claude Code"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
@@ -344,8 +344,8 @@
                       <span class="copy-btn__text">Copiar</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando del adaptador Codex"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando del adaptador Codex"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
@@ -358,7 +358,7 @@
                       <span class="copy-btn__text">Copiar</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando del adaptador Pi"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scopeweaver/adapters/agent/pi-extension.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Comando del adaptador Pi"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scantool/adapters/agent/pi-extension.js</code></pre>
                 </div>
               </div>
 
@@ -385,7 +385,7 @@
                     src="../assets/img/en-mobile-390.webp"
                     width="390"
                     height="844"
-                    alt="ScopeWeaver en navegador móvil con resumen de tareas a ancho estrecho."
+                    alt="ScanTool en navegador móvil con resumen de tareas a ancho estrecho."
                     loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="demo">Vista móvil · Datos ficticios de demostración.</figcaption>
@@ -402,7 +402,7 @@
           <div class="section__head">
             <h2 id="install-h">Instalar y ejecutar localmente</h2>
             <p>
-              ScopeWeaver es autoalojado y funciona en tu equipo. Elige una ruta y abre <code>http://localhost:8787</code> ; la primera visita lleva a <code>/setup</code> para establecer la contraseña de administrador.
+              ScanTool es autoalojado y funciona en tu equipo. Elige una ruta y abre <code>http://localhost:8787</code> ; la primera visita lleva a <code>/setup</code> para establecer la contraseña de administrador.
             </p>
           </div>
 
@@ -421,7 +421,7 @@
                     </button>
                   </div>
                   <pre class="code-scroll" tabindex="0" role="region" aria-label="Comandos del script de instalación"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
-<span class="tok-cmd">cd</span> scopeweaver
+<span class="tok-cmd">cd</span> scantool
 <span class="tok-cmd">./install.sh</span></code></pre>
                 </div>
               </div>
@@ -486,7 +486,7 @@
         <div class="wrap">
           <div class="section__head">
             <h2 id="req-h">Qué necesitas primero</h2>
-            <p>ScopeWeaver aporta la aplicación; tú proporcionas la base de datos y un modelo.</p>
+            <p>ScanTool aporta la aplicación; tú proporcionas la base de datos y un modelo.</p>
           </div>
           <div class="req-grid">
             <div class="req">
@@ -515,7 +515,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 20h8M12 18v2" /></svg>
                 Un objetivo local de laboratorio
               </h3>
-              <p>Úsalo solo contra sistemas propios o ejecutados en aislamiento. ScopeWeaver es para investigación aislada local, no pruebas en línea.</p>
+              <p>Úsalo solo contra sistemas propios o ejecutados en aislamiento. ScanTool es para investigación aislada local, no pruebas en línea.</p>
             </div>
           </div>
         </div>
@@ -553,7 +553,7 @@
               <div class="aside-card">
                 <h3>Procedencia y créditos</h3>
                 <p>
-                  ScopeWeaver es software de código abierto bajo licencia AGPL-3.0. Las capacidades de agentes usan el SDK
+                  ScanTool es software de código abierto bajo licencia AGPL-3.0. Las capacidades de agentes usan el SDK
                   <a href="https://github.com/Autumn-27/norma" rel="noopener noreferrer">norma</a>
                   ; la sincronización de activos se basa en
                   <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener noreferrer">ScopeSentry</a>.
@@ -572,9 +572,9 @@
     <footer class="site-footer section--deferred">
       <div class="wrap">
         <div class="footer-top">
-          <a class="brand" href="./" aria-label="Inicio de ScopeWeaver">
-            <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
-            ScopeWeaver
+          <a class="brand" href="./" aria-label="Inicio de ScanTool">
+            <img src="../assets/img/scantool.svg" alt="" width="30" height="30" />
+            ScanTool
           </a>
           <nav class="footer-links" aria-label="Pie de página">
             <a href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">GitHub</a>
@@ -587,7 +587,7 @@
         </div>
         <div class="footer-bottom">
           <p>
-            ScopeWeaver se distribuye bajo licencia AGPL-3.0. Las modificaciones alojadas en red deben publicar su código. Úsalo solo para estudio y validación aislados localmente.
+            ScanTool se distribuye bajo licencia AGPL-3.0. Las modificaciones alojadas en red deben publicar su código. Úsalo solo para estudio y validación aislados localmente.
           </p>
           <p>Esta página estática es una introducción, no un servicio activo de escaneo ni chat.</p>
         </div>

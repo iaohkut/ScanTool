@@ -86,10 +86,10 @@ Archivo v3 recoge instantáneas y cuerpos por vínculos de hallazgos, independie
 
 ## Verificación y límites
 
-Usa una BD PostgreSQL de prueba separada y recién creada por paquete mediante `SCOPEWEAVER_PG_DSN`, para que datos sobrantes de tareas/modelos no inicien trabajo de fondo. Ejecuta paquetes pertinentes completos y confirma que no se omitieron por falta de configuración:
+Usa una BD PostgreSQL de prueba separada y recién creada por paquete mediante `SCANTOOL_PG_DSN`, para que datos sobrantes de tareas/modelos no inicien trabajo de fondo. Ejecuta paquetes pertinentes completos y confirma que no se omitieron por falta de configuración:
 
 ```sh
-# Set SCOPEWEAVER_PG_DSN to the package's isolated database before each run.
+# Set SCANTOOL_PG_DSN to the package's isolated database before each run.
 # Explicit configuration failures must fail the test.
 go test ./<package> -count=1
 go test -race -p 1 ./evidence ./db ./agent ./server -run 'TestEvidence|TestFindingTraffic|TestFindingEvidence|TestReportFindingAtomicContract|TestTaskArchive'

@@ -1,7 +1,7 @@
 package config
 
 import (
-	"os"
+	"github.com/cskwork/scopeweaver/internal/envcompat"
 	"strconv"
 	"strings"
 )
@@ -24,10 +24,7 @@ type LLM struct {
 
 // LLMEnv recognizes an explicitly empty modern value as an override too.
 func LLMEnv(suffix string) (string, bool) {
-	if v, ok := os.LookupEnv("SCOPEWEAVER_LLM_" + suffix); ok {
-		return v, true
-	}
-	return os.LookupEnv("ARTEX_LLM_" + suffix)
+	return envcompat.Lookup("LLM_" + suffix)
 }
 func ResolveLLM() LLM {
 	c := Load().LLM
@@ -57,22 +54,16 @@ func LocalLLMPolicy() (bool, []string) {
 	c := Load()
 	strict := c.LocalLLMOnly
 	cidrs := c.LocalLLMAllowedCIDRs
-	for _, prefix := range []string{"SCOPEWEAVER_", "ARTEX_"} {
-		if value, ok := os.LookupEnv(prefix + "LOCAL_LLM_ONLY"); ok {
-			parsed, err := strconv.ParseBool(strings.TrimSpace(value))
-			strict = parsed || err != nil // Malformed explicit security settings fail closed.
-			break
-		}
+	if value, ok := envcompat.Lookup("LOCAL_LLM_ONLY"); ok {
+		parsed, err := strconv.ParseBool(strings.TrimSpace(value))
+		strict = parsed || err != nil // Malformed explicit security settings fail closed.
 	}
-	for _, prefix := range []string{"SCOPEWEAVER_", "ARTEX_"} {
-		if value, ok := os.LookupEnv(prefix + "LOCAL_LLM_ALLOWED_CIDRS"); ok {
-			cidrs = nil
-			for _, part := range strings.Split(value, ",") {
-				if part = strings.TrimSpace(part); part != "" {
-					cidrs = append(cidrs, part)
-				}
+	if value, ok := envcompat.Lookup("LOCAL_LLM_ALLOWED_CIDRS"); ok {
+		cidrs = nil
+		for _, part := range strings.Split(value, ",") {
+			if part = strings.TrimSpace(part); part != "" {
+				cidrs = append(cidrs, part)
 			}
-			break
 		}
 	}
 	return strict, cidrs

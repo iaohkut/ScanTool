@@ -108,7 +108,7 @@ function check() {
   const generateTheme = changed.some(isThemeInput) && regularFiles.has(theme);
   if (targets.size === 0 && !generateTheme) return;
 
-  const snapshot = mkdtempSync(join(tmpdir(), "scopeweaver-staged-"));
+  const snapshot = mkdtempSync(join(tmpdir(), "scantool-staged-"));
   const stagedRoot = join(snapshot, "staged");
   try {
     // Project-aware Biome rules need real files and the rest of the staged web project.

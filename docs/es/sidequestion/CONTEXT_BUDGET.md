@@ -12,12 +12,12 @@ Corrección histórica original, 2026-09-11. La implementación trataba caracter
 - [Compresión de sesiones OpenCode](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/compaction.ts): estima la solicitud completa, reserva salida/margen, combina contenido reciente y resúmenes continuos y resume sin herramientas. Sus valores son 8000 tokens recientes y 4096 de salida de resumen.
 - [Recuperación de desbordamiento OpenCode](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/runner/llm.ts): intenta recuperar solo antes de empezar salida del asistente; las llamadas recuperadas no vuelven a entrar en la misma ruta.
 
-ARTEX tomó presupuestos separados, contenido reciente más resúmenes continuos y recuperación limitada. Conservó mensajes estructurados y emparejamiento de herramientas de norma v0.3.6 frente a fragmentos textuales de Grok. No escribió eventos de compresión al estilo OpenCode en la transcripción principal. ScopeWeaver conserva el diseño; las versiones citadas describen la implementación histórica.
+ARTEX tomó presupuestos separados, contenido reciente más resúmenes continuos y recuperación limitada. Conservó mensajes estructurados y emparejamiento de herramientas de norma v0.3.6 frente a fragmentos textuales de Grok. No escribió eventos de compresión al estilo OpenCode en la transcripción principal. ScanTool conserva el diseño; las versiones citadas describen la implementación histórica.
 
 ## Presupuesto de solicitud y ejecución
 
 - Los mensajes usan la estimación UTF-8 por bytes de bloques de norma con margen 4/3, más instrucciones de sistema, esquemas y sobrecarga de envoltorios. Es una estimación, no recuento exacto del modelo.
-- La salida paralela usa como máximo 8192 tokens y nunca supera el límite principal. `SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS` acepta límite del servidor entre 256 y 32768. No cambia modelo predeterminado ni parámetros de tarea principal.
+- La salida paralela usa como máximo 8192 tokens y nunca supera el límite principal. `SCANTOOL_BTW_MAX_OUTPUT_TOKENS` acepta límite del servidor entre 256 y 32768. No cambia modelo predeterminado ni parámetros de tarea principal.
 - Presupuesto de entrada = contexto menos salida y margen. Ventanas desconocidas usan 200K. El margen es 5%, limitado a 128–8192 tokens.
 - Los intercambios correctos se cargan por ordinal ascendente en lotes de hasta 20. Se conservan como máximo 20 originales, sin superar un cuarto del presupuesto de entrada ni 16K tokens.
 - Los excedentes actualizan un resumen continuo con procedencia histórica y hora de contexto. Las respuestas antiguas no son pruebas nuevas; ante conflictos prevalece la última instantánea principal.
@@ -36,7 +36,7 @@ POST acepta y devuelve la solicitud antes de preparar/comprimir en segundo plano
 
 ## Registro histórico de verificación
 
-Son resultados originales registrados para la corrección del 2026-09-11, no resultados nuevos de ScopeWeaver.
+Son resultados originales registrados para la corrección del 2026-09-11, no resultados nuevos de ScanTool.
 
 - Repetición de 19/20/21/50 intercambios, retención de conclusiones de más de 20 intercambios y reutilización de caché tras reinicio: comprobaciones automáticas correctas.
 - Respuestas chinas/contexto de código muy largos, presupuestos de fragmentos, emparejamiento de herramientas, instantáneas intactas e invalidación de caché para nuevas: comprobaciones automáticas correctas.
@@ -52,9 +52,9 @@ Comandos de verificación (solo BD de prueba aisladas):
 
 ```sh
 go test -race ./sidequestion ./db ./server -run 'TestSide|TestCheckpoint|TestSnapshot|TestBuildRequest|TestService|TestMainSide|TestTaskArchive' -count=1
-go build ./cmd/scopeweaver
+go build ./cmd/scantool
 npx tsc --noEmit
 npm run build -- --webpack
 ```
 
-La compilación histórica frontend usó una copia separada para no sobrescribir `.next` de la vista activa. El candidato era `/private/tmp/artex-btw-budget-candidate`, copiado a `/private/tmp/artex-btw-preview/artex` e iniciado. El binario anterior se respaldó allí como `artex.before-context-budget`. Son rutas de aquella ejecución, no archivos distribuidos con ScopeWeaver.
+La compilación histórica frontend usó una copia separada para no sobrescribir `.next` de la vista activa. El candidato era `/private/tmp/artex-btw-budget-candidate`, copiado a `/private/tmp/artex-btw-preview/artex` e iniciado. El binario anterior se respaldó allí como `artex.before-context-budget`. Son rutas de aquella ejecución, no archivos distribuidos con ScanTool.

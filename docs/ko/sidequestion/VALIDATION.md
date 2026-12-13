@@ -2,7 +2,7 @@
 
 [English](../../../sidequestion/VALIDATION.md) · 한국어 · [简体中文](../../zh-Hans/sidequestion/VALIDATION.md) · [繁體中文](../../zh-Hant/sidequestion/VALIDATION.md) · [日本語](../../ja/sidequestion/VALIDATION.md) · [Español](../../es/sidequestion/VALIDATION.md)
 
-원본의 과거 기록입니다. 날짜: 2026-09-10. 브랜치: `codex/btw-side-question`. 기준: `8dae851b9b622f2ff2631f332fde9719d0b16fba`. 새 ScopeWeaver 결과가 아닙니다.
+원본의 과거 기록입니다. 날짜: 2026-09-10. 브랜치: `codex/btw-side-question`. 기준: `8dae851b9b622f2ff2631f332fde9719d0b16fba`. 새 ScanTool 결과가 아닙니다.
 
 독립 PostgreSQL 테스트 DB와 데이터 디렉터리를 사용했습니다. 실제 모델 자격 증명은 해당 환경에만 주입했으며 코드나 기록에 저장하지 않았습니다. 제품 기본 모델도 바꾸지 않았습니다. Go 1.26.3, norma v0.3.6, Next.js 16.2.9.
 
@@ -34,7 +34,7 @@
 | TypeScript와 운영 빌드 | 통과 | `npx tsc --noEmit`、`npm run build` |
 | 새 프런트엔드 모듈 Biome | 통과 | `biome check`, 새 모듈 세 개 |
 
-`SCOPEWEAVER_PG_DSN`을 운영 DB가 아닌 별도 폐기 가능한 DB로 지정하여 자동 검사를 재현합니다:
+`SCANTOOL_PG_DSN`을 운영 DB가 아닌 별도 폐기 가능한 DB로 지정하여 자동 검사를 재현합니다:
 
 ```sh
 go test -race ./agent ./db ./server ./sidequestion ./llmrec ./llmpool \

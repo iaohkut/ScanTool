@@ -6,7 +6,7 @@
 
 各語言版本請見本頁上方導覽。
 
-上游歷史記錄。日期：2026-09-10。分支：`codex/btw-side-question`。基準：`8dae851b9b622f2ff2631f332fde9719d0b16fba`。這些並非新的 ScopeWeaver 結果。
+上游歷史記錄。日期：2026-09-10。分支：`codex/btw-side-question`。基準：`8dae851b9b622f2ff2631f332fde9719d0b16fba`。這些並非新的 ScanTool 結果。
 
 使用隔離 PostgreSQL 測試資料庫與資料目錄。真實模型憑證僅注入該環境，未寫入原始碼或本記錄。產品預設模型未變更。Go 1.26.3、norma v0.3.6、Next.js 16.2.9。
 
@@ -40,7 +40,7 @@
 | TypeScript 與正式建置 | 通過 | `npx tsc --noEmit`, `npm run build` |
 | 新增前端模組的 Biome | 通過 | `biome check`, 三個新模組 |
 
-重現自動檢查時，將 `SCOPEWEAVER_PG_DSN` 設為獨立可拋棄資料庫，絕不用正式資料庫：
+重現自動檢查時，將 `SCANTOOL_PG_DSN` 設為獨立可拋棄資料庫，絕不用正式資料庫：
 
 
 

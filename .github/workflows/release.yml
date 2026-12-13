@@ -49,19 +49,19 @@ jobs:
           path: server/webui/dist
       - name: Build and package with build.sh
         env:
-          SCOPEWEAVER_TARGET_OS: ${{ matrix.goos }}
-          SCOPEWEAVER_TARGET_ARCH: ${{ matrix.goarch }}
-          SCOPEWEAVER_BUILD_VERSION: ${{ github.ref_name }}
-          SCOPEWEAVER_SKIP_FRONTEND: "1"
-          SCOPEWEAVER_SKIP_NPM_CI: "1"
-          SCOPEWEAVER_COMPRESS: "0"
-          SCOPEWEAVER_PACKAGE: "1"
-          SCOPEWEAVER_PACKAGE_DIR: dist
+          SCANTOOL_TARGET_OS: ${{ matrix.goos }}
+          SCANTOOL_TARGET_ARCH: ${{ matrix.goarch }}
+          SCANTOOL_BUILD_VERSION: ${{ github.ref_name }}
+          SCANTOOL_SKIP_FRONTEND: "1"
+          SCANTOOL_SKIP_NPM_CI: "1"
+          SCANTOOL_COMPRESS: "0"
+          SCANTOOL_PACKAGE: "1"
+          SCANTOOL_PACKAGE_DIR: dist
         run: |
-          ./build.sh --target "${SCOPEWEAVER_TARGET_OS}/${SCOPEWEAVER_TARGET_ARCH}"
+          ./build.sh --target "${SCANTOOL_TARGET_OS}/${SCANTOOL_TARGET_ARCH}"
       - name: Smoke test Linux amd64 binary
         if: matrix.goos == 'linux' && matrix.goarch == 'amd64'
-        run: dist/scopeweaver-linux-amd64/scopeweaver -h
+        run: dist/scantool-linux-amd64/scantool -h
       - uses: actions/upload-artifact@v4
         with:
           name: pkg-${{ matrix.goos }}-${{ matrix.goarch }}
@@ -88,7 +88,7 @@ jobs:
         run: |
           changelog="log/changelog-${GITHUB_REF_NAME}.md"
           sed "s#](\.\./#](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_REF_NAME}/#g" "$changelog" > "$RUNNER_TEMP/notes.md"
-          echo "title=$(head -n 1 "$changelog" | sed -e 's/^# *//' -e 's/^ScopeWeaver *//')" >> "$GITHUB_OUTPUT"
+          echo "title=$(head -n 1 "$changelog" | sed -e 's/^# *//' -e 's/^ScanTool *//')" >> "$GITHUB_OUTPUT"
       - uses: softprops/action-gh-release@v2
         with:
           name: ${{ steps.notes.outputs.title }}

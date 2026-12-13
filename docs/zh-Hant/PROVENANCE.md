@@ -1,5 +1,7 @@
 [English](../PROVENANCE.md) · [한국어](../ko/PROVENANCE.md) · [简体中文](../zh-Hans/PROVENANCE.md) · 繁體中文 · [日本語](../ja/PROVENANCE.md) · [Español](../es/PROVENANCE.md)
 
+> **已更名為 ScanTool。** 產品名稱由 ScopeWeaver 改為 ScanTool，請參閱[從 ScopeWeaver 升級](../../README.zh-Hant.md#從-scopeweaver-升級)。以下項目保留其日期當時使用的名稱。GitHub 儲存庫、容器映像檔路徑與 Go 模組路徑維持不變，`SCOPEWEAVER_*` 與 `ARTEX_*` 環境變數名稱仍受支援。
+
 <a id="scopeweaver-provenance-and-modifications"></a>
 
 # ScopeWeaver 來源與修改
@@ -10,7 +12,7 @@ ScopeWeaver 為 [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) 的獨立�
 
 **2026-10-02** 的 ScopeWeaver 修改包括產品名稱、英文預設／韓文可選的介面與訊息、文件與內附代理程式指引、設定／建置／啟動／更新／重設密碼提示、報告與代理程式語言處理及發行命名。執行檔為 `scopeweaver`（Windows 為 `scopeweaver.exe`）；封存檔命名為 `scopeweaver-<version>-<os>-<arch>.zip`。Docker Compose 在本機建置簽出的原始碼。發行工作流程以本儲存庫與 GHCR 為目標。
 
-原始 `LICENSE` 保持不變。原作者、貢獻者致謝與上游變更歷史仍歸屬 ARTEX。Go 模組為 `github.com/cskwork/scopeweaver`，來源入口為 `./cmd/scopeweaver`，以 `SCOPEWEAVER_*` 環境變數為主；為保持升級相容性，繼續保留舊版 `ARTEX_*` 環境變數回退、`artex` 資料庫預設值與 `ARTEX` 登入名稱。
+原始 `LICENSE` 保持不變。原作者、貢獻者致謝與上游變更歷史仍歸屬 ARTEX。Go 模組為 `github.com/cskwork/scopeweaver`，來源入口為 `./cmd/scantool`，以 `SCOPEWEAVER_*` 環境變數為主；為保持升級相容性，繼續保留舊版 `ARTEX_*` 環境變數回退、`artex` 資料庫預設值與 `ARTEX` 登入名稱。
 
 此修改日期並非版本標籤，也不表示已發布二進位版本或容器映像檔。`sidequestion/` 下的歷史驗證文件描述上游執行，並非新的 ScopeWeaver 驗證收據。歷史 JSON 翻譯會保留技術識別碼與測量值，並標示敘述文字為譯文。
 
@@ -32,7 +34,7 @@ ScopeWeaver 為 [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX) 的獨立�
 
 本地修正讓執行器在結算期間保留其原始超時上下文，補上重試測試缺少的用戶端，按小視窗調整預設壓縮節奏，並防止有實質收益的摘要合併一直得不到執行。修正還僅學習明確且更小的上下文限制，防止已學習上限增加，並區分輸出長度錯誤與上下文溢出。原始歷史與封存保持完整；無法再縮減的視圖仍明確失敗。過時的小視窗限制測試改為正向的合併測試。
 
-`third_party/norma/README.scopeweaver.md` 列出全部十個修改過的上游檔案與四個新增檔案。每個修改過的上游檔案均帶有顯著的修改聲明。其他上游檔案、原始授權條款與模組中繼資料保持不變。匯出簽名與序列化格式不變；列出的行為修正屬於有意變更。
+`third_party/norma/README.scantool.md` 列出全部十個修改過的上游檔案與四個新增檔案。每個修改過的上游檔案均帶有顯著的修改聲明。其他上游檔案、原始授權條款與模組中繼資料保持不變。匯出簽名與序列化格式不變；列出的行為修正屬於有意變更。
 
 根模組替代配置與 Docker 依賴複製順序會選用此原始碼。完整 Apache 授權條款也已納入 `THIRD_PARTY_NOTICES.txt`，供既有封存檔／容器封裝使用。後端 CI 工作會單獨執行完整巢狀 SDK 測試套件；根套件遍歷不會包含它。不包含向上游儲存庫發佈或資料庫遷移。
 

@@ -29,7 +29,7 @@ import (
 
 func trafficEvidenceServer(t *testing.T) (*Server, *db.RecordedFinding, func(string, string, string) *httptest.ResponseRecorder) {
 	t.Helper()
-	dbtest.DSN(t) // skip unless ARTEX_TEST_DSN points at a throwaway DB
+	dbtest.DSN(t) // skip unless SCANTOOL_TEST_DSN points at a throwaway DB
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
 		t.Fatal(err)

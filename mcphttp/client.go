@@ -248,7 +248,7 @@ func (c *Client) initialize(ctx context.Context) error {
 	if _, err := c.call(ctx, "initialize", map[string]any{
 		"protocolVersion": version,
 		"capabilities":    map[string]any{},
-		"clientInfo":      map[string]any{"name": "scopeweaver", "version": "0.2"},
+		"clientInfo":      map[string]any{"name": "scantool", "version": "0.2"},
 	}); err != nil {
 		return err
 	}

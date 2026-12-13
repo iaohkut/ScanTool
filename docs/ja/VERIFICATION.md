@@ -143,7 +143,7 @@ return tsx.GoalMet, tsx.Reason, err
 ```
 最初の旧行はセッション全体を待ち、次の行はその後で初めて目標の結果を公開します。追加行は、キャプチャの開始前に次のリクエスト境界を設定します。現在の応答、実際のツール結果、遅れた使用量、会話記録を完了させ、その後、上流使用量0で内容のないローカル `end_turn` を返し、証明後の不要な `Compactor.Pre` を省略します。選択された圧縮処理、任意の `ContextView`、証明前・復旧時の通常動作、既存のプロバイダー・ツールラッパーは保持します。元の `ToolUseID` と応答の成功・失敗の条件確認により、遅れたハンドラーが古い失敗証明を後の成功応答に帰属させるのを防ぎます。最新の証明の発生元は compare-and-swap で保持し、古い発生元や不明な発生元が新しい有効な証明を消すことはできません。コンシューマーが直ちに停止する場合も含め、エラーを引き渡す前に失敗の記録処理を行います。
 
-ラボの具体例では、**独立した CLI R11 候補**で、finding ノード `5` が **2026-10-17 18:36:24+09:00** に goal `2` を証明しました。元の本番障害ではありません。未変更の420秒ハーネスが84秒後の **18:37:48+09:00** に一時停止したときも、モデル出力はまだ動いていました。この実行には正確に GET 1回、intent 1件、finding 1件がありました。記録は `scopeweaver-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt` です。これは完了待ちを示すものであり、根底にあるプロバイダー遅延の原因を示すものではありません。反例として、部分的な証明や拒否された証明は通常どおり続行しなければなりません。失敗した証明応答は実際のエラー・回復経路を保持し、ローカル完了の条件を満たせません。
+ラボの具体例では、**独立した CLI R11 候補**で、finding ノード `5` が **2026-10-17 18:36:24+09:00** に goal `2` を証明しました。元の本番障害ではありません。未変更の420秒ハーネスが84秒後の **18:37:48+09:00** に一時停止したときも、モデル出力はまだ動いていました。この実行には正確に GET 1回、intent 1件、finding 1件がありました。記録は `scantool-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt` です。これは完了待ちを示すものであり、根底にあるプロバイダー遅延の原因を示すものではありません。反例として、部分的な証明や拒否された証明は通常どおり続行しなければなりません。失敗した証明応答は実際のエラー・回復経路を保持し、ローカル完了の条件を満たせません。
 
 元のソースの検証は、制御されたプロバイダーと使い捨て PostgreSQL を使い、有料推論は行っていません。
 
@@ -177,7 +177,7 @@ S18 は、指定した使い捨てデータベース内で S7 の専用スキー
 | 保存済み公開ツールシナリオ | S11：メインエージェント・プランナーのコールバック全10ケース合格。S12：過去の系譜、出典の来歴、無関係・間接の親の拒否が合格。S3：無効な kind・空白 summary の拒否、部分エラー、起点リンクの省略・空・null が合格 |
 | `go build ./...`、`go vet ./...`、差分の空白チェック | 合格 |
 
-`TestStockMetadataRuntimePostgres` と `TestEngineTerminalProofPersistsAuthenticReceipt` は、`scopeweaver_test_*` を選ぶ明示的な使い捨て `SCOPEWEAVER_TEST_DSN` を要求します。データベースを所有するテストロールは、`make test-db` と同様に **NOCREATEDB** で構いません。各フィクスチャは自分の `stock_*` スキーマを作り、選択済みデータベースと他の接続オプションを保持したまま、プール内のすべての接続の `search_path` をそのスキーマだけに設定します。テストはストアを閉じてから、自分のスキーマだけを `CASCADE` で削除します。後処理のエラーは報告しますが、スキーマ削除自体は、漏れたアイドル接続を検出しません。`TestStockFixtureIsolationAndCleanup` は、複数のプール接続、親テーブルが見えないこととその保持、スキーマ削除を確認します。分離は `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2` で再現できます。本番データベースの権限とスキーマは変わりません。このフィクスチャ修正は、以前の子データベース・CREATE DATABASE 要件に取って代わります。
+`TestStockMetadataRuntimePostgres` と `TestEngineTerminalProofPersistsAuthenticReceipt` は、`scantool_test_*` を選ぶ明示的な使い捨て `SCANTOOL_TEST_DSN` を要求します。データベースを所有するテストロールは、`make test-db` と同様に **NOCREATEDB** で構いません。各フィクスチャは自分の `stock_*` スキーマを作り、選択済みデータベースと他の接続オプションを保持したまま、プール内のすべての接続の `search_path` をそのスキーマだけに設定します。テストはストアを閉じてから、自分のスキーマだけを `CASCADE` で削除します。後処理のエラーは報告しますが、スキーマ削除自体は、漏れたアイドル接続を検出しません。`TestStockFixtureIsolationAndCleanup` は、複数のプール接続、親テーブルが見えないこととその保持、スキーマ削除を確認します。分離は `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2` で再現できます。本番データベースの権限とスキーマは変わりません。このフィクスチャ修正は、以前の子データベース・CREATE DATABASE 要件に取って代わります。
 
 最初の S3 ハーネス試行は、無効な状態 `open` の hint を投入した際に失敗しました。合格した再実行の前に、製品やアサーションを変えず、フィクスチャを既存の `active` 状態に修正しました。最終の S7 セットアップも、他のテストが親データベースにデータを入れた後で2回合格しました。これらのチェックは契約と互換性の動作を確立するものであり、以前の実際の Flash の重複・タイムアウトの原因を示しません。このブランチでは、完全な `go test ./...`、フロントエンド・ブラウザーチェック、正確な候補の必須 CI ジョブ7件が未完了です。マージやリリースは主張しません。
 
@@ -193,7 +193,7 @@ S18 は、指定した使い捨てデータベース内で S7 の専用スキー
 
 実際の PostgreSQL の終了確認は、閉じて開き直した際の永続化と最終書き込み失敗の注入を含む 11 テスト・サブテストが合格しました。主プロセスは 4 テストが合格し、正常終了 0、再起動 75、上限付きの失敗、実際にポート使用中で起動失敗した場合の削除処理を確認しました。対象を絞ったプロキシ・起動・ロケール回帰も合格。Windows の全バックエンドは 1,975 合格、2 失敗、15 スキップでした。1 件は未変更のシンボリックリンク作成権限の制限、もう 1 件は新診断 2 件によりカタログ期待値が変わったもので、完全性検査を外さず 1,980 から 1,982 に更新しました。修正版カタログは別途検証しています。残りのプラットフォーム結果は Linux・ホスト型検査が必要です。
 
-フロントエンドは 65 テストと静的エクスポートに合格し、既存の POSIX 形式 npm スクリプトには Git Bash を使いました。アダプターは 7 テストと構文検査、対象を絞ったバックエンドの静的解析も合格しました。ユーザー DB、実際のオンライン対象、実際の通知は使わず、DB 書き込みの各実行で個別の `scopeweaver_test_*` を作成・削除しました。マージやリリースは主張しません。
+フロントエンドは 65 テストと静的エクスポートに合格し、既存の POSIX 形式 npm スクリプトには Git Bash を使いました。アダプターは 7 テストと構文検査、対象を絞ったバックエンドの静的解析も合格しました。ユーザー DB、実際のオンライン対象、実際の通知は使わず、DB 書き込みの各実行で個別の `scantool_test_*` を作成・削除しました。マージやリリースは主張しません。
 
 <a id="chat-controls-and-context-2026-10-16"></a>
 ## チャットの操作とコンテキスト（2026-10-16）
@@ -273,7 +273,7 @@ main `33b131e` に基づく `feat/ollama-zero-egress-hardening` のローカル�
 | フロントエンドの単体・言語テスト（`npm --prefix web test`）| 45 合格、失敗 0 |
 | 本番の静的エクスポート（`npm --prefix web run build:static`）| TypeScript と全 31 ページを含め合格 |
 | ブラウザーと認証付きバックエンド経由の、実ホストのインストール済みモデル検出 | 未保存の新規プロファイル、同じマシンの Ollama、空のプロキシ・キーで合格 |
-| UI 埋め込みバイナリと新しい `scopeweaver_test_default_final` DB での拡張した全ブラウザースモーク | 43 合格、失敗 0（スモーク 31 + ダッシュボード 12）。英語・韓国語で 3 テンプレートの既定モデル、形式の直接選択、クラウド互換性、メタデータのみの選択、失敗・空の検出、手編集と遅い応答の拒否、下書き・既存プロファイルの再表示、既存の初期設定・ログイン・言語・SSE・ダッシュボードを確認 |
+| UI 埋め込みバイナリと新しい `scantool_test_default_final` DB での拡張した全ブラウザースモーク | 43 合格、失敗 0（スモーク 31 + ダッシュボード 12）。英語・韓国語で 3 テンプレートの既定モデル、形式の直接選択、クラウド互換性、メタデータのみの選択、失敗・空の検出、手編集と遅い応答の拒否、下書き・既存プロファイルの再表示、既存の初期設定・ログイン・言語・SSE・ダッシュボードを確認 |
 
 実ホストの `/api/tags` は `qwen2.5-coder:7b`、`qwen3:4b`、`embeddinggemma:latest` を返しました。ブラウザーは、`tools` を宣言する最初のモデル **`qwen2.5-coder:7b`** を選択。メタデータは `completion`、`tools`、`insert`、7.6B パラメーター、Q4_K_M でした。`qwen3:4b` も `tools`、`embeddinggemma:latest` は `embedding` のみを宣言しました。
 
@@ -294,7 +294,7 @@ PR を開く前に記録した `feat/ollama-native-flexible-providers` のロー
 | TypeScript と本番の静的エクスポート | 合格。最終のヘルス UI 変更後に再ビルド |
 | フロントエンドの依存関係監査（`npm audit`）| 脆弱性 0 |
 | ビルド | 最終ヘルス UI の変更後に、UI 埋め込み `CGO_ENABLED=0` バイナリを再ビルド。Windows amd64 の `CGO_ENABLED=0` クロスビルドも合格（Windows ネイティブ実行は未確認）|
-| 実際の UI 埋め込みバイナリと新しい `scopeweaver_test_ollama_final_health` DB でのブラウザースモーク（`npm run smoke`）| 37 合格、失敗 0（スモーク 25 + ダッシュボード 12）。3 つの英語・韓国語 Ollama テンプレートの暗黙の要求なし、キーなし保存・有効化、キーなしローカル互換とキー不足の公開クラウドのヘルス、クラウド形式と編集可能な GLM、モデル別のメタデータ・ツール警告、正確な不足モデルの取得コマンド、ツール・コンテキスト・読み込み・速度の診断、既定で無効のローカル限定方針、既存の 3 言語の初期設定・ログイン・言語・下書き・SSE・承認使用量を確認 |
+| 実際の UI 埋め込みバイナリと新しい `scantool_test_ollama_final_health` DB でのブラウザースモーク（`npm run smoke`）| 37 合格、失敗 0（スモーク 25 + ダッシュボード 12）。3 つの英語・韓国語 Ollama テンプレートの暗黙の要求なし、キーなし保存・有効化、キーなしローカル互換とキー不足の公開クラウドのヘルス、クラウド形式と編集可能な GLM、モデル別のメタデータ・ツール警告、正確な不足モデルの取得コマンド、ツール・コンテキスト・読み込み・速度の診断、既定で無効のローカル限定方針、既存の 3 言語の初期設定・ログイン・言語・下書き・SSE・承認使用量を確認 |
 | Compose の認証情報 | 実際の `network_mode: none` コンテナーで、環境変数と `FromEnv` を通す 11 ケースが合格 |
 | インストーラーとパッケージ | 英語・韓国語の選択を含む計 8 ケース、両言語各 5 アーカイブが合格 |
 | リリース告知（Python 3.12）| 6 テスト合格 |
@@ -305,7 +305,7 @@ PR を開く前に記録した `feat/ollama-native-flexible-providers` のロー
 
 ホストの Ollama 0.32.15 と `qwen3:4b` を、ネイティブのストリーミング API で使用しました:
 
-- SDK の合成ツールを使うストリーミング検査で、モデルが `record_fact` を呼び、ScopeWeaver がローカル実行して結果を再生し、ターンが完了しました。プラットフォーム DB の `record_fact` ではありません。
+- SDK の合成ツールを使うストリーミング検査で、モデルが `record_fact` を呼び、ScanTool がローカル実行して結果を再生し、ターンが完了しました。プラットフォーム DB の `record_fact` ではありません。
 - 32K を要求し、`/api/ps` は 32,768 の割り当てを報告しました。
 - 正確な使用量は、ストリーミングのターンが入力 186 / 出力 750、完了ターンが入力 826 / 出力 193 でした。
 - 実際の API でキーなし保存・有効化に合格。診断は `tool_call_verified` と `context_verified` が true、コンテキスト 32,768、読み込み 2.225375 ms、29.231 トークン/秒、待ち時間 18,958 ms。**1 回のウォーム実行であり、コールド起動のベンチマークやハードウェア全般への一般化ではありません。**
@@ -317,7 +317,7 @@ PR を開く前に記録した `feat/ollama-native-flexible-providers` のロー
 
 ツール呼び出しの診断合格は通信経路の証明であり、モデルがタスクを完了できる証明ではありません。
 
-- `qwen2.5-coder:7b` は `tools` を宣言しますが、通信の `tool_calls` でなく `assistant.content` にツール風 JSON を書き、Bash や事実のツールは実行されませんでした。ScopeWeaver は正しくテキストとして保持しました。
+- `qwen2.5-coder:7b` は `tools` を宣言しますが、通信の `tool_calls` でなく `assistant.content` にツール風 JSON を書き、Bash や事実のツールは実行されませんでした。ScanTool は正しくテキストとして保持しました。
 - `qwen3:4b` は長いメインプロンプトに対して考え、期待マーカーをテキストで書きました。タスクワーカーでは上記の Bash を実行しましたが、360 秒で一時停止し、`record_fact` や自律完了はありません。ツール 1 回の成功は自律完了を実証しません。
 
 **どのローカルモデルについても、最初から最後までの自律タスク完了やセキュリティ評価品質を主張せず、7B 級を完全なエージェントとして検証していません。** [ハードウェアの目安](llm-providers.md#hardware-tiers)は推定で、ベンチマークではありません。
@@ -330,13 +330,13 @@ PR を開く前に記録した `feat/ollama-native-flexible-providers` のロー
 <a id="running-database-backed-tests"></a>
 ## DB を使うテストの実行
 
-`db`、`server`、`agent` は PostgreSQL を必要とします。接続先は環境変数 `SCOPEWEAVER_TEST_DSN` **のみ**から解決し、アプリ自身の DSN（`SCOPEWEAVER_PG_DSN` / `config.json`）には戻りません。実行中アプリの本番 DB を `go test` が変更しないための意図した設計です。
+`db`、`server`、`agent` は PostgreSQL を必要とします。接続先は環境変数 `SCANTOOL_TEST_DSN` **のみ**から解決し、アプリ自身の DSN（`SCANTOOL_PG_DSN` / `config.json`）には戻りません。実行中アプリの本番 DB を `go test` が変更しないための意図した設計です。
 
-- **`SCOPEWEAVER_TEST_DSN` が未設定** → DB を使うすべてのテストをスキップし、DB には
+- **`SCANTOOL_TEST_DSN` が未設定** → DB を使うすべてのテストをスキップし、DB には
   触れません。
-- **`SCOPEWEAVER_TEST_DSN` に使い捨て DB を設定** → その DB に対して実行します。
-- **`SCOPEWEAVER_TEST_DSN` がアプリと同じ DB に解決**（同じホスト、
-  ポート、DB 名）→ 接続前に `refusing to run tests against the live database; point SCOPEWEAVER_TEST_DSN at a throwaway DB` で即座に失敗します。
+- **`SCANTOOL_TEST_DSN` に使い捨て DB を設定** → その DB に対して実行します。
+- **`SCANTOOL_TEST_DSN` がアプリと同じ DB に解決**（同じホスト、
+  ポート、DB 名）→ 接続前に `refusing to run tests against the live database; point SCANTOOL_TEST_DSN at a throwaway DB` で即座に失敗します。
 
 最も簡単な実行方法:
 
@@ -344,12 +344,12 @@ PR を開く前に記録した `feat/ollama-native-flexible-providers` のロー
 make test-db
 ```
 
-`make test-db`（`scripts/test-db.sh`）は、`sw_user_test` 所有の `scopeweaver_test_<pid>` を作成し、`SCOPEWEAVER_TEST_DSN` を向け、`go test ./db/ ./server/ ./agent/ -count=1` を実行して、失敗時も終了時に削除します。ローカル PostgreSQL に合わせて `TEST_DB_ROLE`、`TEST_DB_HOST`、`TEST_DB_NAME` を上書きできます。DB 名は `scopeweaver_test_`（アダプター E2E は `scopeweaver_adapter_`）で始めてください。
+`make test-db`（`scripts/test-db.sh`）は、`sw_user_test` 所有の `scantool_test_<pid>` を作成し、`SCANTOOL_TEST_DSN` を向け、`go test ./db/ ./server/ ./agent/ -count=1` を実行して、失敗時も終了時に削除します。ローカル PostgreSQL に合わせて `TEST_DB_ROLE`、`TEST_DB_HOST`、`TEST_DB_NAME` を上書きできます。DB 名は `scantool_test_`（アダプター E2E は `scantool_adapter_`）で始めてください。
 
-自分で管理する DB で一部だけ実行する場合、`SCOPEWEAVER_TEST_DSN` を設定し `go test` を直接呼びます:
+自分で管理する DB で一部だけ実行する場合、`SCANTOOL_TEST_DSN` を設定し `go test` を直接呼びます:
 
 ```bash
-export SCOPEWEAVER_TEST_DSN='postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable'
+export SCANTOOL_TEST_DSN='postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable'
 go test ./server/ -run TestSomething -count=1
 ```
 
@@ -384,7 +384,7 @@ Go の件数は親とサブテストを含みます。ネイティブの 13 ス�
 <a id="historical-verification--2026-10-03"></a>
 ## 過去の検証 — 2026-10-03
 
-上流 ARTEX `160fe13` に基づく英語・韓国語版 ScopeWeaver について、**2026-10-03** に記録した検証です。使い捨て PostgreSQL とローカルのテスト用実装を使います。ソースの提供であり、バイナリやコンテナーは未公開でした。
+上流 ARTEX `160fe13` に基づく英語・韓国語版 ScanTool について、**2026-10-03** に記録した検証です。使い捨て PostgreSQL とローカルのテスト用実装を使います。ソースの提供であり、バイナリやコンテナーは未公開でした。
 
 | 検査 | 結果 |
 | --- | --- |
@@ -409,9 +409,9 @@ Go の件数は親とサブテストを含みます。ネイティブの 13 ス�
 <a id="inherited-issues-at-the-time"></a>
 ### 当時継承していた問題
 
-`TestGraphOverviewExpandsAssociatedCompanyScope` は、ScopeWeaver と未変更の上流の両方で `task scope missing: <nil>` により失敗しました。上流 `06a43f3` が意図的に簡潔にしたグラフ概要に対し、テストが詳細スコープを期待していました。`75a706d` で `TestGraphOverviewKeepsAssociatedCompanyScopeCompact` に置き換え、簡潔な概要と保存済みの企業スコープを直接確認します。その後、バックエンド全体の CI は合格しています。
+`TestGraphOverviewExpandsAssociatedCompanyScope` は、ScanTool と未変更の上流の両方で `task scope missing: <nil>` により失敗しました。上流 `06a43f3` が意図的に簡潔にしたグラフ概要に対し、テストが詳細スコープを期待していました。`75a706d` で `TestGraphOverviewKeepsAssociatedCompanyScopeCompact` に置き換え、簡潔な概要と保存済みの企業スコープを直接確認します。その後、バックエンド全体の CI は合格しています。
 
-`TestTaskMetadataPatchReturnsRenameAndPin` は、上流の検証で一時ディレクトリ削除の断続的な失敗を起こしていました。最終の ScopeWeaver server 実行では合格し、隠すための無関係なライフサイクル変更は行っていません。
+`TestTaskMetadataPatchReturnsRenameAndPin` は、上流の検証で一時ディレクトリ削除の断続的な失敗を起こしていました。最終の ScanTool server 実行では合格し、隠すための無関係なライフサイクル変更は行っていません。
 
 上流のモックプレビューには通知のメタデータのモックがなく、通知ページはエラーになります。**実際のバックエンドの通知ページとチャンネル追加フォームは、両言語で合格**しました。検証中の通知送信はありません。
 
@@ -421,11 +421,11 @@ v0.1.0 の検証は、**npm audit の指摘 14 件（重大 1、高 9、中 4）
 ### 過去の範囲と制限
 
 - 任意の `TestLiveContextReview` は非公開の外部プロバイダー設定が必要なため未実行です。有料モデル、外部対象のスキャン、実通知は行っていません。
-- GLM テストはローカルの要求・応答契約を証明し、アカウントの権利や可用性は証明しません。Coding Plan は公式ツールに制限され、ScopeWeaver は対象外です。[プロバイダー設定](llm-providers.md)を参照。
+- GLM テストはローカルの要求・応答契約を証明し、アカウントの権利や可用性は証明しません。Coding Plan は公式ツールに制限され、ScanTool は対象外です。[プロバイダー設定](llm-providers.md)を参照。
 - Docker イメージと Windows バッチの実行は未検証です。パッケージのテスト用ケースは、Windows の実行確認を主張しません。
 - 初期設定は認証済みルートに到達しましたが、window の load 待ちが 1 回タイムアウトしました。その後、実 API で初期化と新パスワードを確認しました。
 - ユーザー入力、保存済み証拠、編集したプロンプト、通信の識別子、過去の解析マーカー、Unicode のテストデータ、元の上流の画像は、内容を保持します。英語・韓国語版は任意のユーザーデータや外部ツールの出力を翻訳しません。
-- `sidequestion/` の過去の検証資料は上流の作業を記述し、新しい ScopeWeaver の実行ではありません。
+- `sidequestion/` の過去の検証資料は上流の作業を記述し、新しい ScanTool の実行ではありません。
 
 現在のリモート検査は [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml) で確認できます。
 

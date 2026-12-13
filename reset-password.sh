@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reset the administrator password stored as bcrypt in settings/auth.password_hash.
-# Local connection precedence: CLI fields, --dsn/SCOPEWEAVER_PG_DSN (or legacy ARTEX_PG_DSN), config.json.
+# Local connection precedence: CLI fields, --dsn/SCANTOOL_PG_DSN (or legacy SCOPEWEAVER_/ARTEX_PG_DSN), config.json.
 # Docker mode runs psql inside the PostgreSQL container (no published port needed).
 # The new password is passed through the environment and psql \getenv, not argv.
 # psql :'newpw' quotes the value safely; pgcrypto generates a compatible bcrypt hash.
@@ -32,7 +32,7 @@ normalize_language() (
     *) printf en ;;
   esac
 )
-LANG_SEL=$(normalize_language "${SCOPEWEAVER_LANGUAGE:-${ARTEX_LANGUAGE:-en}}")
+LANG_SEL=$(normalize_language "${SCANTOOL_LANGUAGE:-${SCOPEWEAVER_LANGUAGE:-${ARTEX_LANGUAGE:-en}}}")
 # msg EN KO HANS HANT JA ES; no runtime catalog or extra packaging dependency.
 msg() {
   case "$LANG_SEL" in
@@ -62,7 +62,7 @@ die() { echo "$(msg "Error: $*" "오류: $*" "错误：$*" "錯誤：$*" "エラ
 info() { echo "· $*" >&2; }
 
 usage() {
-  echo "$(msg 'Reset ScopeWeaver administrator password (legacy username ARTEX).' 'ScopeWeaver 관리자 비밀번호 재설정 (기존 사용자 이름 ARTEX).' "重置 ScopeWeaver 管理员密码（旧用户名为 ARTEX）。" "重設 ScopeWeaver 管理員密碼（原使用者名稱為 ARTEX）。" "ScopeWeaver の管理者パスワードをリセットします（従来のユーザー名は ARTEX）。" "Restablece la contraseña de administrador de ScopeWeaver (nombre de usuario heredado: ARTEX).")"
+  echo "$(msg 'Reset ScanTool administrator password (legacy username ARTEX).' 'ScanTool 관리자 비밀번호 재설정 (기존 사용자 이름 ARTEX).' "重置 ScanTool 管理员密码（旧用户名为 ARTEX）。" "重設 ScanTool 管理員密碼（原使用者名稱為 ARTEX）。" "ScanTool の管理者パスワードをリセットします（従来のユーザー名は ARTEX）。" "Restablece la contraseña de administrador de ScanTool (nombre de usuario heredado: ARTEX).")"
   echo "$(msg 'Usage: ./reset-password.sh [options]; prompts for a password when omitted.' '사용법: ./reset-password.sh [옵션]; 비밀번호 생략 시 입력을 요청합니다.' "用法：./reset-password.sh [options]；省略密码时将提示输入。" "用法：./reset-password.sh [options]；未提供密碼時會提示輸入。" "使用法: ./reset-password.sh [options]。パスワードを省略すると入力を求めます。" "Uso: ./reset-password.sh [options]; se pedirá la contraseña si se omite.")"
   echo '-m/--mode local|docker; --dsn DSN; --config PATH; --sslmode MODE'
   echo '-H/--host HOST; -P/--port PORT; -U/--user USER; -W/--db-password PASSWORD'
@@ -141,7 +141,7 @@ apply_config_fields() {
 
 # Detect deployment mode.
 if [[ -z "$MODE" ]]; then
-  if [[ -n "$DSN$HOST$USER$DBNAME" || -n "${SCOPEWEAVER_PG_DSN:-${ARTEX_PG_DSN:-}}" || -f "${CONFIG:-config.json}" ]]; then
+  if [[ -n "$DSN$HOST$USER$DBNAME" || -n "${SCANTOOL_PG_DSN:-${SCOPEWEAVER_PG_DSN:-${ARTEX_PG_DSN:-}}}" || -f "${CONFIG:-config.json}" ]]; then
     MODE="local"
   elif command -v docker >/dev/null 2>&1 && [[ -f docker-compose.yml ]]; then
     MODE="docker"
@@ -161,13 +161,13 @@ fi
 [[ -n "$NEWPASS" ]] || die "$(msg "Password cannot be empty" "비밀번호는 비어 있을 수 없습니다" "密码不能为空" "密碼不可為空" "パスワードは空にできません" "La contraseña no puede estar vacía")"
 
 # Pass the password through the environment for psql \getenv.
-export SCOPEWEAVER_RESET_NEWPASS="$NEWPASS"
+export SCANTOOL_RESET_NEWPASS="$NEWPASS"
 
 # Generate bcrypt and upsert in the database; psql quotes the password safely.
 # CREATE EXTENSION is idempotent but requires an authorized database role.
 SQL=$(cat <<SQL
 \\set ON_ERROR_STOP on
-\\getenv newpw SCOPEWEAVER_RESET_NEWPASS
+\\getenv newpw SCANTOOL_RESET_NEWPASS
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 INSERT INTO settings(key, value)
 VALUES ('$PASS_KEY', crypt(:'newpw', gen_salt('bf', $BCRYPT_COST)))
@@ -177,9 +177,9 @@ SQL
 
 # Execute the reset.
 if [[ "$MODE" == "local" ]]; then
-  # Connection precedence: CLI, --dsn/SCOPEWEAVER_PG_DSN (or legacy ARTEX_PG_DSN), config.json.
+  # Connection precedence: CLI, --dsn/SCANTOOL_PG_DSN (or legacy SCOPEWEAVER_/ARTEX_PG_DSN), config.json.
   if [[ -z "$DSN" && -z "$HOST$USER$DBNAME" ]]; then
-    [[ -n "${SCOPEWEAVER_PG_DSN:-${ARTEX_PG_DSN:-}}" ]] && DSN="${SCOPEWEAVER_PG_DSN:-$ARTEX_PG_DSN}"
+    [[ -n "${SCANTOOL_PG_DSN:-${SCOPEWEAVER_PG_DSN:-${ARTEX_PG_DSN:-}}}" ]] && DSN="${SCANTOOL_PG_DSN:-${SCOPEWEAVER_PG_DSN:-$ARTEX_PG_DSN}}"
   fi
   if [[ -z "$DSN" && -z "$HOST$USER$DBNAME" ]]; then
     cfg="${CONFIG:-config.json}"
@@ -248,10 +248,10 @@ else
   # Pass only variable names to -e so secrets stay out of docker argv.
   declare -a EXEC_CMD
   if [[ "$EXEC_KIND" == "compose" ]]; then
-    EXEC_CMD=(docker compose exec -T -e SCOPEWEAVER_RESET_NEWPASS -e PGPASSWORD "$CONTAINER"
+    EXEC_CMD=(docker compose exec -T -e SCANTOOL_RESET_NEWPASS -e PGPASSWORD "$CONTAINER"
               psql -U "$DUSER" -d "$DNAME" -v ON_ERROR_STOP=1 -q)
   else
-    EXEC_CMD=(docker exec -i -e SCOPEWEAVER_RESET_NEWPASS -e PGPASSWORD "$CONTAINER"
+    EXEC_CMD=(docker exec -i -e SCANTOOL_RESET_NEWPASS -e PGPASSWORD "$CONTAINER"
               psql -U "$DUSER" -d "$DNAME" -v ON_ERROR_STOP=1 -q)
   fi
 
@@ -260,5 +260,5 @@ else
   fi
 fi
 
-unset SCOPEWEAVER_RESET_NEWPASS
+unset SCANTOOL_RESET_NEWPASS
 echo "$(msg "Administrator password reset. Sign in as ARTEX with the new password; no restart needed." "관리자 비밀번호를 재설정했습니다. ARTEX와 새 비밀번호로 로그인하세요. 재시작은 필요하지 않습니다." "管理员密码已重置。请使用 ARTEX 和新密码登录；无需重启。" "管理員密碼已重設。請使用 ARTEX 和新密碼登入；無須重新啟動。" "管理者パスワードをリセットしました。ARTEX と新しいパスワードでログインしてください。再起動は不要です。" "Contraseña de administrador restablecida. Inicia sesión como ARTEX con la nueva contraseña; no es necesario reiniciar.")"

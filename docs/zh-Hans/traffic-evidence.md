@@ -108,12 +108,12 @@ Markdown 以相对路径链接消息。送出下载前，服务器复制附件�
 
 ## 验证与边界
 
-各包通过 `SCOPEWEAVER_PG_DSN` 使用独立且全新创建的 PostgreSQL 测试数据库，避免残留任务／模型数据启动背景工作。运行完整相关包，确认未因缺少配置而略过：
+各包通过 `SCANTOOL_PG_DSN` 使用独立且全新创建的 PostgreSQL 测试数据库，避免残留任务／模型数据启动背景工作。运行完整相关包，确认未因缺少配置而略过：
 
 
 
 ```sh
-# Set SCOPEWEAVER_PG_DSN to the package's isolated database before each run.
+# Set SCANTOOL_PG_DSN to the package's isolated database before each run.
 # Explicit configuration failures must fail the test.
 go test ./<package> -count=1
 go test -race -p 1 ./evidence ./db ./agent ./server -run 'TestEvidence|TestFindingTraffic|TestFindingEvidence|TestReportFindingAtomicContract|TestTaskArchive'

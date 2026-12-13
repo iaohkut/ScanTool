@@ -1,6 +1,6 @@
 <div align="center">
 
-# ScopeWeaver
+# ScanTool
 
 由 LLM 驅動的多代理程式自主滲透測試系統（Go 後端 + Next.js 前端）
 
@@ -10,7 +10,7 @@
 
 ---
 
-> **授權。** ScopeWeaver 是安全測試工具，僅限用於您擁有或獲得明確測試授權的系統。詳見[授權與免責聲明](#授權與免責聲明)。
+> **授權。** ScanTool 是安全測試工具，僅限用於您擁有或獲得明確測試授權的系統。詳見[授權與免責聲明](#授權與免責聲明)。
 
 ---
 
@@ -18,9 +18,9 @@
 
 ## 語言
 
-預設語言為英文。介面可選擇英文、韓文、簡體中文（`zh-Hans`）、繁體中文（`zh-Hant`）、日文（`ja`）與西班牙文（`es`）。`zh`、`zh-CN`、`zh-SG` 對應簡體中文；`zh-TW`、`zh-HK`、`zh-MO` 對應繁體中文。明確指定 Hans 或 Hant 時，文字系統優先於衝突的地區，因此 Hans 搭配繁體地區仍選簡體，Hant 搭配簡體地區仍選繁體。日文與西班牙文地區標籤分別對應 `ja` 與 `es`。不支援的語言會改試下一個偏好。詳見[貢獻者語系指南](docs/zh-Hant/i18n.md)。伺服器持久預設值為系統設定的 `language`；`SCOPEWEAVER_LANGUAGE`提供環境備援值。作業系統的 `LANG` 不會決定應用程式語言。
+預設語言為英文。介面可選擇英文、韓文、簡體中文（`zh-Hans`）、繁體中文（`zh-Hant`）、日文（`ja`）與西班牙文（`es`）。`zh`、`zh-CN`、`zh-SG` 對應簡體中文；`zh-TW`、`zh-HK`、`zh-MO` 對應繁體中文。明確指定 Hans 或 Hant 時，文字系統優先於衝突的地區，因此 Hans 搭配繁體地區仍選簡體，Hant 搭配簡體地區仍選繁體。日文與西班牙文地區標籤分別對應 `ja` 與 `es`。不支援的語言會改試下一個偏好。詳見[貢獻者語系指南](docs/zh-Hant/i18n.md)。伺服器持久預設值為系統設定的 `language`；`SCANTOOL_LANGUAGE`提供環境備援值。作業系統的 `LANG` 不會決定應用程式語言。
 
-請求依序採用 `lang`、支援的 `Accept-Language` 偏好、`scopeweaver_locale` cookie，最後採用伺服器預設值。透過 HTTP 建立的新任務在佇列與重新啟動後仍保留語言；未儲存語言的舊任務使用伺服器預設值。內建代理程式指引與輸出指示採用本次執行的語言；使用者編輯的範本與已儲存證據維持原文。報告、CSV、ZIP 的標籤採用匯出請求的語言。[完整文件](docs/zh-Hant/README.md)包括隨附的技能指南。
+請求依序採用 `lang`、支援的 `Accept-Language` 偏好、`scantool_locale` cookie，最後採用伺服器預設值。透過 HTTP 建立的新任務在佇列與重新啟動後仍保留語言；未儲存語言的舊任務使用伺服器預設值。內建代理程式指引與輸出指示採用本次執行的語言；使用者編輯的範本與已儲存證據維持原文。報告、CSV、ZIP 的標籤採用匯出請求的語言。[完整文件](docs/zh-Hant/README.md)包括隨附的技能指南。
 
 獨立滲透測試對話會將已確認的發現直接儲存至「發現」頁面的未指派任務群組。每個對話無須啟動任務，即可跨回合保留自己的發現歷史。「自動」、「滲透測試」、「報告撰寫」與「發現複測」的提示詞若缺少或無效，會回復至角色預設值；轉譯失敗會記錄在後端記錄中。
 
@@ -28,7 +28,7 @@
 
 ## 螢幕擷取畫面
 
-下列畫面使用內附的虛構示範資料，展示 ScopeWeaver 英文介面，並非對真實目標的掃描結果。另見[韓文畫面](README.ko.md#스크린샷)與[行動版](screenshots/en/mobile.png)。
+下列畫面使用內附的虛構示範資料，展示 ScanTool 英文介面，並非對真實目標的掃描結果。另見[韓文畫面](README.ko.md#스크린샷)與[行動版](screenshots/en/mobile.png)。
 
 | 儀表板 | 任務 |
 | :---: | :---: |
@@ -43,7 +43,7 @@
 
 公司/任務範圍是宣告的測試範圍：用於提示詞指引、資產記錄和涵蓋率篩選，並非網路邊界。
 要阻止 WebFetch、Bash 等範圍外的工具呼叫，必須設定**攔截規則**。除內建的破壞性命令規則外，
-預設沒有其他規則。真正的網路邊界需要 ScopeWeaver 外部的對外連線控制，例如防火牆或強制使用的代理伺服器。
+預設沒有其他規則。真正的網路邊界需要 ScanTool 外部的對外連線控制，例如防火牆或強制使用的代理伺服器。
 
 資產允許/封鎖規則僅限制記錄（`insert_assets`、`add_intent` 和代理程式範圍寫入），不阻止網路呼叫。
 任務規則在**任務 → 概覽**中編輯，全域封鎖規則在**系統 → 攔截 → 資產**中編輯。
@@ -78,15 +78,15 @@
 
 ## 安裝
 
-每個 PostgreSQL 資料庫只能有一個執行中的 ScopeWeaver 伺服器；資料目錄也只能由一個伺服器擁有。啟動替代伺服器前，請先停止舊伺服器。不支援多個副本同時共用任一資源。啟動復原會將未完成的對話工作標記為中斷，並在恢復佇列前核對尚未發布的對話記錄檔。
+每個 PostgreSQL 資料庫只能有一個執行中的 ScanTool 伺服器；資料目錄也只能由一個伺服器擁有。啟動替代伺服器前，請先停止舊伺服器。不支援多個副本同時共用任一資源。啟動復原會將未完成的對話工作標記為中斷，並在恢復佇列前核對尚未發布的對話記錄檔。
 
 <a id="glm-and-other-model-providers"></a>
 
 ### GLM 與其他模型供應商
 
-「LLM → 新增」表單提供 Z.ai General API 的 GLM-5.3 設定範本，以及另行標示的 Coding Plan 參考設定。請自行加入 API 金鑰；選取範本不會儲存、啟用或聯絡供應商。Coding Plan 僅限官方支援的工具使用，ScopeWeaver 不在清單內。詳見[供應商設定與支援限制](docs/zh-Hant/llm-providers.md)。若要減少雲端 token 用量，請參閱[控制 token 用量](docs/zh-Hant/llm-providers.md#controlling-token-use)。
+「LLM → 新增」表單提供 Z.ai General API 的 GLM-5.3 設定範本，以及另行標示的 Coding Plan 參考設定。請自行加入 API 金鑰；選取範本不會儲存、啟用或聯絡供應商。Coding Plan 僅限官方支援的工具使用，ScanTool 不在清單內。詳見[供應商設定與支援限制](docs/zh-Hant/llm-providers.md)。若要減少雲端 token 用量，請參閱[控制 token 用量](docs/zh-Hant/llm-providers.md#controlling-token-use)。
 
-選用的 **OpenCode SDK 橋接器**支援固定的 `native` CLI／用戶端 **2.3.0**（預設）與 `legacy` SDK／CLI **1.19.4**，使用獨立橋接權杖及 `providerID/modelID`。主機工具與核准仍由 ScopeWeaver 的 Norma 管理。舊版保留安全 JSON 結構，但可正規化空白／跳脫，不保留原始位元組，並拒絕不安全整數。兩個執行環境皆不支援 Windows；先前測試範圍為 macOS arm64，Linux 託管 CI 結果尚待驗證。下游可能是雲端，因此僅本機 LLM 模式拒絕橋接器。請見 [SDK 設定、限制與降級準備](docs/zh-Hant/llm-providers.md#opencode-sdk-bridge)；SDK 設定檔仍存在時，舊二進位檔無法啟動。
+選用的 **OpenCode SDK 橋接器**支援固定的 `native` CLI／用戶端 **2.3.0**（預設）與 `legacy` SDK／CLI **1.19.4**，使用獨立橋接權杖及 `providerID/modelID`。主機工具與核准仍由 ScanTool 的 Norma 管理。舊版保留安全 JSON 結構，但可正規化空白／跳脫，不保留原始位元組，並拒絕不安全整數。兩個執行環境皆不支援 Windows；先前測試範圍為 macOS arm64，Linux 託管 CI 結果尚待驗證。下游可能是雲端，因此僅本機 LLM 模式拒絕橋接器。請見 [SDK 設定、限制與降級準備](docs/zh-Hant/llm-providers.md#opencode-sdk-bridge)；SDK 設定檔仍存在時，舊二進位檔無法啟動。
 
 可選的**原生 Ollama** 設定檔不需要 API 金鑰。三種範本分別適用於同一台電腦、從 Docker 存取主機，以及選擇性啟用的 `docker compose --profile local-llm` 服務。選取範本會讀取已安裝模型並預填一個模型，優先選擇宣告支援工具的模型；不會下載或執行模型。預設傳送 32K 上下文（`num_ctx` 32,768）、每次一個請求，以及 30 分鐘的 keep-alive。選擇性啟用的**僅限本機 LLM 網路**設定預設關閉，僅允許回送位址與明確信任的推論 CIDR；LAN 與 Docker 位址必須加入允許清單。此設定也會封鎖所有代理程式網頁搜尋與更新檢查／下載，但仍可查看本機版本與復原。目標工具仍可存取網路；主機／遠端 Ollama 必須另設 `OLLAMA_NO_CLOUD=1`。非嚴格模式仍可使用雲端格式、自訂 URL 與代理伺服器。原生請求會將下一個可用名額優先提供給排隊中的裁決／主要代理程式／側問請求；原生裁決預設為 90 秒／ask，並有上下文邊界保護。詳見[原生 Ollama](docs/zh-Hant/llm-providers.md#native-ollama-local-inference)。
 
@@ -99,8 +99,8 @@
 
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git
-cd scopeweaver
+git clone https://github.com/cskwork/scopeweaver.git scantool
+cd scantool
 ./install.sh
 ```
 
@@ -113,7 +113,7 @@ cd scopeweaver
 
 啟動後開啟 **http://localhost:8787**；首次造訪會進入 `/setup`，設定管理員密碼。
 
-> 指令碼提示預設為英文。請將 `SCOPEWEAVER_LANGUAGE`設為 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja` 或 `es`，例如 `SCOPEWEAVER_LANGUAGE=ko ./install.sh`。`y/n` 等回應及指令與旗標名稱維持不變。
+> 指令碼提示預設為英文。請將 `SCANTOOL_LANGUAGE`設為 `en`、`ko`、`zh-Hans`、`zh-Hant`、`ja` 或 `es`，例如 `SCANTOOL_LANGUAGE=ko ./install.sh`。`y/n` 等回應及指令與旗標名稱維持不變。
 
 <a id="option-2-docker-compose-manual"></a>
 
@@ -122,10 +122,10 @@ cd scopeweaver
 
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git
-cd scopeweaver
+git clone https://github.com/cskwork/scopeweaver.git scantool
+cd scantool
 cp .env.example .env          # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
-docker compose up -d --build  # builds the scopeweaver image locally + postgres
+docker compose up -d --build  # builds the scantool image locally + postgres
 # → http://localhost:8787
 ```
 
@@ -141,7 +141,7 @@ docker compose up -d --build  # builds the scopeweaver image locally + postgres
 
 ### 方式 3：下載預先建置的執行檔（Releases）
 
-> 從 [Releases](https://github.com/cskwork/scopeweaver/releases) 下載平台封存檔。每個平台的檔名為 `scopeweaver-<version>-<os>-<arch>.zip`，解壓縮後包含 `scopeweaver`、`start.sh`（Windows 為 `start.bat`）、`skills/` 與 `config.example.json`。
+> 從 [Releases](https://github.com/cskwork/scopeweaver/releases) 下載平台封存檔。每個平台的檔名為 `scantool-<version>-<os>-<arch>.zip`，解壓縮後包含 `scantool`、`start.sh`（Windows 為 `start.bat`）、`skills/` 與 `config.example.json`。
 
 封存檔亦包含 `adapters/agent/`；請參閱[代理程式設定說明](docs/zh-Hant/agent-adapter.md)。
 
@@ -154,7 +154,7 @@ cp config.example.json config.json   # fill in the database connection
 
 
 
-> 請以 `start.sh`／`start.bat` 啟動，勿直接執行 `./scopeweaver`。啟動指令碼會在程式結束後，根據結束碼判斷是否重新啟動；[應用程式內一鍵更新](#option-1-in-app-one-click-update-recommended) 依靠它置換新版本。直接執行 `./scopeweaver` 時，更新後不會自動重啟。背景執行方式：`nohup ./start.sh >scopeweaver.log 2>&1 &`。
+> 請以 `start.sh`／`start.bat` 啟動，勿直接執行 `./scantool`。啟動指令碼會在程式結束後，根據結束碼判斷是否重新啟動；[應用程式內一鍵更新](#option-1-in-app-one-click-update-recommended) 依靠它置換新版本。直接執行 `./scantool` 時，更新後不會自動重啟。背景執行方式：`nohup ./start.sh >scantool.log 2>&1 &`。
 
 **Windows（PowerShell）：請先準備 PostgreSQL。** ZIP 不包含 PostgreSQL。若 `start.bat` 在 `connection refused` 之後不斷重新啟動，表示後端無法連線到設定的資料庫，啟動指令碼正在重試（1 秒起，最長 60 秒）。只改連接埠並不會安裝或啟動 PostgreSQL。
 
@@ -171,8 +171,8 @@ cp config.example.json config.json   # fill in the database connection
    ```powershell
    if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
    ```
-   啟動日誌中的 `[config] Configuration file:` 行會顯示實際使用的檔案。`SCOPEWEAVER_CONFIG`可指定其他檔案，`SCOPEWEAVER_PG_DSN` 或 `database.dsn` 優先於各欄位。範例中的 `database.password` 為空；若伺服器要求密碼驗證，請填入剛才驗證過的密碼（或保留 `PGPASSWORD`/pgpass 等已可用的方式）。切勿分享密碼、完整 DSN 或設定檔。
-6. 若 `skill_dir` 複製了 `/opt/scopeweaver/skills` 等 Unix 路徑，請設為 `""` 或刪除該欄位，以使用相鄰的 `skills\` 資料夾；刻意設定的自訂路徑請保留。`SCOPEWEAVER_SKILL_DIR` 優先於設定，若 `[config] Skill directory:` 日誌行仍顯示錯誤路徑，請檢查該環境變數。
+   啟動日誌中的 `[config] Configuration file:` 行會顯示實際使用的檔案。`SCANTOOL_CONFIG`可指定其他檔案，`SCANTOOL_PG_DSN` 或 `database.dsn` 優先於各欄位。範例中的 `database.password` 為空；若伺服器要求密碼驗證，請填入剛才驗證過的密碼（或保留 `PGPASSWORD`/pgpass 等已可用的方式）。切勿分享密碼、完整 DSN 或設定檔。
+6. 若 `skill_dir` 複製了 `/opt/scantool/skills` 等 Unix 路徑，請設為 `""` 或刪除該欄位，以使用相鄰的 `skills\` 資料夾；刻意設定的自訂路徑請保留。`SCANTOOL_SKILL_DIR` 優先於設定，若 `[config] Skill directory:` 日誌行仍顯示錯誤路徑，請檢查該環境變數。
 7. 執行 `.\start.bat`。啟動時若設定的資料庫不存在可能會建立它，並初始化其結構描述，因此 `dbname` 必須正確；切勿指向無關或正式環境的資料庫。早期的 `Listening on` 橫幅本身不代表已就緒：請等到 `http://localhost:8787/api/health` 有回應或介面開啟。新資料庫會顯示 `/setup`；若現有安裝意外顯示 `/setup`，請先停止並重新確認設定來源與 `dbname`，不要重設任何資料。
 
 應用程式內更新只替換執行檔，不會更新 `config.example.json`、文件或現有的 `config.json`。
@@ -190,7 +190,7 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) build (the embedui tag embeds the frontend)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
+CGO_ENABLED=0 go build -tags embedui -o scantool ./cmd/scantool
 ./start.sh
 ```
 
@@ -208,17 +208,17 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 
 ```bash
 ./build.sh --release
-# output: dist/scopeweaver-0.3.3-*.zip
+# output: dist/scantool-0.3.3-*.zip
 ```
 
 
 
-UPX 封裝的自解壓縮執行檔可能與部分 Linux 核心、虛擬化或安全政策衝突，因此預設停用 UPX。使用 `SCOPEWEAVER_TARGETS` 指定目標，並僅在確認目標相容後明確加入 `--upx`：
+UPX 封裝的自解壓縮執行檔可能與部分 Linux 核心、虛擬化或安全政策衝突，因此預設停用 UPX。使用 `SCANTOOL_TARGETS` 指定目標，並僅在確認目標相容後明確加入 `--upx`：
 
 
 
 ```bash
-SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCANTOOL_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -255,7 +255,7 @@ location / {
 
 ## 更新
 
-> 更新只置換程式，資料會保留。Postgres 磁碟區 `pgdata`、`./data`（jwt.key／SQLite 等）及 `./skills` 都不會移除。**資料庫遷移會自動執行**：`scopeweaver` 每次啟動都會冪等地重新執行 `schema.sql`（包括 `ADD COLUMN`／`CREATE INDEX IF NOT EXISTS`），因此「重新啟動即遷移」。升級前仍請備份 `./data` 與資料庫。
+> 更新只置換程式，資料會保留。Postgres 磁碟區 `pgdata`、`./data`（jwt.key／SQLite 等）及 `./skills` 都不會移除。**資料庫遷移會自動執行**：`scantool` 每次啟動都會冪等地重新執行 `schema.sql`（包括 `ADD COLUMN`／`CREATE INDEX IF NOT EXISTS`），因此「重新啟動即遷移」。升級前仍請備份 `./data` 與資料庫。
 
 <a id="option-1-in-app-one-click-update-recommended"></a>
 
@@ -263,13 +263,13 @@ location / {
 
 「系統設定」頁面（側邊欄「系統設定」→ `/system/settings`）的「版本與更新」卡片，可直接檢查並安裝新版本，無須登入伺服器。
 
-按下「更新」後：下載符合平台的版本 → 依該版本的 `SHA256SUMS` 驗證 → 以 `-h` 對新執行檔執行基本測試 → 暫存為 `scopeweaver.new` → 程式結束，由 `start.sh`／`start.bat` 重新啟動以完成置換。頁面會等待新版本啟動後重新整理。
+按下「更新」後：下載符合平台的版本 → 依該版本的 `SHA256SUMS` 驗證 → 以 `-h` 對新執行檔執行基本測試 → 暫存為 `scantool.new` → 程式結束，由 `start.sh`／`start.bat` 重新啟動以完成置換。頁面會等待新版本啟動後重新整理。
 
-- **更新失敗不會留下損壞的程式**：若驗證或基本測試失敗，會丟棄暫存檔並繼續執行目前版本。置換後的新版本連續三次無法啟動時，會自動復原至 `scopeweaver.old`（失敗版本保留為 `scopeweaver.failed` 以供檢查）。
-- **隨時復原**：舊版本保留為 `scopeweaver.old`，卡片提供「復原至前一版本」按鈕。資料庫結構不會復原。
+- **更新失敗不會留下損壞的程式**：若驗證或基本測試失敗，會丟棄暫存檔並繼續執行目前版本。置換後的新版本連續三次無法啟動時，會自動復原至 `scantool.old`（失敗版本保留為 `scantool.failed` 以供檢查）。
+- **隨時復原**：舊版本保留為 `scantool.old`，卡片提供「復原至前一版本」按鈕。資料庫結構不會復原。
 - **更新會中斷執行中的任務**：更新等同重新啟動，請在閒置時進行。
 - **開發建置不接收更新**：版本為 `dev` 或帶有後綴的 `git describe` 字串時會停用更新，避免發行版覆蓋本機偵錯執行檔。
-- **Docker 中只更新程式，不更新映像檔**：playwright／nmap 工具鏈不會一併升級；`docker compose up -d` 重建容器時，會回到映像檔內的版本。若也要升級映像檔，已發布映像檔時可執行 `docker compose pull scopeweaver && docker compose up -d scopeweaver`；否則使用 `docker compose up -d --build scopeweaver`。
+- **Docker 中只更新程式，不更新映像檔**：playwright／nmap 工具鏈不會一併升級；`docker compose up -d` 重建容器時，會回到映像檔內的版本。若也要升級映像檔，已發布映像檔時可執行 `docker compose pull scantool && docker compose up -d scantool`；否則使用 `docker compose up -d --build scantool`。
 - 若連至 GitHub 需要代理，請在同一頁設定**全域代理**。更新只從 GitHub 網域下載，並強制使用 HTTPS。
 
 <a id="option-2-one-click-update-script"></a>
@@ -279,7 +279,7 @@ location / {
 
 
 ```bash
-cd scopeweaver
+cd scantool
 ./update.sh
 ```
 
@@ -287,8 +287,8 @@ cd scopeweaver
 
 指令碼可先選擇執行 `git pull`，再選擇 **① Docker 更新** 或 **② 本機建置更新**（與 `install.sh` 一致）：
 
-- **① Docker**：以 `docker compose build scopeweaver` 重新建置目前簽出版本，再以 `docker compose up -d scopeweaver` 重新建立服務。
-- **② 本機**：重新建置前端靜態輸出 → 重新編譯 `./scopeweaver`（需重新啟動處理程序才會套用）。
+- **① Docker**：以 `docker compose build scantool` 重新建置目前簽出版本，再以 `docker compose up -d scantool` 重新建立服務。
+- **② 本機**：重新建置前端靜態輸出 → 重新編譯 `./scantool`（需重新啟動處理程序才會套用）。
 
 <a id="option-3-docker-compose-manual"></a>
 
@@ -297,27 +297,27 @@ cd scopeweaver
 
 
 ```bash
-cd scopeweaver
+cd scantool
 git pull                       # update compose / scripts (optional)
 # To pin a source version, check out a reviewed tag or commit before building.
-docker compose up -d --build scopeweaver   # rebuild from source and restart → auto-migrate schema
+docker compose up -d --build scantool   # rebuild from source and restart → auto-migrate schema
 docker image prune -f          # clean up old images (optional)
 ```
 
 
 
-> 若已有發布的映像檔，且 compose 明確指定該映像檔，可將建置步驟改為 `docker compose pull scopeweaver && docker compose up -d scopeweaver`。
+> 若已有發布的映像檔，且 compose 明確指定該映像檔，可將建置步驟改為 `docker compose pull scantool && docker compose up -d scantool`。
 
 <a id="option-4-prebuilt-binary-releases"></a>
 
 ### 方式 4：預先建置的執行檔（Releases）
 
-下載新的 `scopeweaver-<version>-<os>-<arch>.zip`，停止舊處理程序，覆蓋 `scopeweaver` 與 `skills/`（保留 `config.json` 和 `data/`），然後重新啟動：
+下載新的 `scantool-<version>-<os>-<arch>.zip`，停止舊處理程序，覆蓋 `scantool` 與 `skills/`（保留 `config.json` 和 `data/`），然後重新啟動：
 
 
 
 ```bash
-cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
+cp -r <unpacked>/skills ./ && cp <unpacked>/scantool ./
 ./start.sh
 ```
 
@@ -333,7 +333,7 @@ cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
+CGO_ENABLED=0 go build -tags embedui -o scantool ./cmd/scantool
 # restart ./start.sh
 ```
 
@@ -343,15 +343,35 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 
 <a id="configuration"></a>
 
+### 從 ScopeWeaver 升級
+
+ScopeWeaver 已更名為 ScanTool。現有安裝在以下例外之外可繼續使用：
+
+- **環境變數**：優先使用 `SCANTOOL_*`；舊的 `SCOPEWEAVER_*` 與上游 `ARTEX_*` 名稱仍會讀取
+  （`SCANTOOL_` > `SCOPEWEAVER_` > `ARTEX_`）。`.env`、`config.json`、資料庫與 `./data` 無須變更，
+  預設資料庫與角色仍為 `artex`。
+- **工作階段與偏好**：舊的 `scopeweaver_token`、`scopeweaver_locale` Cookie 及瀏覽器儲存鍵仍會讀取，
+  因此登入狀態與已儲存的語言會保留。瀏覽器中儲存的清單排序/篩選偏好會重設一次。
+- **程式檔案**：可執行檔現為 `scantool`（`scantool.exe`），更新檔為 `scantool.new`、
+  `scantool.old` 與 `scantool.failed`。請將舊的 `scopeweaver` 執行檔與 `start.sh`/`start.bat`
+  一併替換。更名之前的安裝無法在應用程式內更新至首個更名後的版本，請手動下載一次壓縮檔。
+- **Docker Compose**：服務現名為 `scantool`。請執行 `docker compose up -d --build --remove-orphans`，
+  讓舊的 `scopeweaver` 容器釋放 8787 連接埠，並持續使用同一個專案目錄（或設定 `COMPOSE_PROJECT_NAME`），
+  以重複使用既有的 `pgdata` 磁碟區。由 `install.sh` 建立的 PostgreSQL 容器保留 `scopeweaver-pg` 名稱與磁碟區。
+- **代理程式轉接器**：MCP 伺服器與工具名稱現為 `scantool_*`（例如 `scantool_list_tasks`）。請重新註冊
+  伺服器（`claude mcp add scantool …`），並更新引用舊工具名稱的提示詞。
+- **維持不變**：GitHub 儲存庫與容器映像檔 URL（`cskwork/scopeweaver`）、Go 模組路徑與 GitHub Pages
+  位址沿用儲存庫目前的名稱。
+
 ## 設定
 
 <a id="coding-agent-integration"></a>
 
 ### 程式開發代理程式整合
 
-Claude Code、Codex 與 Pi 可透過[代理程式配接器](docs/zh-Hant/agent-adapter.md)建立任務，讀取進度、覆蓋率與發現。Claude Code／Codex 使用本機 stdio MCP；Pi 使用原生擴充功能。預設允許讀取；建立任務及暫停／繼續需透過設定明確啟用。配接器使用既有的已驗證 API，不會改變 ScopeWeaver 內部代理程式與模型設定。
+Claude Code、Codex 與 Pi 可透過[代理程式配接器](docs/zh-Hant/agent-adapter.md)建立任務，讀取進度、覆蓋率與發現。Claude Code／Codex 使用本機 stdio MCP；Pi 使用原生擴充功能。預設允許讀取；建立任務及暫停／繼續需透過設定明確啟用。配接器使用既有的已驗證 API，不會改變 ScanTool 內部代理程式與模型設定。
 
-**資料庫**（`config.json`，或以環境變數 `SCOPEWEAVER_PG_DSN` 覆寫）：
+**資料庫**（`config.json`，或以環境變數 `SCANTOOL_PG_DSN` 覆寫）：
 
 
 
@@ -367,11 +387,11 @@ Claude Code、Codex 與 Pi 可透過[代理程式配接器](docs/zh-Hant/agent-a
 
 
 
-**LLM**：`export ANTHROPIC_API_KEY=sk-...`（或 `OPENAI_API_KEY`），或在介面的「LLM 設定」頁設定。選用值為 `SCOPEWEAVER_LLM_PROVIDER`／`SCOPEWEAVER_LLM_MODEL`／`SCOPEWEAVER_LLM_BASE_URL`／`SCOPEWEAVER_LLM_PROXY`。Ollama 也接受 `CONTEXT_WINDOW_K`、`MAX_CONCURRENT`、`KEEP_ALIVE` 與 `MAX_TOKENS` 後綴（[完整清單](docs/zh-Hant/llm-providers.md#environment-and-configuration)）。
+**LLM**：`export ANTHROPIC_API_KEY=sk-...`（或 `OPENAI_API_KEY`），或在介面的「LLM 設定」頁設定。選用值為 `SCANTOOL_LLM_PROVIDER`／`SCANTOOL_LLM_MODEL`／`SCANTOOL_LLM_BASE_URL`／`SCANTOOL_LLM_PROXY`。Ollama 也接受 `CONTEXT_WINDOW_K`、`MAX_CONCURRENT`、`KEEP_ALIVE` 與 `MAX_TOKENS` 後綴（[完整清單](docs/zh-Hant/llm-providers.md#environment-and-configuration)）。
 
 **並行數**：每個任務的工作代理程式數量在「系統設定」設定，預設為 3。
 
-**常用旗標**：`./start.sh -addr :8787 -proxy :8788`（`-addr` 為前端 + API，`-proxy` 為流量擷取代理）。啟動指令碼會將旗標直接傳給 `scopeweaver`。
+**常用旗標**：`./start.sh -addr :8787 -proxy :8788`（`-addr` 為前端 + API，`-proxy` 為流量擷取代理）。啟動指令碼會將旗標直接傳給 `scantool`。
 
 ---
 
@@ -405,7 +425,7 @@ Claude Code、Codex 與 Pi 可透過[代理程式配接器](docs/zh-Hant/agent-a
 
 
 
-- 後端：`go run ./cmd/scopeweaver`（不加 `-tags embedui` 時不會內嵌前端）
+- 後端：`go run ./cmd/scantool`（不加 `-tags embedui` 時不會內嵌前端）
 - 前端：`cd web && npm run dev`（`/api` 反向代理至後端，支援熱重新載入）
 - 測試：`go test ./...`
 - 模擬預覽（無後端）：`cd web && NEXT_PUBLIC_MOCK=1 npm run dev`
@@ -416,7 +436,7 @@ Claude Code、Codex 與 Pi 可透過[代理程式配接器](docs/zh-Hant/agent-a
 
 ## 架構
 
-ScopeWeaver 是 **LLM 多代理程式自主滲透系統**：單一 Go 後端（內嵌 Next.js 前端）加上 PostgreSQL。代理程式能力來自 [`norma`](https://github.com/Autumn-27/norma) SDK（`agentcore`／`tool`／`permission`／`harness`／`memory`／`transcript`）。核心採用**雙圖架構**，並以**工作代理程式間的執行過程資訊交換**及**規劃器跨回合共用待辦清單**兩種自主機制，維持穩定的攻擊鏈。
+ScanTool 是 **LLM 多代理程式自主滲透系統**：單一 Go 後端（內嵌 Next.js 前端）加上 PostgreSQL。代理程式能力來自 [`norma`](https://github.com/Autumn-27/norma) SDK（`agentcore`／`tool`／`permission`／`harness`／`memory`／`transcript`）。核心採用**雙圖架構**，並以**工作代理程式間的執行過程資訊交換**及**規劃器跨回合共用待辦清單**兩種自主機制，維持穩定的攻擊鏈。
 
 <a id="layers"></a>
 
@@ -637,7 +657,7 @@ flowchart TB
 
 > ⚠️ **重要**：開放原始碼授權本身不限制軟體用途。下列「使用限制」與「免責聲明」為作者對使用者提出的額外條件及嚴正聲明，請務必遵守。
 
-**ScopeWeaver 僅供個人學習、原始碼研究及本機技術驗證。不得用於對任何線上系統或網站發起實際測試。**
+**ScanTool 僅供個人學習、原始碼研究及本機技術驗證。不得用於對任何線上系統或網站發起實際測試。**
 
 <a id="permitted-use"></a>
 

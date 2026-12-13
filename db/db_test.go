@@ -52,7 +52,7 @@ func TestApplySchemaRetriesOnlyDeadlocks(t *testing.T) {
 	}
 }
 
-// testDSN returns the throwaway test database DSN, skipping when ARTEX_TEST_DSN
+// testDSN returns the throwaway test database DSN, skipping when SCANTOOL_TEST_DSN
 // is unset and refusing to run against the live database. See internal/dbtest.
 func testDSN(t *testing.T) string {
 	t.Helper()

@@ -96,6 +96,8 @@ type persistedChatContext struct {
 
 type persistedChatRequest struct {
 	llm.CompletionRequest
+	// Persisted JSON key: it is stored in existing databases, so it keeps the pre-rename
+	// ScopeWeaver spelling. Renaming it would orphan every saved attribution.
 	Attribution json.RawMessage `json:"_scopeweaver_context_attribution,omitempty"`
 }
 

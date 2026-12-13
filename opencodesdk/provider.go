@@ -271,7 +271,9 @@ func (p *Provider) Capabilities(ctx context.Context) (Capabilities, error) {
 		return c, p.safeError(err)
 	}
 	supported := (c.Runtime == "native" && c.SDKVersion == "2.3.0") || (c.Runtime == "legacy" && c.SDKVersion == "1.19.4")
-	if c.Protocol != "scopeweaver-opencode-sdk" || c.Version != 1 || c.ToolExecution != "capture-only" || !c.Streaming || !supported {
+	// A bridge started before the ScanTool rename still announces the old protocol id.
+	knownProtocol := c.Protocol == "scantool-opencode-sdk" || c.Protocol == "scopeweaver-opencode-sdk"
+	if !knownProtocol || c.Version != 1 || c.ToolExecution != "capture-only" || !c.Streaming || !supported {
 		return c, locale.NewError("unsupported OpenCode SDK bridge protocol, runtime version or capture-only capabilities")
 	}
 	return c, nil

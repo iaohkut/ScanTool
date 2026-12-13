@@ -1,10 +1,10 @@
-# ScopeWeaver landing — DESIGN.md
+# ScanTool landing — DESIGN.md
 
 English · [한국어](docs/ko/DESIGN.md) · [简体中文](docs/zh-Hans/DESIGN.md) · [繁體中文](docs/zh-Hant/DESIGN.md) · [日本語](docs/ja/DESIGN.md) · [Español](docs/es/DESIGN.md)
 
 <!-- impeccable:design-schema 1 -->
 
-Static GitHub Pages landing page for ScopeWeaver. English is the default
+Static GitHub Pages landing page for ScanTool. English is the default
 (`landing/index.html`); Korean, Simplified Chinese, Traditional Chinese, Japanese and Spanish are peers
 (`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`). Plain
 HTML/CSS/JS, no framework, no CDN, no tracker, no backend. Served under the
@@ -13,7 +13,7 @@ project base `/scopeweaver/` (and its language subdirectories) with relative ass
 ## Mode
 
 Persuade. The surface is the product's shop window: a developer or security
-researcher should grasp what ScopeWeaver is, see it running, understand how a
+researcher should grasp what ScanTool is, see it running, understand how a
 task flows and how a coding agent drives it, trust the limits, and reach the
 release or setup commands.
 
@@ -110,7 +110,7 @@ Up/Down/Home/End; the horizontal agent tablist uses Left/Right.
 Every screenshot is captioned fictional demo data. The owner-workflow paragraph
 is deidentified orchestration evidence only — no targets, findings, messages,
 model usage or credentials. Claims trace to README, the adapter README,
-PROVENANCE, VERIFICATION and the v0.1.0 changelog. ScopeWeaver is a derivative of
+PROVENANCE, VERIFICATION and the v0.1.0 changelog. ScanTool is a derivative of
 ARTEX under AGPL-3.0; usage is restricted to locally isolated research.
 
 ## Verification performed (build-time, non-browser)

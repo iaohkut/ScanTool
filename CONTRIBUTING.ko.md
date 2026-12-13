@@ -1,4 +1,4 @@
-# ScopeWeaver 기여 안내
+# ScanTool 기여 안내
 
 [English](CONTRIBUTING.md) · 한국어 · [简体中文](CONTRIBUTING.zh-Hans.md) · [繁體中文](CONTRIBUTING.zh-Hant.md) · [日本語](CONTRIBUTING.ja.md) · [Español](CONTRIBUTING.es.md)
 
@@ -19,8 +19,8 @@
   - 문서: `README.md`, `CONTRIBUTING.md`와 유지 관리하는 안내에 `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es` 대응판을 제공합니다. 실행 가능한 영어 스킬 진입점은 유지합니다.
 - **바뀐 동작에는 테스트를 추가합니다.** 변경이 없으면 실패하는 테스트를 추가하거나 고쳐 주세요.
   기존 검사를 끄거나, 건너뛰거나, 느슨하게 만들어 통과시키지 마세요.
-- **일회용 데이터베이스만 사용합니다.** PostgreSQL에 쓰는 테스트는 `scopeweaver_test_*`
-  (에이전트 어댑터 E2E는 `scopeweaver_adapter_*`) 이름의 새 데이터베이스를 사용해야 합니다.
+- **일회용 데이터베이스만 사용합니다.** PostgreSQL에 쓰는 테스트는 `scantool_test_*`
+  (에이전트 어댑터 E2E는 `scantool_adapter_*`) 이름의 새 데이터베이스를 사용해야 합니다.
 - **원본 작업을 표기합니다.** ARTEX 백포트에는 `Upstream-commit: mhtsec/ARTEX@<sha>`와 원저자의
   `Co-authored-by:` 트레일러를 추가하고, `docs/PROVENANCE.md`와 `docs/ko/PROVENANCE.md`를
   갱신해 주세요.
@@ -45,25 +45,25 @@
 # 수정한 Norma SDK (별도 Go 모듈)
 (cd third_party/norma && go test ./... -count=1)
 
-# 백엔드: 모든 Go 패키지 (SCOPEWEAVER_PG_DSN을 일회용 scopeweaver_test_* 데이터베이스로 지정)
+# 백엔드: 모든 Go 패키지 (SCANTOOL_PG_DSN을 일회용 scantool_test_* 데이터베이스로 지정)
 go test ./... -count=1
 
 # 프런트엔드
 cd web && npm ci && npm test && npm run build:static
 
-# 에이전트 어댑터 (scopeweaver_adapter_* 데이터베이스를 사용하는 실제 백엔드 E2E 포함)
+# 에이전트 어댑터 (scantool_adapter_* 데이터베이스를 사용하는 실제 백엔드 E2E 포함)
 cd adapters/agent && npm ci && npm test && npm run check
-SCOPEWEAVER_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
+SCANTOOL_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
 ```
 
 `e2e` 워크플로는 모든 PR과 머지 후에 실제 바이너리를 대상으로 핵심 브라우저 스모크 테스트도 실행합니다.
-실행 중인 서버와 새 `scopeweaver_test_*` 데이터베이스로 로컬에서 실행하려면
+실행 중인 서버와 새 `scantool_test_*` 데이터베이스로 로컬에서 실행하려면
 `psql`과 같은 체크아웃에서 빌드한 임베디드 바이너리가 필요합니다.
 
 ```bash
 cd e2e && npm ci && npx playwright install chromium
-SCOPEWEAVER_URL=http://127.0.0.1:8787 SCOPEWEAVER_PG_DSN=postgres://.../scopeweaver_test_e2e \
-  SCOPEWEAVER_BINARY=/absolute/path/to/scopeweaver npm run smoke
+SCANTOOL_URL=http://127.0.0.1:8787 SCANTOOL_PG_DSN=postgres://.../scantool_test_e2e \
+  SCANTOOL_BINARY=/absolute/path/to/scantool npm run smoke
 ```
 
 기존 스모크 검사에서 비밀번호를 초기화한 뒤, 대시보드 회귀 검사는 같은 시험 DB를 사용하는

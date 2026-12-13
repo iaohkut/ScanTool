@@ -86,7 +86,7 @@ func TestEveryShippedLanguageNegotiatesAcrossBoundaries(t *testing.T) {
 				t.Fatal("server or context preference lost")
 			}
 			if got, ok := FromEnv(func(key string) string {
-				if key == "SCOPEWEAVER_LANGUAGE" {
+				if key == "SCANTOOL_LANGUAGE" {
 					return string(lang)
 				}
 				return ""
@@ -110,10 +110,10 @@ func TestAcceptLanguageQWeights(t *testing.T) {
 	}
 }
 
-func TestFromEnvPrefersScopeWeaver(t *testing.T) {
-	env := map[string]string{"SCOPEWEAVER_LANGUAGE": "ko", "ARTEX_LANGUAGE": "en"}
+func TestFromEnvPrefersScanTool(t *testing.T) {
+	env := map[string]string{"SCANTOOL_LANGUAGE": "ko", "ARTEX_LANGUAGE": "en"}
 	if l, ok := FromEnv(func(k string) string { return env[k] }); !ok || l != Ko {
-		t.Errorf("SCOPEWEAVER_LANGUAGE should win: got %q,%v", l, ok)
+		t.Errorf("SCANTOOL_LANGUAGE should win: got %q,%v", l, ok)
 	}
 	env = map[string]string{"ARTEX_LANGUAGE": "ko"}
 	if l, ok := FromEnv(func(k string) string { return env[k] }); !ok || l != Ko {
@@ -126,6 +126,31 @@ func TestFromEnvPrefersScopeWeaver(t *testing.T) {
 	env = map[string]string{"LANG": "ko_KR.UTF-8"}
 	if _, ok := FromEnv(func(k string) string { return env[k] }); ok {
 		t.Errorf("OS LANG must not be consulted")
+	}
+}
+
+func TestFromEnvHonorsPreRenameScopeWeaverName(t *testing.T) {
+	env := map[string]string{"SCOPEWEAVER_LANGUAGE": "ja", "ARTEX_LANGUAGE": "en"}
+	if l, ok := FromEnv(func(k string) string { return env[k] }); !ok || l != Ja {
+		t.Errorf("pre-rename SCOPEWEAVER_LANGUAGE should beat ARTEX_LANGUAGE: got %q,%v", l, ok)
+	}
+	env["SCANTOOL_LANGUAGE"] = "ko"
+	if l, ok := FromEnv(func(k string) string { return env[k] }); !ok || l != Ko {
+		t.Errorf("SCANTOOL_LANGUAGE should win: got %q,%v", l, ok)
+	}
+}
+
+func TestFromRequestReadsPreRenameLocaleCookie(t *testing.T) {
+	SetServerDefault(En)
+	r := newReq("/x", "", "")
+	r.AddCookie(&http.Cookie{Name: "scopeweaver_locale", Value: "ko"})
+	if got := FromRequest(r); got != Ko {
+		t.Errorf("legacy scopeweaver_locale cookie should still be honored: got %q", got)
+	}
+	r = newReq("/x", "", "ja")
+	r.AddCookie(&http.Cookie{Name: "scopeweaver_locale", Value: "ko"})
+	if got := FromRequest(r); got != Ja {
+		t.Errorf("current cookie should beat the legacy one: got %q", got)
 	}
 }
 

@@ -57,6 +57,14 @@ Thumbs.db
 /bench/
 /Dockerfile.bench
 /Dockerfile.bench.v2
+/scantool
+/scantool.exe
+/scantool.new
+/scantool.new.sha256
+/scantool.old
+/scantool.failed
+/scantool.upgrade.json
+# legacy (pre-rename) artefacts
 /scopeweaver
 /scopeweaver.exe
 /scopeweaver.new

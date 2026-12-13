@@ -1,17 +1,18 @@
 @echo off
 chcp 65001 >nul 2>&1
-rem ScopeWeaver Windows supervisor. Arguments are forwarded unchanged.
+rem ScanTool Windows supervisor. Arguments are forwarded unchanged.
 rem Exit 0 stops; exit 75 applies an update and restarts immediately.
 rem Other exits back off from 1 to 60 seconds.
 rem The binary handles downloads, SHA-256 checks and atomic replacement.
 
 setlocal enabledelayedexpansion
-set "LANG_SEL=%SCOPEWEAVER_LANGUAGE%"
+set "LANG_SEL=%SCANTOOL_LANGUAGE%"
+if not defined LANG_SEL set "LANG_SEL=%SCOPEWEAVER_LANGUAGE%"
 if not defined LANG_SEL set "LANG_SEL=%ARTEX_LANGUAGE%"
 call :normalize_language
 cd /d "%~dp0"
 
-set "BIN=scopeweaver.exe"
+set "BIN=scantool.exe"
 if not exist "%BIN%" (
 	call :message missing 1>&2
 	exit /b 1
@@ -97,19 +98,19 @@ exit /b
 
 :message
 if "%~1"=="missing" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 실행 파일을 찾을 수 없습니다: !BIN!) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 未找到可执行文件：!BIN!) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 找不到執行檔：!BIN!) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 実行ファイルが見つかりません: !BIN!) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] No se ha encontrado el ejecutable: !BIN!) else (echo [ScopeWeaver] Executable not found: !BIN!)
+  if "!LANG_SEL!"=="ko" (echo [ScanTool] 실행 파일을 찾을 수 없습니다: !BIN!) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScanTool] 未找到可执行文件：!BIN!) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScanTool] 找不到執行檔：!BIN!) else   if "!LANG_SEL!"=="ja" (echo [ScanTool] 実行ファイルが見つかりません: !BIN!) else   if "!LANG_SEL!"=="es" (echo [ScanTool] No se ha encontrado el ejecutable: !BIN!) else (echo [ScanTool] Executable not found: !BIN!)
   exit /b
 )
 if "%~1"=="normal" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 정상 종료) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 已正常退出) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 已正常結束) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 正常終了しました) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Finalizó normalmente) else (echo [ScopeWeaver] Exited normally)
+  if "!LANG_SEL!"=="ko" (echo [ScanTool] 정상 종료) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScanTool] 已正常退出) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScanTool] 已正常結束) else   if "!LANG_SEL!"=="ja" (echo [ScanTool] 正常終了しました) else   if "!LANG_SEL!"=="es" (echo [ScanTool] Finalizó normalmente) else (echo [ScanTool] Exited normally)
   exit /b
 )
 if "%~1"=="restart" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 다시 시작 요청; 업데이트 적용 중...) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 收到重启请求；正在应用更新...) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 收到重新啟動要求；正在套用更新...) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 再起動が要求されました。更新を適用中...) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Se ha solicitado reiniciar; aplicando la actualización...) else (echo [ScopeWeaver] Restart requested; applying update...)
+  if "!LANG_SEL!"=="ko" (echo [ScanTool] 다시 시작 요청; 업데이트 적용 중...) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScanTool] 收到重启请求；正在应用更新...) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScanTool] 收到重新啟動要求；正在套用更新...) else   if "!LANG_SEL!"=="ja" (echo [ScanTool] 再起動が要求されました。更新を適用中...) else   if "!LANG_SEL!"=="es" (echo [ScanTool] Se ha solicitado reiniciar; aplicando la actualización...) else (echo [ScanTool] Restart requested; applying update...)
   exit /b
 )
 if "%~1"=="failed" (
-  if "!LANG_SEL!"=="ko" (echo [ScopeWeaver] 종료 코드 !code!; !delay!초 후 다시 시작) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScopeWeaver] 退出码为 !code!；!delay! 秒后重启) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScopeWeaver] 結束代碼為 !code!；!delay! 秒後重新啟動) else   if "!LANG_SEL!"=="ja" (echo [ScopeWeaver] 終了コード !code!。!delay! 秒後に再起動します) else   if "!LANG_SEL!"=="es" (echo [ScopeWeaver] Finalizó con el código !code!; se reiniciará en !delay! s) else (echo [ScopeWeaver] Exited with code !code!; restarting in !delay!s)
+  if "!LANG_SEL!"=="ko" (echo [ScanTool] 종료 코드 !code!; !delay!초 후 다시 시작) else   if "!LANG_SEL!"=="zh-Hans" (echo [ScanTool] 退出码为 !code!；!delay! 秒后重启) else   if "!LANG_SEL!"=="zh-Hant" (echo [ScanTool] 結束代碼為 !code!；!delay! 秒後重新啟動) else   if "!LANG_SEL!"=="ja" (echo [ScanTool] 終了コード !code!。!delay! 秒後に再起動します) else   if "!LANG_SEL!"=="es" (echo [ScanTool] Finalizó con el código !code!; se reiniciará en !delay! s) else (echo [ScanTool] Exited with code !code!; restarting in !delay!s)
   exit /b
 )
 exit /b

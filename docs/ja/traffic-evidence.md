@@ -94,10 +94,10 @@ Markdown は相対パスでメッセージにリンクします。ダウンロ�
 <a id="verification-and-boundaries"></a>
 ## 検証と境界
 
-パッケージごとに、`SCOPEWEAVER_PG_DSN` を通じて個別の新しい PostgreSQL テスト DB を使い、残存するタスク・モデルのテストデータがバックグラウンド作業を開始しないようにしてください。関連パッケージ全体を実行し、設定不足でスキップされていないか確認します:
+パッケージごとに、`SCANTOOL_PG_DSN` を通じて個別の新しい PostgreSQL テスト DB を使い、残存するタスク・モデルのテストデータがバックグラウンド作業を開始しないようにしてください。関連パッケージ全体を実行し、設定不足でスキップされていないか確認します:
 
 ```sh
-# Set SCOPEWEAVER_PG_DSN to the package's isolated database before each run.
+# Set SCANTOOL_PG_DSN to the package's isolated database before each run.
 # Explicit configuration failures must fail the test.
 go test ./<package> -count=1
 go test -race -p 1 ./evidence ./db ./agent ./server -run 'TestEvidence|TestFindingTraffic|TestFindingEvidence|TestReportFindingAtomicContract|TestTaskArchive'

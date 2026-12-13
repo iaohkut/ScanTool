@@ -6,12 +6,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/cskwork/scopeweaver/internal/envcompat"
 	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"net"
 	"net/http"
 	"net/url"
-	"os"
 	"strings"
 	"syscall"
 	"time"
@@ -20,19 +20,13 @@ import (
 // allowLocalTargets defaults to blocking loopback/link-local destinations, including local
 // administration ports and cloud metadata at 169.254.169.254. A compromised/shared administrator
 // session could read response snippets through last_error and delivery history, creating a partial-
-// read SSRF primitive. Local SMTP relays are legitimate deployments, so SCOPEWEAVER_NOTIFY_ALLOW_LOCAL=1
-// (or legacy ARTEX_NOTIFY_ALLOW_LOCAL=1) explicitly opts in. Exporting AllowLocalTargetsEnv also lets
+// read SSRF primitive. Local SMTP relays are legitimate deployments, so SCANTOOL_NOTIFY_ALLOW_LOCAL=1
+// (or legacy SCOPEWEAVER_/ARTEX_NOTIFY_ALLOW_LOCAL=1) explicitly opts in. Exporting AllowLocalTargetsEnv also lets
 // package/server tests enable loopback fake receivers.
-const (
-	AllowLocalTargetsEnv       = "SCOPEWEAVER_NOTIFY_ALLOW_LOCAL"
-	legacyAllowLocalTargetsEnv = "ARTEX_NOTIFY_ALLOW_LOCAL"
-)
+const AllowLocalTargetsEnv = "SCANTOOL_NOTIFY_ALLOW_LOCAL"
 
 func allowLocalTargets() bool {
-	v := strings.TrimSpace(os.Getenv(AllowLocalTargetsEnv))
-	if v == "" {
-		v = strings.TrimSpace(os.Getenv(legacyAllowLocalTargetsEnv))
-	}
+	v := envcompat.Get("NOTIFY_ALLOW_LOCAL")
 	return v == "1" || strings.EqualFold(v, "true")
 }
 

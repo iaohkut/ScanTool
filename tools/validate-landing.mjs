@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Integrity check for the ScopeWeaver landing page.
+/* Integrity check for the ScanTool landing page.
    Lives outside landing/ so it is never published. Verifies that every
    referenced asset exists, that relative paths resolve under /scopeweaver/
    and each locale subdirectory, that six-language structural parity holds, and that no

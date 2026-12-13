@@ -5,6 +5,7 @@ package config
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/cskwork/scopeweaver/internal/envcompat"
 	"github.com/cskwork/scopeweaver/locale"
 	"net/url"
 	"os"
@@ -76,7 +77,7 @@ func isGoRunDir(dir string) bool {
 }
 
 // Path returns the config file path. Resolution order:
-//  1. env SCOPEWEAVER_CONFIG (or legacy ARTEX_CONFIG)
+//  1. env SCANTOOL_CONFIG (or legacy SCOPEWEAVER_/ARTEX_CONFIG)
 //  2. ./config.json in the current working directory (running from the project
 //     dir — robust no matter where `go run` placed the temp/cached binary)
 //  3. config.json next to the executable (a distributed binary keeps it beside)
@@ -84,10 +85,7 @@ func isGoRunDir(dir string) bool {
 // The first existing file wins. If none exist, the CWD path is returned so the
 // "not found" message points at the project dir the user most likely expected.
 func Path() string {
-	if v := strings.TrimSpace(os.Getenv("SCOPEWEAVER_CONFIG")); v != "" {
-		return v
-	}
-	if v := strings.TrimSpace(os.Getenv("ARTEX_CONFIG")); v != "" {
+	if v := envcompat.Get("CONFIG"); v != "" {
 		return v
 	}
 	var candidates []string
@@ -117,14 +115,12 @@ func Load() Config {
 
 // SkillDir returns the skill root directory with precedence:
 //
-//	env SCOPEWEAVER_SKILL_DIR (or legacy ARTEX_SKILL_DIR)  >  config file (skill_dir)  >  BaseDir()/skills
+//	env SCANTOOL_SKILL_DIR (or legacy SCOPEWEAVER_/ARTEX_SKILL_DIR)  >  config file (skill_dir)  >  BaseDir()/skills
 //
 // The directory is created if it does not exist.
 func SkillDir() string {
 	var d string
-	if v := strings.TrimSpace(os.Getenv("SCOPEWEAVER_SKILL_DIR")); v != "" {
-		d = v
-	} else if v := strings.TrimSpace(os.Getenv("ARTEX_SKILL_DIR")); v != "" {
+	if v := envcompat.Get("SKILL_DIR"); v != "" {
 		d = v
 	} else if v := strings.TrimSpace(Load().SkillDir); v != "" {
 		d = v
@@ -137,18 +133,15 @@ func SkillDir() string {
 
 // PostgresDSN resolves the connection string with precedence:
 //
-//	env SCOPEWEAVER_PG_DSN (or legacy ARTEX_PG_DSN)  >  config file (database.dsn, or assembled from fields)
+//	env SCANTOOL_PG_DSN (or legacy SCOPEWEAVER_/ARTEX_PG_DSN)  >  config file (database.dsn, or assembled from fields)
 //
 // There is NO built-in fallback: when neither source supplies a database config,
 // it returns an error naming the config path it inspected, so startup fails loudly
 // instead of silently connecting to a wrong default. source describes where the
 // DSN came from (for startup logging).
 func PostgresDSN() (dsn, source string, err error) {
-	if v := strings.TrimSpace(os.Getenv("SCOPEWEAVER_PG_DSN")); v != "" {
-		return v, locale.T(locale.ServerDefault(), "environment variable %s", "SCOPEWEAVER_PG_DSN"), nil
-	}
-	if v := strings.TrimSpace(os.Getenv("ARTEX_PG_DSN")); v != "" {
-		return v, locale.T(locale.ServerDefault(), "environment variable %s", "ARTEX_PG_DSN"), nil
+	if name, v := envcompat.NonEmpty("PG_DSN"); v != "" {
+		return v, locale.T(locale.ServerDefault(), "environment variable %s", name), nil
 	}
 	db := Load().Database
 	if d := strings.TrimSpace(db.DSN); d != "" {
@@ -157,7 +150,7 @@ func PostgresDSN() (dsn, source string, err error) {
 	if db.Host != "" || db.DBName != "" || db.User != "" {
 		return db.buildDSN(), locale.Text(locale.ServerDefault(), "configuration file ") + Path() + locale.Text(locale.ServerDefault(), " (database fields)"), nil
 	}
-	return "", "", locale.Errorf("Database configuration not found: SCOPEWEAVER_PG_DSN is unset and %s has no database configuration (dsn or host/user/dbname). Create the configuration file or set the environment variable and retry", Path())
+	return "", "", locale.Errorf("Database configuration not found: SCANTOOL_PG_DSN is unset and %s has no database configuration (dsn or host/user/dbname). Create the configuration file or set the environment variable and retry", Path())
 }
 
 func (d Database) buildDSN() string {

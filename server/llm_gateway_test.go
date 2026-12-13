@@ -16,9 +16,9 @@ import (
 )
 
 func TestConnectionLocalGatewayCredentialReuse(t *testing.T) {
-	t.Setenv("SCOPEWEAVER_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ONLY", "false")
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS", "")
+	t.Setenv("SCANTOOL_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
+	t.Setenv("SCANTOOL_LOCAL_LLM_ONLY", "false")
+	t.Setenv("SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS", "")
 	for _, format := range []string{"anthropic", "openai", "openai-responses"} {
 		for _, scenario := range []string{"same normalized endpoint", "different endpoint", "different format", "different proxy", "nonlocal fallback"} {
 			t.Run(format+"/"+scenario, func(t *testing.T) {
@@ -29,7 +29,7 @@ func TestConnectionLocalGatewayCredentialReuse(t *testing.T) {
 						targetFormat = "anthropic"
 					}
 				}
-				wantKey := "scopeweaver-local"
+				wantKey := "scantool-local"
 				if scenario == "same normalized endpoint" || scenario == "nonlocal fallback" {
 					wantKey = "fixture-active-key"
 				}
@@ -88,9 +88,9 @@ func TestConnectionLocalGatewayCredentialReuse(t *testing.T) {
 }
 
 func TestConnectionNativeTargetDoesNotReuseActiveGatewayKey(t *testing.T) {
-	t.Setenv("SCOPEWEAVER_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ONLY", "false")
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS", "")
+	t.Setenv("SCANTOOL_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
+	t.Setenv("SCANTOOL_LOCAL_LLM_ONLY", "false")
+	t.Setenv("SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS", "")
 	gateway := nativeFixture(t) // Asserts no Authorization header on every native request.
 	s := &Server{m: &Manager{}, llmCfg: agent.ConfigFrom("openai", "fixture-model", gateway.URL, "fixture-active-key", "")}
 	result := testGatewayConnection(t, s, "ollama", gateway.URL, "")
@@ -100,8 +100,8 @@ func TestConnectionNativeTargetDoesNotReuseActiveGatewayKey(t *testing.T) {
 }
 
 func TestCheaperInferenceCredentialFallbackStaysAtGatewayOrigin(t *testing.T) {
-	t.Setenv("SCOPEWEAVER_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ONLY", "false")
+	t.Setenv("SCANTOOL_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
+	t.Setenv("SCANTOOL_LOCAL_LLM_ONLY", "false")
 	const gateway = "http://api.cheaperinference.com/v1"
 	// The URL identifies a nonlocal endpoint. Any attempted HTTP request goes
 	// through the loopback fixture proxy and cannot reach a provider.
@@ -162,8 +162,8 @@ func TestCheaperInferenceCredentialFallbackStaysAtGatewayOrigin(t *testing.T) {
 }
 
 func TestConnectionOpenAIMaxTokensField(t *testing.T) {
-	t.Setenv("SCOPEWEAVER_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ONLY", "false")
+	t.Setenv("SCANTOOL_CONFIG", filepath.Join(t.TempDir(), "missing.json"))
+	t.Setenv("SCANTOOL_LOCAL_LLM_ONLY", "false")
 	var lastRequest atomic.Pointer[map[string]any]
 	fixture := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var body map[string]any

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "scopeweaver-opencode-sdk",
+      "name": "scantool-opencode-sdk",
       "dependencies": {
         "@opencode-ai/plugin": "1.19.4",
         "@opencode-ai/sdk": "1.19.4",

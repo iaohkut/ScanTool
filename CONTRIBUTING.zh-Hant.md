@@ -1,8 +1,8 @@
 [English](CONTRIBUTING.md) · [한국어](CONTRIBUTING.ko.md) · [简体中文](CONTRIBUTING.zh-Hans.md) · 繁體中文 · [日本語](CONTRIBUTING.ja.md) · [Español](CONTRIBUTING.es.md)
 
-<a id="contributing-to-scopeweaver"></a>
+<a id="contributing-to-scantool"></a>
 
-# 貢獻 ScopeWeaver
+# 貢獻 ScanTool
 
 各語言版本請見本頁上方導覽。
 
@@ -25,7 +25,7 @@
   - 網頁介面：EN／KO 表格與 `messages/{zh-hans,zh-hant,ja,es}.ts` 必須涵蓋全部目前英文鍵。
   - 文件：`README.md`、`CONTRIBUTING.md` 與維護中的指南須有 `ko`、`zh-Hans`、`zh-Hant`、`ja`、`es` 對應版本；保留可執行的英文技能入口。
 - **測試變更行為。** 新增或更新在未套用變更時會失敗的測試。不得為通過測試而停用、略過或放寬既有檢查。
-- **僅使用可拋棄資料庫。** 會寫入 PostgreSQL 的測試必須使用全新的 `scopeweaver_test_*` 資料庫（代理程式配接器 E2E 使用 `scopeweaver_adapter_*`）。
+- **僅使用可拋棄資料庫。** 會寫入 PostgreSQL 的測試必須使用全新的 `scantool_test_*` 資料庫（代理程式配接器 E2E 使用 `scantool_adapter_*`）。
 - **註明上游貢獻。** ARTEX 回移須加入 `Upstream-commit: mhtsec/ARTEX@<sha>` 與原作者的 `Co-authored-by:` trailer，並更新 `docs/PROVENANCE.md` 與 `docs/ko/PROVENANCE.md`。
 - **授權。** 貢獻依儲存庫的 [AGPL-3.0](LICENSE) 授權接受。
 
@@ -48,31 +48,31 @@
 (cd third_party/norma && go test ./... -count=1)
 
 # backend database-backed suites (db, server, agent): against a throwaway database
-# that is created and dropped for you. They require SCOPEWEAVER_TEST_DSN and skip (never
+# that is created and dropped for you. They require SCANTOOL_TEST_DSN and skip (never
 # fall back to the live DSN) without it — see docs/VERIFICATION.md.
 make test-db
 
-# backend: every Go package (set SCOPEWEAVER_TEST_DSN to a disposable scopeweaver_test_* database)
-SCOPEWEAVER_TEST_DSN=postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable go test ./... -count=1
+# backend: every Go package (set SCANTOOL_TEST_DSN to a disposable scantool_test_* database)
+SCANTOOL_TEST_DSN=postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable go test ./... -count=1
 
 # frontend
 cd web && npm ci && npm test && npm run build:static
 
-# agent adapter (and its real-backend E2E test against a scopeweaver_adapter_* database)
+# agent adapter (and its real-backend E2E test against a scantool_adapter_* database)
 cd adapters/agent && npm ci && npm test && npm run check
-SCOPEWEAVER_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
+SCANTOOL_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
 ```
 
 
 
-`e2e` 工作流程亦會在每個 PR 與合併後，針對真實執行檔執行必要瀏覽器基本測試。若要在本機針對執行中的伺服器及全新的 `scopeweaver_test_*` 資料庫執行，需要 `psql` 與同一簽出版本建置的內嵌執行檔：
+`e2e` 工作流程亦會在每個 PR 與合併後，針對真實執行檔執行必要瀏覽器基本測試。若要在本機針對執行中的伺服器及全新的 `scantool_test_*` 資料庫執行，需要 `psql` 與同一簽出版本建置的內嵌執行檔：
 
 
 
 ```bash
 cd e2e && npm ci && npx playwright install chromium
-SCOPEWEAVER_URL=http://127.0.0.1:8787 SCOPEWEAVER_PG_DSN=postgres://.../scopeweaver_test_e2e \
-  SCOPEWEAVER_BINARY=/absolute/path/to/scopeweaver npm run smoke
+SCANTOOL_URL=http://127.0.0.1:8787 SCANTOOL_PG_DSN=postgres://.../scantool_test_e2e \
+  SCANTOOL_BINARY=/absolute/path/to/scantool npm run smoke
 ```
 
 

@@ -1,18 +1,18 @@
 [English](../../DESIGN.md) | [한국어](../ko/DESIGN.md) | [简体中文](../zh-Hans/DESIGN.md) | [繁體中文](../zh-Hant/DESIGN.md) | [日本語](DESIGN.md) | [Español](../es/DESIGN.md)
 
-<a id="scopeweaver-landing--designmd"></a>
-# ScopeWeaver ランディングページ — DESIGN.md
+<a id="scantool-landing--designmd"></a>
+# ScanTool ランディングページ — DESIGN.md
 
 
 
 <!-- impeccable:design-schema 1 -->
 
-ScopeWeaver の静的な GitHub Pages ランディングページです。英語が既定（`landing/index.html`）で、韓国語、簡体字中国語、繁体字中国語、日本語、スペイン語を対等に用意します（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。通常の HTML/CSS/JS を使い、フレームワーク、CDN、追跡機能、バックエンドはありません。相対アセットパスにより、プロジェクトの基底 `/scopeweaver/` と言語別のサブディレクトリで配信します。
+ScanTool の静的な GitHub Pages ランディングページです。英語が既定（`landing/index.html`）で、韓国語、簡体字中国語、繁体字中国語、日本語、スペイン語を対等に用意します（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。通常の HTML/CSS/JS を使い、フレームワーク、CDN、追跡機能、バックエンドはありません。相対アセットパスにより、プロジェクトの基底 `/scopeweaver/` と言語別のサブディレクトリで配信します。
 
 <a id="mode"></a>
 ## モード
 
-理解と利用を促します。製品のショーウィンドウとして、開発者やセキュリティ研究者が ScopeWeaver を理解し、動作画面、タスクの流れ、コーディングエージェントからの操作を知り、制限を信頼して、リリースや初期設定のコマンドに到達できるようにします。
+理解と利用を促します。製品のショーウィンドウとして、開発者やセキュリティ研究者が ScanTool を理解し、動作画面、タスクの流れ、コーディングエージェントからの操作を知り、制限を信頼して、リリースや初期設定のコマンドに到達できるようにします。
 
 <a id="visual-world"></a>
 ## 視覚の方針
@@ -85,7 +85,7 @@ ScopeWeaver の静的な GitHub Pages ランディングページです。英語
 <a id="honesty--provenance"></a>
 ## 誠実さと出典
 
-すべてのスクリーンショットに架空のデモデータと明記します。所有者の作業フローは匿名化した連携の証拠に限り、対象、検出事項、メッセージ、モデル使用量、認証情報は含めません。主張の出典は README、アダプターの README、PROVENANCE、VERIFICATION、v0.1.0 の変更履歴です。ScopeWeaver は AGPL-3.0 の ARTEX の派生物で、ローカルの隔離環境での研究に用途を制限します。
+すべてのスクリーンショットに架空のデモデータと明記します。所有者の作業フローは匿名化した連携の証拠に限り、対象、検出事項、メッセージ、モデル使用量、認証情報は含めません。主張の出典は README、アダプターの README、PROVENANCE、VERIFICATION、v0.1.0 の変更履歴です。ScanTool は AGPL-3.0 の ARTEX の派生物で、ローカルの隔離環境での研究に用途を制限します。
 
 <a id="verification-performed-build-time-non-browser"></a>
 ## 実施した検証（ビルド時、ブラウザー以外）

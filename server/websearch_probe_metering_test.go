@@ -31,7 +31,7 @@ func TestSliceCDeepSeekProbeMetered(t *testing.T) {
 			m.pg.SetActiveProfile(old.ID)
 		}
 	}()
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ONLY", "false")
+	t.Setenv("SCANTOOL_LOCAL_LLM_ONLY", "false")
 	saved, existed, err := m.pg.GetSetting(settingLocalLLMOnly)
 	if err != nil {
 		t.Fatal(err)

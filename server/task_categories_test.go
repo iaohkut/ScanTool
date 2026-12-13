@@ -16,7 +16,7 @@ import (
 // before touching the database, and it reports unknown ids per task instead of
 // failing the whole batch.
 func TestTaskCategoryBatchRoute(t *testing.T) {
-	dbtest.DSN(t) // skip unless ARTEX_TEST_DSN points at a throwaway DB
+	dbtest.DSN(t) // skip unless SCANTOOL_TEST_DSN points at a throwaway DB
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
 		t.Skipf("postgres unavailable (%v) - skipping", err)

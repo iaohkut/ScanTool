@@ -29,8 +29,8 @@ import (
 func TestStockMetadataRuntimePostgres(t *testing.T) {
 	dsn := dbtest.DSN(t)
 	cfg, err := pgconn.ParseConfig(dsn)
-	if err != nil || !strings.HasPrefix(cfg.Database, "scopeweaver_test_") {
-		t.Fatal("SCOPEWEAVER_TEST_DSN must select a disposable scopeweaver_test_* database")
+	if err != nil || !strings.HasPrefix(cfg.Database, "scantool_test_") {
+		t.Fatal("SCANTOOL_TEST_DSN must select a disposable scantool_test_* database")
 	}
 	childDSN, childSchema := proofCreateStockSchema(t, dsn)
 	pg, err := db.Open(childDSN)
@@ -220,8 +220,8 @@ func TestStockMetadataRuntimePostgres(t *testing.T) {
 func TestStockFixtureIsolationAndCleanup(t *testing.T) {
 	parentDSN := dbtest.DSN(t)
 	parentConfig, err := pgconn.ParseConfig(parentDSN)
-	if err != nil || !strings.HasPrefix(parentConfig.Database, "scopeweaver_test_") {
-		t.Fatal("SCOPEWEAVER_TEST_DSN must select disposable scopeweaver_test_* database")
+	if err != nil || !strings.HasPrefix(parentConfig.Database, "scantool_test_") {
+		t.Fatal("SCANTOOL_TEST_DSN must select disposable scantool_test_* database")
 	}
 	ctx := context.Background()
 	parent, err := pgx.Connect(ctx, parentDSN)
@@ -289,8 +289,8 @@ func TestStockFixtureIsolationAndCleanup(t *testing.T) {
 func proofCreateStockSchema(t *testing.T, parentDSN string) (string, string) {
 	t.Helper()
 	parentConfig, err := pgconn.ParseConfig(parentDSN)
-	if err != nil || !strings.HasPrefix(parentConfig.Database, "scopeweaver_test_") {
-		t.Fatal("SCOPEWEAVER_TEST_DSN must select disposable scopeweaver_test_* database")
+	if err != nil || !strings.HasPrefix(parentConfig.Database, "scantool_test_") {
+		t.Fatal("SCANTOOL_TEST_DSN must select disposable scantool_test_* database")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 	defer cancel()

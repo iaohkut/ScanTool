@@ -6,7 +6,7 @@
 
 各語言版本請見本頁上方導覽。
 
-ScopeWeaver 支援 **Anthropic**、**OpenAI Chat Completions**、**OpenAI Responses**、原生 **Ollama** 和選用的 **OpenCode SDK 橋接器**。原有四種格式繼續保留自訂基底 URL、代理、工作階段標頭、重試、速率與並行設定；雲端、閘道與自行代管的 OpenAI 相容伺服器維持原有行為。SDK 使用獨立憑證及下文的限制，不取代 API／OpenCode Go 路徑。
+ScanTool 支援 **Anthropic**、**OpenAI Chat Completions**、**OpenAI Responses**、原生 **Ollama** 和選用的 **OpenCode SDK 橋接器**。原有四種格式繼續保留自訂基底 URL、代理、工作階段標頭、重試、速率與並行設定；雲端、閘道與自行代管的 OpenAI 相容伺服器維持原有行為。SDK 使用獨立憑證及下文的限制，不取代 API／OpenCode Go 路徑。
 
 SDK 範本也不發送請求；模型探索必須明確點選**讀取模型**。
 
@@ -20,7 +20,7 @@ SDK 範本也不發送請求；模型探索必須明確點選**讀取模型**。
 
 預覽未輸入 API 金鑰的範本，並非實際供應商連線。
 
-開啟「LLM → 新增 → 設定範本」。API 計費選「General API（建議）」；只有取得 Z.ai 對 ScopeWeaver 的授權後，才可使用「Coding Plan（參考）」。
+開啟「LLM → 新增 → 設定範本」。API 計費選「General API（建議）」；只有取得 Z.ai 對 ScanTool 的授權後，才可使用「Coding Plan（參考）」。
 
 | 欄位 | General API | Coding Plan 參考 |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ SDK 範本也不發送請求；模型探索必須明確點選**讀取模型**。
 
 GLM-5.3 接受文字，上下文為 1M token，且必須保持推理啟用。支援 `low`、`high`、`max`；範本採 `low`，在相同發現的小任務[實測](#measured-effect-glm-proxy)中，用量遠低於 `max` 的一半。較難任務可提高強度。模型欄位仍可編輯，選其他模型時請檢查推理與上下文設定。[官方 GLM-5.3 指南](https://docs.z.ai/guides/llm/glm-5.3)。
 
-**Coding Plan 支援邊界：** Z.ai 僅允許官方支援工具使用 Coding Plan，ScopeWeaver 不在清單。端點範本不代表授權或支援；使用前須取得 Z.ai 授權。詳見[工具整合](https://docs.z.ai/devpack/tool/others)與[使用政策](https://docs.z.ai/devpack/usage-policy)。ScopeWeaver 不冒充支援工具，也不自動切換計費端點。
+**Coding Plan 支援邊界：** Z.ai 僅允許官方支援工具使用 Coding Plan，ScanTool 不在清單。端點範本不代表授權或支援；使用前須取得 Z.ai 授權。詳見[工具整合](https://docs.z.ai/devpack/tool/others)與[使用政策](https://docs.z.ai/devpack/usage-policy)。ScanTool 不冒充支援工具，也不自動切換計費端點。
 
 輸入設定檔名稱與自己的 API 金鑰。套用範本保留已輸入名稱、金鑰、代理、工作階段標頭與其他無關偏好。準備完成後儲存；新設定檔須另行啟用。既有「測試連線」與「載入模型」只有點選後才發出真實請求；此變更未進行實際供應商測試。
 
@@ -46,9 +46,9 @@ GLM-5.3 接受文字，上下文為 1M token，且必須保持推理啟用。支
 
 ## OpenCode SDK 橋接器
 
-`opencode-sdk` 是獨立的可選設定格式，不是 OpenCode 的內建 HTTP API。ScopeWeaver 的 Norma 運行時繼續管理對話、工具、審批、範圍、重試與壓縮；橋接器只完成一次模型步驟並收集宿主工具請求。
+`opencode-sdk` 是獨立的可選設定格式，不是 OpenCode 的內建 HTTP API。ScanTool 的 Norma 運行時繼續管理對話、工具、審批、範圍、重試與壓縮；橋接器只完成一次模型步驟並收集宿主工具請求。
 
-| `SCOPEWEAVER_OPENCODE_RUNTIME` | 固定的運行時 | 參數與歷史邊界 |
+| `SCANTOOL_OPENCODE_RUNTIME` | 固定的運行時 | 參數與歷史邊界 |
 | --- | --- | --- |
 | `native`（預設） | 官方 CLI、客戶端、SDK **2.3.0** | 保留響應和宿主歷史中的原始工具參數 JSON，包括 64 位整數；拒絕原始參數之外不安全的數值。 |
 | `legacy` | SDK、CLI **1.19.4** | 只支持結構有效、安全可表示的 JSON；整數絕對值不超過 **9,007,199,254,740,991**。空白及等價 HTML／Unicode 轉義可規範化，不保留原始位元組；拒絕不安全整數和不透明／帶簽名思考歷史。需要原始參數保真時用 `native`。 |
@@ -57,25 +57,25 @@ GLM-5.3 接受文字，上下文為 1M token，且必須保持推理啟用。支
 
 舊版自定義供應商使用顯式 OpenAI 兼容設定。**兩個運行時均不支持 Windows**，因為必需的 POSIX 進程樹清理邊界尚未實現。本機執行環境驗證涵蓋 **macOS arm64**。CI 在 **Linux x64** 執行實際執行環境測試；不宣稱已驗證其他平台。其他 SDK 版本需單獨驗證。
 
-按[適配器啓動指南](../../adapters/opencode-sdk/README.zh-Hant.md)使用 **Bun 1.3.14**。橋接器使用自己的供應商設定，不導入用戶 OpenCode 或雲端已保存憑證。設置至少 **32 個非空白字元**的獨立 `SCOPEWEAVER_OPENCODE_TOKEN`，在 **LLM → 新增 → 設定模板 → OpenCode SDK 橋接器**中填入；不要粘貼 OpenCode Go／Console API 密鑰。
+按[適配器啓動指南](../../adapters/opencode-sdk/README.zh-Hant.md)使用 **Bun 1.3.14**。橋接器使用自己的供應商設定，不導入用戶 OpenCode 或雲端已保存憑證。設置至少 **32 個非空白字元**的獨立 `SCANTOOL_OPENCODE_TOKEN`，在 **LLM → 新增 → 設定模板 → OpenCode SDK 橋接器**中填入；不要粘貼 OpenCode Go／Console API 密鑰。
 
 ```sh
 cd adapters/opencode-sdk
 bun install --frozen-lockfile --ignore-scripts
-export SCOPEWEAVER_OPENCODE_TOKEN="$(openssl rand -hex 32)"
+export SCANTOOL_OPENCODE_TOKEN="$(openssl rand -hex 32)"
 bun run start
 ```
 
-保留權杖供設定的**橋接權杖**字段使用。預設 `native`；啓動前設 `SCOPEWEAVER_OPENCODE_RUNTIME=legacy` 可改用舊版。監聽地址為 `127.0.0.1:4097`。通過 `SCOPEWEAVER_OPENCODE_PROVIDER_CONFIG` 指定專用 JSON 可設定顯式供應商，必須使用適配器文檔中的格式，不要指向用戶認證文件。安裝時保留可選平台依賴。
+保留權杖供設定的**橋接權杖**字段使用。預設 `native`；啓動前設 `SCANTOOL_OPENCODE_RUNTIME=legacy` 可改用舊版。監聽地址為 `127.0.0.1:4097`。通過 `SCANTOOL_OPENCODE_PROVIDER_CONFIG` 指定專用 JSON 可設定顯式供應商，必須使用適配器文檔中的格式，不要指向用戶認證文件。安裝時保留可選平台依賴。
 
-`SCOPEWEAVER_OPENCODE_TIMEOUT_MS` 為 **0–86,400,000 毫秒**，預設 **0** 由宿主取消控制。請求體上限 **16 MiB**；超限明確失敗。其餘輸出與清理限額見適配器指南。
+`SCANTOOL_OPENCODE_TIMEOUT_MS` 為 **0–86,400,000 毫秒**，預設 **0** 由宿主取消控制。請求體上限 **16 MiB**；超限明確失敗。其餘輸出與清理限額見適配器指南。
 
 | 字段 | 值 |
 | --- | --- |
 | 格式 | `opencode-sdk` |
 | 橋接 URL | `http://127.0.0.1:4097` |
 | 模型 | 點擊**讀取模型**選擇或手動輸入 `providerID/modelID` |
-| 橋接權杖 | 橋接器的 `SCOPEWEAVER_OPENCODE_TOKEN`，不是雲端 API 密鑰 |
+| 橋接權杖 | 橋接器的 `SCANTOOL_OPENCODE_TOKEN`，不是雲端 API 密鑰 |
 | 流式傳輸 | 開啓，使用所選固定運行時 |
 | 思考／推理強度 | 模板省略，僅設置模型支持的值 |
 | 輸出上限 | `0` 使用宿主調用路徑的現有預設值；橋接器按原生模型聲明的較小輸出上限限制請求 |
@@ -87,7 +87,7 @@ bun run start
 
 編輯時，空權杖只在同一 SDK 地址保留已保存值。更改 URL 會清除輸入的權杖；更改地址或格式後留空不會復用已保存憑證。`localhost`、`127.0.0.1`、`::1` 是不同憑證作用域。模型 ID 與輸出限制以當前元資料為準。思考設置依賴模型／供應商支持，不支持時明確失敗。
 
-**網絡與賬戶限制：** 橋接器必須和 ScopeWeaver 位於同一網絡命名空間；容器中的 localhost 指容器本身。下游仍可能是雲服務，所以**僅本地 LLM** 模式拒絕 SDK 設定。橋接器不支持代理；下游網絡在橋接器側設定。免費模型 ID 不證明訂閱權限、持續提供或無限用量；確認服務條款和當前限額。橋接器不選擇付費回退、不導入賬戶；宿主已設定的故障轉移策略另行管理。現有 API／OpenCode Go 設定保持獨立。
+**網絡與賬戶限制：** 橋接器必須和 ScanTool 位於同一網絡命名空間；容器中的 localhost 指容器本身。下游仍可能是雲服務，所以**僅本地 LLM** 模式拒絕 SDK 設定。橋接器不支持代理；下游網絡在橋接器側設定。免費模型 ID 不證明訂閱權限、持續提供或無限用量；確認服務條款和當前限額。橋接器不選擇付費回退、不導入賬戶；宿主已設定的故障轉移策略另行管理。現有 API／OpenCode Go 設定保持獨立。
 
 **降級準備：** 資料庫設定格式的 `CHECK` 約束增加 `opencode-sdk`。仍有 SDK 設定時舊二進制不能啓動。降級前備份資料庫，在當前版本將 SDK 設定轉換為舊支持格式或移除。先前驗證使用臨時資料庫，沒有遷移生產資料庫。
 
@@ -108,23 +108,23 @@ bun run start
 | 輸出上限 | `16384`，以 `max_tokens` 傳送 |
 | 工作階段標頭 | `x-opencode-session`（閘道必需；範本自動填入） |
 
-閘道相容 OpenAI：opencode 1.18.5 的 `opencode-go` 定義以 `@ai-sdk/openai-compatible` 連至 `https://opencode.ai/zen/go/v1`，環境金鑰為 `OPENCODE_API_KEY`（2026-10-20 檢查）。GLM 類模型接受 `low`、`high`、`max`；本範本依操作人員要求刻意填 `max`，預期推理 token 用量最高。「載入模型」讀取閘道模型清單；模型欄仍可輸入 `qwen3.7-plus` 等 ID。每個請求必須帶 `x-opencode-session`，否則閘道回 `400 MissingSessionID`。範本填入此標頭名稱，ScopeWeaver 以自己的工作階段 ID 作為值。
+閘道相容 OpenAI：opencode 1.18.5 的 `opencode-go` 定義以 `@ai-sdk/openai-compatible` 連至 `https://opencode.ai/zen/go/v1`，環境金鑰為 `OPENCODE_API_KEY`（2026-10-20 檢查）。GLM 類模型接受 `low`、`high`、`max`；本範本依操作人員要求刻意填 `max`，預期推理 token 用量最高。「載入模型」讀取閘道模型清單；模型欄仍可輸入 `qwen3.7-plus` 等 ID。每個請求必須帶 `x-opencode-session`，否則閘道回 `400 MissingSessionID`。範本填入此標頭名稱，ScanTool 以自己的工作階段 ID 作為值。
 
-**憑證與條款：** 金鑰屬於 opencode 訂閱，opencode 存於自身驗證檔；ScopeWeaver 絕不讀取。請將金鑰貼入設定檔或設定 `OPENCODE_API_KEY`。金鑰受 opencode 訂閱條款約束；儲存前確認允許從其他工具使用。與 Z.ai Coding Plan 一樣，此範本不構成授權。
+**憑證與條款：** 金鑰屬於 opencode 訂閱，opencode 存於自身驗證檔；ScanTool 絕不讀取。請將金鑰貼入設定檔或設定 `OPENCODE_API_KEY`。金鑰受 opencode 訂閱條款約束；儲存前確認允許從其他工具使用。與 Z.ai Coding Plan 一樣，此範本不構成授權。
 
 環境設定：
 
 
 
 ```bash
-SCOPEWEAVER_LLM_PROVIDER=opencode-go
-SCOPEWEAVER_LLM_MODEL=glm-5.3-flash
-# Key: OPENCODE_API_KEY is used when no generic key is set; SCOPEWEAVER_LLM_API_KEY overrides.
+SCANTOOL_LLM_PROVIDER=opencode-go
+SCANTOOL_LLM_MODEL=glm-5.3-flash
+# Key: OPENCODE_API_KEY is used when no generic key is set; SCANTOOL_LLM_API_KEY overrides.
 ```
 
 
 
-`SCOPEWEAVER_LLM_PROVIDER=opencode-go` 解析為 OpenAI Chat Completions 傳輸格式；未設基底 URL 與模型時採上表預設值。
+`SCANTOOL_LLM_PROVIDER=opencode-go` 解析為 OpenAI Chat Completions 傳輸格式；未設基底 URL 與模型時採上表預設值。
 
 <a id="cheaper-inference-openai-compatible-gateway"></a>
 
@@ -270,7 +270,7 @@ GLM-5.3 一律思考，因此本測量不涵蓋關閉思考的影響。
 - **DeepSeek 網頁搜尋**：每次搜尋為獨立 DeepSeek 呼叫，使用目前設定檔金鑰，輸出上限 1024、每次呼叫最多 3 次搜尋。代理搜尋與設定頁搜尋測試皆記入 `llm_usage`，類別 `web_search`，使用目前設定檔名稱與模型；不在 LLM 錄製中。DeepSeek 未說明搜尋回應用量格式，因此讀取 Anthropic 式欄位。**無用量框時記 0 token：呼叫有計數，token 未知。** 請到 DeepSeek 控制台查計費 token。
 - 核准裁決預設關閉，無匹配規則的每次工具操作一次呼叫。側問僅依要求執行，回答前最多 12 次摘要。
 - **Test connection** 真實呼叫輸出上限 8192，不記錄。
-- 已修正 Anthropic 格式串流在 `llm_usage` 高估輸出：累計 10、20 以前誤計 30，現為 20。只影響 ScopeWeaver 數字，不影響供應商帳單。
+- 已修正 Anthropic 格式串流在 `llm_usage` 高估輸出：累計 10、20 以前誤計 30，現為 20。只影響 ScanTool 數字，不影響供應商帳單。
 - 已修正內部工作階段與對話記錄總數同樣 10 + 20 誤計 30，現為 20。這不是 `llm_usage`；高估只可能提早壓縮。
 - 已修正 OpenAI Responses 側問因缺停止事件被誤報中斷。`response.completed` 現正常結束；`response.incomplete` 仍標記中斷。
 
@@ -316,9 +316,9 @@ ORDER BY SUM(input_tokens) + SUM(output_tokens) DESC;
 
 ## 原生 Ollama（本機推論）
 
-ScopeWeaver 透過原生 `/api/chat` 與 Ollama 通訊。OpenAI 相容端點無法設定上下文大小（[Ollama OpenAI 相容性](https://docs.ollama.com/api/openai-compatibility)），因此指向 `/v1` 的設定檔無法保證 `num_ctx`。原生格式每次請求皆傳送此值。以 `/v1`、`/api`、`/api/chat` 結尾的基底 URL 會正規化至伺服器根路徑。
+ScanTool 透過原生 `/api/chat` 與 Ollama 通訊。OpenAI 相容端點無法設定上下文大小（[Ollama OpenAI 相容性](https://docs.ollama.com/api/openai-compatibility)），因此指向 `/v1` 的設定檔無法保證 `num_ctx`。原生格式每次請求皆傳送此值。以 `/v1`、`/api`、`/api/chat` 結尾的基底 URL 會正規化至伺服器根路徑。
 
-Ollama 文件的預設上下文說明不一致：[FAQ](https://docs.ollama.com/faq) 為 4,096 token，[上下文長度頁](https://docs.ollama.com/context-length) 則依 VRAM 決定（低於 24 GiB 約 4K，24–48 GiB 為 32K，更高為 256K），因此 ScopeWeaver 不依賴伺服器預設。
+Ollama 文件的預設上下文說明不一致：[FAQ](https://docs.ollama.com/faq) 為 4,096 token，[上下文長度頁](https://docs.ollama.com/context-length) 則依 VRAM 決定（低於 24 GiB 約 4K，24–48 GiB 為 32K，更高為 256K），因此 ScanTool 不依賴伺服器預設。
 
 <a id="templates"></a>
 
@@ -342,7 +342,7 @@ Ollama 文件的預設上下文說明不一致：[FAQ](https://docs.ollama.com/f
 
 **API 金鑰行為：** Ollama 範本與切換至 Ollama 格式會在探索前清除未儲存金鑰，保留名稱、代理、工作階段標頭及其他偏好，但**清除所有未儲存 API 金鑰**，避免將雲端憑證送往本機。GLM 範本仍保留輸入金鑰。本機 Ollama 應留空；僅前置反向代理需要時輸入權杖，以 `Authorization: Bearer` 傳送。免金鑰 Ollama 可測試、儲存、啟用與容錯；卡片顯示「不需要金鑰」。編輯已存原生 Ollama 設定檔時，空白金鑰保留既有權杖；將雲端改為 Ollama 且欄位空白則刪除舊雲端金鑰。
 
-**其他格式金鑰：** Anthropic／OpenAI 需要金鑰，除非基底 URL 明確為本機，即主機只解析至回送或私有位址。因此 vLLM、LM Studio 等免金鑰本機相容伺服器可留空；ScopeWeaver 送內部非秘密預留值，防止 SDK 繼承環境 `OPENAI_API_KEY`／`ANTHROPIC_API_KEY`。非本機且無金鑰會拒絕，錯誤為 *llm: API key required for non-local compatible endpoint*。
+**其他格式金鑰：** Anthropic／OpenAI 需要金鑰，除非基底 URL 明確為本機，即主機只解析至回送或私有位址。因此 vLLM、LM Studio 等免金鑰本機相容伺服器可留空；ScanTool 送內部非秘密預留值，防止 SDK 繼承環境 `OPENAI_API_KEY`／`ANTHROPIC_API_KEY`。非本機且無金鑰會拒絕，錯誤為 *llm: API key required for non-local compatible endpoint*。
 
 <a id="context-output-and-residency-controls"></a>
 
@@ -380,15 +380,15 @@ Ollama 文件的預設上下文說明不一致：[FAQ](https://docs.ollama.com/f
 
 ### 載入模型與測試連線
 
-「載入模型」讀 `/api/tags`、`/api/show`，各列顯示參數大小、量化與 `tools`／`thinking`／`vision` 標章。未宣告 `tools` 時警告：「此模型未宣告原生工具呼叫支援；ScopeWeaver 代理程式需要工具呼叫以更新資產與探索圖。」中繼資料讀取失敗顯示未知，不當作缺少能力。
+「載入模型」讀 `/api/tags`、`/api/show`，各列顯示參數大小、量化與 `tools`／`thinking`／`vision` 標章。未宣告 `tools` 時警告：「此模型未宣告原生工具呼叫支援；ScanTool 代理程式需要工具呼叫以更新資產與探索圖。」中繼資料讀取失敗顯示未知，不當作缺少能力。
 
-「測試連線」以 `/api/show` 檢查模型，使用設定檔 `num_ctx`、`keep_alive`、`num_predict` 做單回合工具呼叫基本測試，再讀 `/api/ps`。面板顯示分配上下文是否涵蓋請求、工具是否回傳、冷啟毫秒與 token/s。缺模型時顯示伺服器上應執行的精確指令，如 `ollama pull qwen2.5-coder:32b`。ScopeWeaver 不拉取模型或建立 Modelfile。
+「測試連線」以 `/api/show` 檢查模型，使用設定檔 `num_ctx`、`keep_alive`、`num_predict` 做單回合工具呼叫基本測試，再讀 `/api/ps`。面板顯示分配上下文是否涵蓋請求、工具是否回傳、冷啟毫秒與 token/s。缺模型時顯示伺服器上應執行的精確指令，如 `ollama pull qwen2.5-coder:32b`。ScanTool 不拉取模型或建立 Modelfile。
 
 <a id="host-and-container-routing"></a>
 
 ### 主機與容器路由
 
-| ScopeWeaver 位置 | Ollama 位置 | 基底 URL |
+| ScanTool 位置 | Ollama 位置 | 基底 URL |
 | --- | --- | --- |
 | 主機 | 同一主機 | `http://127.0.0.1:11434` |
 | Docker Compose | 主機 | `http://host.docker.internal:11434` |
@@ -402,37 +402,37 @@ Ollama 文件的預設上下文說明不一致：[FAQ](https://docs.ollama.com/f
 
 ### 網路政策（`local_llm_only`）
 
-預設關閉，雲端供應商仍可用。於「系統設定 → 僅限本機 LLM 網路」或 `SCOPEWEAVER_LOCAL_LLM_ONLY=true` 啟用後：
+預設關閉，雲端供應商仍可用。於「系統設定 → 僅限本機 LLM 網路」或 `SCANTOOL_LOCAL_LLM_ONLY=true` 啟用後：
 
 - LLM HTTP（推論、模型清單、連線測試、預熱、裁決）僅允許**回送位址及明確信任 CIDR**（`local_llm_allowed_cidrs`）。私有 IPv4、IPv6 ULA、LAN、Docker 不再自動信任；僅加入自己控制的推論位址，優先 IPv4 `/32` 或 IPv6 `/128`。
 - 鏈路本機、多點傳送、未指定地址即使在信任 CIDR 仍拒絕。連線開啟時檢查 DNS 解析，全部位址均須允許。拒絕所有重新導向與 LLM 設定檔代理。
 - **封鎖全部後端的代理程式網頁搜尋、搜尋連線探測、更新檢查與下載。** 更新頁區分刻意政策與網路故障。本機版本、更新進度、復原仍可用；不以快取遠端發行資訊繞過政策。
 - 執行時變更無需重啟，含既有工作階段。啟用前已准入下載於下次受保護網路操作／本文讀取停止並移除部分暫存；已送出流量無法收回。
-- `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS`（或保留的 `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`）亦生效，不複製至儲存清單，也無法在介面編輯。環境 `true` 為介面無法停用的政策下限。
+- `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS`（或保留的 `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`）亦生效，不複製至儲存清單，也無法在介面編輯。環境 `true` 為介面無法停用的政策下限。
 - 目標流量、目標工具、全域代理仍可連網。這是應用政策，不是密碼學或整台主機離線保證。
 
-**既有嚴格 LAN／Docker 設定檔遷移：** 同機 `http://127.0.0.1:11434` 無需 CIDR；`http://192.168.1.20:11434` 需 `192.168.1.20/32`；IPv6 `fd00::20` 需 `fd00::20/128`。Docker 必須**從 ScopeWeaver 容器內**解析名稱，因主機與容器可能看到不同位址：
+**既有嚴格 LAN／Docker 設定檔遷移：** 同機 `http://127.0.0.1:11434` 無需 CIDR；`http://192.168.1.20:11434` 需 `192.168.1.20/32`；IPv6 `fd00::20` 需 `fd00::20/128`。Docker 必須**從 ScanTool 容器內**解析名稱，因主機與容器可能看到不同位址：
 
 
 
 ```bash
 # Existing Compose service; read its actual name resolution and network addresses.
-docker compose exec scopeweaver getent ahosts host.docker.internal
-docker compose exec scopeweaver getent ahosts ollama
+docker compose exec scantool getent ahosts host.docker.internal
+docker compose exec scantool getent ahosts ollama
 docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{.GlobalIPv6Address}}{{end}}' "$(docker compose ps -q ollama)"
 ```
 
 
 
-若映像檔缺 `getent`，以 `docker compose exec scopeweaver cat /etc/hosts` 檢查既有主機閘道，並以 `docker inspect` 檢查 Ollama 容器位址。使用 ScopeWeaver 實際到達的推論 IP，勿照抄範例或允許整段 Docker 子網。加入「其他受信任 CIDR」或環境允許清單，如 `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`。`host.docker.internal` 與 `ollama` 名稱均不自動授予信任。Docker 重建服務或位址變更後重查，在重試「載入模型」／「測試連線」前更新狹窄允許清單。
+若映像檔缺 `getent`，以 `docker compose exec scantool cat /etc/hosts` 檢查既有主機閘道，並以 `docker inspect` 檢查 Ollama 容器位址。使用 ScanTool 實際到達的推論 IP，勿照抄範例或允許整段 Docker 子網。加入「其他受信任 CIDR」或環境允許清單，如 `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`。`host.docker.internal` 與 `ollama` 名稱均不自動授予信任。Docker 重建服務或位址變更後重查，在重試「載入模型」／「測試連線」前更新狹窄允許清單。
 
-ScopeWeaver 看不到 Ollama 後續行為。**Ollama 可將請求轉送至雲端模型**；內附 Compose 設 `OLLAMA_NO_CLOUD=1`，但主機／遠端 Ollama 須另行停用雲端：`OLLAMA_NO_CLOUD=1` 或依 [FAQ](https://docs.ollama.com/faq) 在 `~/.ollama/server.json` 設 `disable_ollama_cloud`。
+ScanTool 看不到 Ollama 後續行為。**Ollama 可將請求轉送至雲端模型**；內附 Compose 設 `OLLAMA_NO_CLOUD=1`，但主機／遠端 Ollama 須另行停用雲端：`OLLAMA_NO_CLOUD=1` 或依 [FAQ](https://docs.ollama.com/faq) 在 `~/.ollama/server.json` 設 `disable_ollama_cloud`。
 
 <a id="environment-and-configuration"></a>
 
 ### 環境與設定
 
-`SCOPEWEAVER_LLM_*` 優先於 `ARTEX_LLM_*`；明確空白的現代變數亦覆寫舊值。兩者都覆寫 `config.json` 的 `llm` 區塊，檔案路徑來自 `SCOPEWEAVER_CONFIG`／`ARTEX_CONFIG`。
+`SCANTOOL_LLM_*` 優先於 `ARTEX_LLM_*`；明確空白的現代變數亦覆寫舊值。兩者都覆寫 `config.json` 的 `llm` 區塊，檔案路徑來自 `SCANTOOL_CONFIG`／`ARTEX_CONFIG`。
 
 | 後綴 | 含義 |
 | --- | --- |
@@ -442,26 +442,26 @@ ScopeWeaver 看不到 Ollama 後續行為。**Ollama 可將請求轉送至雲端
 | `CONTEXT_WINDOW_K`, `MAX_TOKENS`, `KEEP_ALIVE`, `MAX_CONCURRENT` | 上述控制 |
 | `THINKING_TYPE`, `REASONING_EFFORT`, `STREAM` | 既有推理與串流選項 |
 
-政策變數：`SCOPEWEAVER_LOCAL_LLM_ONLY`／`ARTEX_LOCAL_LLM_ONLY`，以及逗號分隔的 `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS`／`ARTEX_LOCAL_LLM_ALLOWED_CIDRS`。
+政策變數：`SCANTOOL_LOCAL_LLM_ONLY`／`ARTEX_LOCAL_LLM_ONLY`，以及逗號分隔的 `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS`／`ARTEX_LOCAL_LLM_ALLOWED_CIDRS`。
 
-啟動時 Anthropic／OpenAI 在無通用金鑰時使用 `ANTHROPIC_API_KEY`／`OPENAI_API_KEY`，含需驗證本機閘道。`opencode-go` 改用 `OPENCODE_API_KEY`，絕不使用 `OPENAI_API_KEY`；只有 `OPENCODE_API_KEY` 時會推斷此供應商。若已設供應商金鑰但刻意要免金鑰本機設定檔，明確設 `SCOPEWEAVER_LLM_API_KEY=`（或 `ARTEX_LLM_API_KEY=`），覆寫檔案憑證並阻止供應商金鑰備援。原生 Ollama 僅備援 `OLLAMA_API_KEY`，絕不採 Anthropic、OpenAI、OpenCode 金鑰。
+啟動時 Anthropic／OpenAI 在無通用金鑰時使用 `ANTHROPIC_API_KEY`／`OPENAI_API_KEY`，含需驗證本機閘道。`opencode-go` 改用 `OPENCODE_API_KEY`，絕不使用 `OPENAI_API_KEY`；只有 `OPENCODE_API_KEY` 時會推斷此供應商。若已設供應商金鑰但刻意要免金鑰本機設定檔，明確設 `SCANTOOL_LLM_API_KEY=`（或 `ARTEX_LLM_API_KEY=`），覆寫檔案憑證並阻止供應商金鑰備援。原生 Ollama 僅備援 `OLLAMA_API_KEY`，絕不採 Anthropic、OpenAI、OpenCode 金鑰。
 
 介面以空金鑰儲存新設定檔不會匯入環境憑證。空金鑰「測試連線」若有 profile ID，可重用該已存金鑰。無 ID 時，本機 Anthropic／OpenAI 測試僅在格式、正規化基底 URL、代理全部相符於目前服務時，才重用啟用金鑰，含新草稿測試。不同本機端點、格式、代理不繼承；原生 Ollama 絕不繼承啟用的雲端金鑰。非本機測試保留既有啟用金鑰備援。
 
 
 
 ```bash
-# .env for ScopeWeaver in Docker with Ollama on the host
+# .env for ScanTool in Docker with Ollama on the host
 # Replace your-installed-tool-model with a tool-capable tag shown by Load models.
-SCOPEWEAVER_LLM_PROVIDER=ollama
-SCOPEWEAVER_LLM_BASE_URL=http://host.docker.internal:11434
-SCOPEWEAVER_LLM_MODEL=your-installed-tool-model
-SCOPEWEAVER_LLM_CONTEXT_WINDOW_K=32
-SCOPEWEAVER_LLM_MAX_CONCURRENT=1
-SCOPEWEAVER_LLM_KEEP_ALIVE=30m
-SCOPEWEAVER_LLM_MAX_TOKENS=4096
-SCOPEWEAVER_LOCAL_LLM_ONLY=false   # add the actual host /32 or /128 before enabling strict mode
-# SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # replace with the resolved inference IP
+SCANTOOL_LLM_PROVIDER=ollama
+SCANTOOL_LLM_BASE_URL=http://host.docker.internal:11434
+SCANTOOL_LLM_MODEL=your-installed-tool-model
+SCANTOOL_LLM_CONTEXT_WINDOW_K=32
+SCANTOOL_LLM_MAX_CONCURRENT=1
+SCANTOOL_LLM_KEEP_ALIVE=30m
+SCANTOOL_LLM_MAX_TOKENS=4096
+SCANTOOL_LOCAL_LLM_ONLY=false   # add the actual host /32 or /128 before enabling strict mode
+# SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # replace with the resolved inference IP
 ```
 
 
@@ -507,7 +507,7 @@ SCOPEWEAVER_LOCAL_LLM_ONLY=false   # add the actual host /32 or /128 before enab
 
 ### 模型候選
 
-僅列 [Ollama 模型庫](https://ollama.com/library) 頁宣告 `tools` 的模型（2026-10-15 檢查），下載大小為預設量化。**記憶體指引為估算**：權重加隨上下文／並行增長的 KV 快取。ScopeWeaver 未對這些模型／硬體做基準，工具呼叫品質依模型而異。
+僅列 [Ollama 模型庫](https://ollama.com/library) 頁宣告 `tools` 的模型（2026-10-15 檢查），下載大小為預設量化。**記憶體指引為估算**：權重加隨上下文／並行增長的 KV 快取。ScanTool 未對這些模型／硬體做基準，工具呼叫品質依模型而異。
 
 | 模型 | 下載 | 說明 |
 | --- | --- | --- |
@@ -521,6 +521,6 @@ Ollama 模型庫沒有 `qwen3:72b`、`llama3.2:8b`；`llama3.2` 提供 1B／3B�
 
 **已觀察限制（2026-10-15）：** 宣告 `tools` 不保證傳輸層工具呼叫。分支測試中，`qwen2.5-coder:7b` 將工具形狀 JSON 當純文字，因此無工具執行；`qwen3:4b` 通過工具診斷卻無法完成長自主任務。小模型作主要代理仍未驗證；見[驗證](VERIFICATION.md#autonomous-task-reliability-is-not-validated)。
 
-無論供應商為何，[README](../../README.zh-Hant.md) 使用限制仍適用：僅在本機隔離環境執行 ScopeWeaver。
+無論供應商為何，[README](../../README.zh-Hant.md) 使用限制仍適用：僅在本機隔離環境執行 ScanTool。
 
 [韓文指南](../ko/llm-providers.md)

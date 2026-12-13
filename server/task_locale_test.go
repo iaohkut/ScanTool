@@ -12,7 +12,7 @@ import (
 )
 
 func TestSpawnTaskInheritsRunOrParentLanguage(t *testing.T) {
-	dbtest.DSN(t) // skip unless ARTEX_TEST_DSN points at a throwaway DB
+	dbtest.DSN(t) // skip unless SCANTOOL_TEST_DSN points at a throwaway DB
 	previousDefault := locale.ServerDefault()
 	defer locale.SetServerDefault(previousDefault)
 	m, err := NewManager(t.TempDir(), "")

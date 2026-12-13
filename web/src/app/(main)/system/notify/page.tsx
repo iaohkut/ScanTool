@@ -316,7 +316,7 @@ export default function NotifyPage() {
             <Label htmlFor="n-base">{swt("interface.m1551")}</Label>
             <Input
               id="n-base"
-              placeholder="https://scopeweaver.example.com"
+              placeholder="https://scantool.example.com"
               value={baseURL}
               onChange={(e) => setBaseURL(e.target.value)}
             />

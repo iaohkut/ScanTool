@@ -20,8 +20,8 @@ func chatUpgradeFixture(t *testing.T) *DB {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.HasPrefix(cfg.Database, "scopeweaver_test_") {
-		t.Fatal("chat upgrade requires a disposable scopeweaver_test_* database")
+	if !strings.HasPrefix(cfg.Database, "scantool_test_") {
+		t.Fatal("chat upgrade requires a disposable scantool_test_* database")
 	}
 	admin := stdlib.OpenDB(*cfg)
 	t.Cleanup(func() { admin.Close() })

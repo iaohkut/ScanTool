@@ -11,7 +11,7 @@ const preset = "web/src/styles/presets/brutalist.css";
 const environments = execFileSync("git", ["rev-parse", "--local-env-vars"], { encoding: "utf8" }).trim().split(/\r?\n/);
 
 function fixture(t, files = {}) {
-  const root = mkdtempSync(join(tmpdir(), "scopeweaver-hook-test-"));
+  const root = mkdtempSync(join(tmpdir(), "scantool-hook-test-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const env = { ...process.env };
   for (const key of environments) delete env[key];

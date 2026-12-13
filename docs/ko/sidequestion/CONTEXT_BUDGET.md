@@ -12,12 +12,12 @@
 - [OpenCode 세션 압축](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/compaction.ts): 전체 요청 추정, 출력/버퍼 예약, 최근 내용과 누적 요약, 도구 없는 요약 요청. 해당 구현의 기본 최근 예산은 8000, 요약 출력 상한은 4096토큰입니다.
 - [OpenCode 초과 복구](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/runner/llm.ts): 어시스턴트 출력 전만 복구하고 복구된 호출은 같은 복구 경로에 다시 들어가지 않습니다.
 
-ARTEX는 독립 출력 예산, 최근 내용과 누적 요약, 제한된 복구 방식을 참고했습니다. Grok의 텍스트 발췌 대신 norma v0.3.6의 구조화 메시지와 도구 짝을 유지했습니다. OpenCode식 주 세션 압축 이벤트를 ARTEX 주 transcript에 기록하지 않았습니다. ScopeWeaver도 이 설계를 유지하며 버전 표기는 당시 구현을 가리킵니다.
+ARTEX는 독립 출력 예산, 최근 내용과 누적 요약, 제한된 복구 방식을 참고했습니다. Grok의 텍스트 발췌 대신 norma v0.3.6의 구조화 메시지와 도구 짝을 유지했습니다. OpenCode식 주 세션 압축 이벤트를 ARTEX 주 transcript에 기록하지 않았습니다. ScanTool도 이 설계를 유지하며 버전 표기는 당시 구현을 가리킵니다.
 
 ## 요청 예산과 실행
 
 - norma의 내용 블록 UTF-8 바이트 추정과 4/3 여유분을 사용하고 시스템 지침, 도구 스키마, 메시지 포장 비용을 더합니다. 모델의 정확한 토큰 수는 아닙니다.
-- 곁가지 출력은 기본 최대 8192토큰이며 주 설정의 출력 상한도 넘지 않습니다. 서버 환경 변수 `SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS`로 256~32768 상한을 지정할 수 있습니다. 제품 기본 모델이나 주 작업 매개변수는 바꾸지 않습니다.
+- 곁가지 출력은 기본 최대 8192토큰이며 주 설정의 출력 상한도 넘지 않습니다. 서버 환경 변수 `SCANTOOL_BTW_MAX_OUTPUT_TOKENS`로 256~32768 상한을 지정할 수 있습니다. 제품 기본 모델이나 주 작업 매개변수는 바꾸지 않습니다.
 - 입력 예산은 맥락 창에서 출력 상한과 안전 여유를 뺀 값입니다. 창을 모르면 플랫폼 기본 200K를 씁니다. 안전 여유는 창의 5%이며 최소 128, 최대 8192토큰입니다.
 - 성공 문답은 순번 오름차순으로 최대 20쌍씩 읽습니다. 원문 최대 20쌍을 유지하며 입력 예산의 1/4, 최대 16K토큰을 사용합니다.
 - 초과 문답은 출처와 맥락 시각을 포함한 누적 요약으로 반영합니다. 과거 어시스턴트 답변은 새 도구 증거가 아니며 충돌 시 최신 주 스냅샷을 우선합니다.
@@ -36,7 +36,7 @@ POST는 요청을 받아 반환한 뒤 백그라운드에서 준비/압축하며
 
 ## 과거 검증 기록
 
-다음은 2026-09-11 원본 수정 당시의 결과이며 새 ScopeWeaver 검증 결과가 아닙니다.
+다음은 2026-09-11 원본 수정 당시의 결과이며 새 ScanTool 검증 결과가 아닙니다.
 
 - 19/20/21/50쌍 재생, 20쌍보다 오래된 결론 유지, 재시작 후 요약 캐시 재사용: 자동 검사 통과.
 - 긴 중국어 답변/코드 맥락, 청크 예산, 도구 짝, 스냅샷 불변, 새 스냅샷 캐시 무효화: 자동 검사 통과.
@@ -52,9 +52,9 @@ POST는 요청을 받아 반환한 뒤 백그라운드에서 준비/압축하며
 
 ```sh
 go test -race ./sidequestion ./db ./server -run 'TestSide|TestCheckpoint|TestSnapshot|TestBuildRequest|TestService|MainSide|TestTaskArchive' -count=1
-go build ./cmd/scopeweaver
+go build ./cmd/scantool
 npx tsc --noEmit
 npm run build -- --webpack
 ```
 
-당시 운영 빌드는 현재 미리보기 `.next`를 덮어쓰지 않도록 별도 사본을 사용했습니다. 후보는 `/private/tmp/artex-btw-budget-candidate`였고 `/private/tmp/artex-btw-preview/artex`로 복사해 실행했습니다. 기존 바이너리는 같은 디렉터리의 `artex.before-context-budget`로 백업했습니다. 이 경로는 당시 실행 기록이며 ScopeWeaver 배포 파일이 아닙니다.
+당시 운영 빌드는 현재 미리보기 `.next`를 덮어쓰지 않도록 별도 사본을 사용했습니다. 후보는 `/private/tmp/artex-btw-budget-candidate`였고 `/private/tmp/artex-btw-preview/artex`로 복사해 실행했습니다. 기존 바이너리는 같은 디렉터리의 `artex.before-context-budget`로 백업했습니다. 이 경로는 당시 실행 기록이며 ScanTool 배포 파일이 아닙니다.

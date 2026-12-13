@@ -35,7 +35,7 @@ func strictTestServer(t *testing.T) *Server {
 			m.pg.Exec(`DELETE FROM settings WHERE key=$1`, settingLocalLLMOnly)
 		}
 	})
-	t.Setenv("SCOPEWEAVER_LOCAL_LLM_ONLY", "false")
+	t.Setenv("SCANTOOL_LOCAL_LLM_ONLY", "false")
 	m.pg.SetBool(settingLocalLLMOnly, false)
 	return &Server{m: m}
 }

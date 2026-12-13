@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>ScopeWeaver — 멀티 에이전트 보안 연구용 자체 호스팅 콘솔</title>
+    <title>ScanTool — 멀티 에이전트 보안 연구용 자체 호스팅 콘솔</title>
     <meta
       name="description"
-      content="ScopeWeaver는 목표 설계, 자율 에이전트, 자산 범위, 커버리지, 기록된 발견 항목을 하나의 검토 화면으로 묶는 자체 호스팅 콘솔입니다. 로컬 격리 환경의 보안 연구를 위한 도구입니다. Go 백엔드, 내장 Next.js, PostgreSQL. AGPL-3.0 라이선스."
+      content="ScanTool는 목표 설계, 자율 에이전트, 자산 범위, 커버리지, 기록된 발견 항목을 하나의 검토 화면으로 묶는 자체 호스팅 콘솔입니다. 로컬 격리 환경의 보안 연구를 위한 도구입니다. Go 백엔드, 내장 Next.js, PostgreSQL. AGPL-3.0 라이선스."
     />
     <link rel="canonical" href="https://cskwork.github.io/scopeweaver/ko/" />
     <link rel="alternate" hreflang="en" href="https://cskwork.github.io/scopeweaver/" />
@@ -21,10 +21,10 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="ScopeWeaver" />
+    <meta property="og:site_name" content="ScanTool" />
     <meta
       property="og:title"
-      content="ScopeWeaver — 멀티 에이전트 보안 연구용 자체 호스팅 콘솔"
+      content="ScanTool — 멀티 에이전트 보안 연구용 자체 호스팅 콘솔"
     />
     <meta
       property="og:description"
@@ -50,9 +50,9 @@
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href="./" aria-label="ScopeWeaver 홈">
-          <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
-          ScopeWeaver
+        <a class="brand" href="./" aria-label="ScanTool 홈">
+          <img src="../assets/img/scantool.svg" alt="" width="30" height="30" />
+          ScanTool
         </a>
 
         <nav class="primary-nav" aria-label="주요 메뉴">
@@ -115,7 +115,7 @@
               자체 호스팅 콘솔.
             </h1>
             <p class="hero__offer">
-              ScopeWeaver는 목표 설계, 자율 에이전트, 자산 범위, 커버리지,
+              ScanTool는 목표 설계, 자율 에이전트, 자산 범위, 커버리지,
               기록된 발견 항목을 하나의 검토 화면으로 묶습니다. 내 장비에서
               로컬로 격리된 실험 대상을 상대로 실행하도록 만들어졌습니다.
             </p>
@@ -155,7 +155,7 @@
                     src="../assets/img/ko-dashboard-960.webp"
                     width="1440"
                     height="1000"
-                    alt="진행 중인 작업, 에이전트 활동, 커버리지 요약을 보여주는 ScopeWeaver 한국어 대시보드."
+                    alt="진행 중인 작업, 에이전트 활동, 커버리지 요약을 보여주는 ScanTool 한국어 대시보드."
                     fetchpriority="high"
                   />
                 </picture>
@@ -174,7 +174,7 @@
           <div class="section__head">
             <h2 id="walk-h">하나의 작업을 실제 화면으로 따라가기</h2>
             <p>
-              ScopeWeaver는 <em>대상이 무엇인지</em>와
+              ScanTool는 <em>대상이 무엇인지</em>와
               <em>어디까지 테스트했는지</em>를 두 개의 연결된 그래프로
               나눕니다. 공유되는 자산 그래프와 작업별 탐색 그래프입니다.
               화면을 선택해 각 단계가 어디에 있는지 확인하세요.
@@ -307,7 +307,7 @@
           <div class="section__head">
             <h2 id="bridge-h">코딩 에이전트로 조작하기</h2>
             <p>
-              로컬 어댑터를 통해 Claude Code, Codex, Pi가 ScopeWeaver 자체
+              로컬 어댑터를 통해 Claude Code, Codex, Pi가 ScanTool 자체
               인증 API로 작업을 생성하고 진행 상황·커버리지·발견 항목을 읽을 수
               있습니다.
             </p>
@@ -317,10 +317,10 @@
             <div class="bridge__body">
               <p class="agent-line">
                 <strong>대체가 아니라 제어 인터페이스입니다.</strong>
-                어댑터는 ScopeWeaver 내부 플래너·워커·모델 설정을 그대로
+                어댑터는 ScanTool 내부 플래너·워커·모델 설정을 그대로
                 두며, 코딩 에이전트 구독을 모델 API 키로 바꾸지 않습니다. 읽기는
                 기본으로 켜져 있고, 작업 생성과 일시정지/재개는
-                <code>SCOPEWEAVER_ALLOW_WRITES=true</code>로 명시적으로 켭니다.
+                <code>SCANTOOL_ALLOW_WRITES=true</code>로 명시적으로 켭니다.
               </p>
 
               <div class="agent-tabs" role="tablist" aria-label="코딩 에이전트">
@@ -338,8 +338,8 @@
                       <span class="copy-btn__text">복사</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Claude Code 어댑터 명령"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Claude Code 어댑터 명령"><code id="code-claude"><span class="tok-cmd">claude</span> mcp add <span class="tok-flag">--transport</span> stdio scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
@@ -352,8 +352,8 @@
                       <span class="copy-btn__text">복사</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Codex 어댑터 명령"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scopeweaver \
-  -- node /absolute/path/scopeweaver/adapters/agent/src/mcp.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Codex 어댑터 명령"><code id="code-codex"><span class="tok-cmd">codex</span> mcp add scantool \
+  -- node /absolute/path/scantool/adapters/agent/src/mcp.js</code></pre>
                 </div>
               </div>
 
@@ -366,7 +366,7 @@
                       <span class="copy-btn__text">복사</span>
                     </button>
                   </div>
-                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Pi 어댑터 명령"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scopeweaver/adapters/agent/pi-extension.js</code></pre>
+                  <pre class="code-scroll" tabindex="0" role="region" aria-label="Pi 어댑터 명령"><code id="code-pi"><span class="tok-cmd">pi</span> <span class="tok-flag">-e</span> /absolute/path/scantool/adapters/agent/pi-extension.js</code></pre>
                 </div>
               </div>
 
@@ -396,7 +396,7 @@
                     src="../assets/img/ko-mobile-390.webp"
                     width="390"
                     height="844"
-                    alt="좁은 너비에서 작업 개요를 보여주는, 모바일 브라우저의 ScopeWeaver."
+                    alt="좁은 너비에서 작업 개요를 보여주는, 모바일 브라우저의 ScanTool."
                     loading="lazy" decoding="async" />
                 </div>
                 <figcaption class="demo">모바일 화면 · 가상의 데모 데이터.</figcaption>
@@ -413,7 +413,7 @@
           <div class="section__head">
             <h2 id="install-h">로컬에서 설치하고 실행하기</h2>
             <p>
-              ScopeWeaver는 셀프 호스팅 방식으로 내 컴퓨터에서 실행됩니다. 경로를
+              ScanTool는 셀프 호스팅 방식으로 내 컴퓨터에서 실행됩니다. 경로를
               고른 뒤 <code>http://localhost:8787</code>을 여세요. 첫 방문은
               <code>/setup</code>으로 이동해 관리자 비밀번호를 설정합니다.
             </p>
@@ -434,7 +434,7 @@
                     </button>
                   </div>
                   <pre class="code-scroll" tabindex="0" role="region" aria-label="원클릭 설치 스크립트 명령"><code id="inst-script"><span class="tok-cmd">git</span> clone https://github.com/cskwork/scopeweaver.git
-<span class="tok-cmd">cd</span> scopeweaver
+<span class="tok-cmd">cd</span> scantool
 <span class="tok-cmd">./install.sh</span></code></pre>
                 </div>
               </div>
@@ -500,7 +500,7 @@
         <div class="wrap">
           <div class="section__head">
             <h2 id="req-h">먼저 필요한 것</h2>
-            <p>애플리케이션은 ScopeWeaver가 담당하고, 데이터베이스와 모델 공급자는 직접 준비합니다.</p>
+            <p>애플리케이션은 ScanTool가 담당하고, 데이터베이스와 모델 공급자는 직접 준비합니다.</p>
           </div>
           <div class="req-grid">
             <div class="req">
@@ -529,7 +529,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2" /><path d="M8 20h8M12 18v2" /></svg>
                 로컬 실험 대상
               </h3>
-              <p>직접 소유하거나 격리해 운영하는 시스템에만 사용하세요. ScopeWeaver는 온라인 테스트가 아니라 로컬 격리 연구를 위한 도구입니다.</p>
+              <p>직접 소유하거나 격리해 운영하는 시스템에만 사용하세요. ScanTool는 온라인 테스트가 아니라 로컬 격리 연구를 위한 도구입니다.</p>
             </div>
           </div>
         </div>
@@ -570,7 +570,7 @@
               <div class="aside-card">
                 <h3>출처 &amp; 크레딧</h3>
                 <p>
-                  ScopeWeaver는 AGPL-3.0 오픈소스 라이선스로 배포됩니다. 에이전트 기능은
+                  ScanTool는 AGPL-3.0 오픈소스 라이선스로 배포됩니다. 에이전트 기능은
                   <a href="https://github.com/Autumn-27/norma" rel="noopener noreferrer">norma</a>
                   SDK를 사용하고, 자산 동기화는
                   <a href="https://github.com/Autumn-27/ScopeSentry" rel="noopener noreferrer">ScopeSentry</a>를
@@ -593,9 +593,9 @@
     <footer class="site-footer section--deferred">
       <div class="wrap">
         <div class="footer-top">
-          <a class="brand" href="./" aria-label="ScopeWeaver 홈">
-            <img src="../assets/img/scopeweaver.svg" alt="" width="30" height="30" />
-            ScopeWeaver
+          <a class="brand" href="./" aria-label="ScanTool 홈">
+            <img src="../assets/img/scantool.svg" alt="" width="30" height="30" />
+            ScanTool
           </a>
           <nav class="footer-links" aria-label="푸터">
             <a href="https://github.com/cskwork/scopeweaver" rel="noopener noreferrer">GitHub</a>
@@ -608,7 +608,7 @@
         </div>
         <div class="footer-bottom">
           <p>
-            ScopeWeaver는 AGPL-3.0 오픈소스 라이선스를 따릅니다.
+            ScanTool는 AGPL-3.0 오픈소스 라이선스를 따릅니다.
             네트워크로 호스팅한 수정본은 소스를 공개해야 합니다. 로컬 격리
             연구와 검증 목적으로만 사용하세요.
           </p>

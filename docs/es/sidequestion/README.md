@@ -1,4 +1,4 @@
-# ScopeWeaver `/btw`
+# ScanTool `/btw`
 
 [English](../../../sidequestion/README.md) · [한국어](../../ko/sidequestion/README.md) · [简体中文](../../zh-Hans/sidequestion/README.md) · [繁體中文](../../zh-Hant/sidequestion/README.md) · [日本語](../../ja/sidequestion/README.md) · Español
 
@@ -63,6 +63,6 @@ Preguntas limitadas a 4000 caracteres. Instantáneas ausentes, perfiles cambiado
 
 ## Verificación y referencias
 
-[VALIDATION.md](VALIDATION.md) registra comprobaciones originales, uso real de modelos y límites conocidos. No son resultados recientes de ScopeWeaver.
+[VALIDATION.md](VALIDATION.md) registra comprobaciones originales, uso real de modelos y límites conocidos. No son resultados recientes de ScanTool.
 
-Las solicitudes independientes referencian [side-question.ts de Grok CLI en commit fijo](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts); el aislamiento referencia [OpenCode en commit fijo](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b). ARTEX usó mensajes estructurados norma en vez de reconstruir texto de registros frontend; ScopeWeaver conserva esa implementación.
+Las solicitudes independientes referencian [side-question.ts de Grok CLI en commit fijo](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts); el aislamiento referencia [OpenCode en commit fijo](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b). ARTEX usó mensajes estructurados norma en vez de reconstruir texto de registros frontend; ScanTool conserva esa implementación.

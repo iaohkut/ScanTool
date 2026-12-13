@@ -5,7 +5,7 @@
 
 
 
-上流の過去の記録です。日付: 2026-09-10。ブランチ: `codex/btw-side-question`。基準: `8dae851b9b622f2ff2631f332fde9719d0b16fba`。新しい ScopeWeaver の結果ではありません。
+上流の過去の記録です。日付: 2026-09-10。ブランチ: `codex/btw-side-question`。基準: `8dae851b9b622f2ff2631f332fde9719d0b16fba`。新しい ScanTool の結果ではありません。
 
 隔離した PostgreSQL のテスト DB とデータディレクトリを使用しました。実際のモデルの認証情報は、その環境にのみ注入し、ソースやこの記録には含めていません。製品の既定モデルは変更していません。Go 1.26.3、norma v0.3.6、Next.js 16.2.9。
 
@@ -38,7 +38,7 @@
 | TypeScript と本番ビルド | 合格 | `npx tsc --noEmit`, `npm run build` |
 | 新しいフロントエンドモジュールの Biome | 合格 | `biome check`、新しい 3 モジュール |
 
-本番ではない個別の使い捨て DB を `SCOPEWEAVER_PG_DSN` に設定して、自動検査を再現してください:
+本番ではない個別の使い捨て DB を `SCANTOOL_PG_DSN` に設定して、自動検査を再現してください:
 
 ```sh
 go test -race ./agent ./db ./server ./sidequestion ./llmrec ./llmpool \

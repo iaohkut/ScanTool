@@ -1,4 +1,4 @@
-// Package db is ScopeWeaver's PostgreSQL data source, replacing the legacy single-file graph SQLite store.
+// Package db is ScanTool's PostgreSQL data source, replacing the legacy single-file graph SQLite store.
 // It opens connections, applies the schema, and seeds built-in agents and variable catalogs.
 package db
 
@@ -85,7 +85,7 @@ func coordinateWithSchemaMigration(tx *sql.Tx) error {
 }
 
 // DSN resolves the PostgreSQL connection string and reports where it came from.
-// Precedence: env SCOPEWEAVER_PG_DSN (or legacy ARTEX_PG_DSN) > config file (config.json). There is no
+// Precedence: env SCANTOOL_PG_DSN (or legacy SCOPEWEAVER_/ARTEX_PG_DSN) > config file (config.json). There is no
 // built-in default — it errors if neither source is configured.
 func DSN() (dsn, source string, err error) {
 	return config.PostgresDSN()

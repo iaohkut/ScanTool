@@ -16,7 +16,7 @@ import (
 
 // These tests delete password settings and require an explicitly disposable database.
 func backportTestDatabaseNameAllowed(name string) bool {
-	return strings.HasPrefix(name, "scopeweaver_test_") || strings.HasPrefix(name, "scopeweaver_adapter_")
+	return strings.HasPrefix(name, "scantool_test_") || strings.HasPrefix(name, "scantool_adapter_")
 }
 
 func backportTestDatabaseAllowed(dsn string) bool {
@@ -30,7 +30,7 @@ func backportTestDatabaseAllowed(dsn string) bool {
 func backportTestManager(t *testing.T) *Manager {
 	t.Helper()
 	if !backportTestDatabaseAllowed(dbtest.DSN(t)) {
-		t.Skip("requires an explicit SCOPEWEAVER_TEST_DSN with database name scopeweaver_test_* or scopeweaver_adapter_*")
+		t.Skip("requires an explicit SCANTOOL_TEST_DSN with database name scantool_test_* or scantool_adapter_*")
 	}
 	m, err := NewManager(t.TempDir(), "")
 	if err != nil {
@@ -198,11 +198,11 @@ func TestBackportTestDatabaseGuardUsesEffectiveDatabase(t *testing.T) {
 	}{
 		{"", false},
 		{"postgres://localhost/artex", false},
-		{"postgres://localhost/scopeweaver_test_fixture", true},
-		{"postgres://localhost/scopeweaver_adapter_e2e", true},
-		{"postgres://localhost/scopeweaver_test_fixture?dbname=artex", false},
-		{"postgres://localhost/artex?dbname=scopeweaver_test_fixture", true},
-		{"host=localhost dbname=scopeweaver_test_fixture", true},
+		{"postgres://localhost/scantool_test_fixture", true},
+		{"postgres://localhost/scantool_adapter_e2e", true},
+		{"postgres://localhost/scantool_test_fixture?dbname=artex", false},
+		{"postgres://localhost/artex?dbname=scantool_test_fixture", true},
+		{"host=localhost dbname=scantool_test_fixture", true},
 	} {
 		if got := backportTestDatabaseAllowed(tc.dsn); got != tc.want {
 			t.Fatalf("dsn=%q allowed=%v want %v", tc.dsn, got, tc.want)

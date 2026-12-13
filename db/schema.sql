@@ -1,4 +1,4 @@
--- ScopeWeaver PostgreSQL schema (single source of truth).
+-- ScanTool PostgreSQL schema (single source of truth).
 -- Idempotent: safe to rerun (IF NOT EXISTS / OR REPLACE / DROP TRIGGER IF EXISTS).
 
 -- =====================================================================
@@ -741,7 +741,7 @@ WHERE t.active_llm_profile_id IS NULL
 -- Task testing scope: declared test scope for prompt guidance, asset-query filtering and the
 --   asset-coverage denominator. Scope does not technically restrict tool network access.
 --   To block out-of-scope tool calls, configure matching Interception deny rules.
---   Network isolation requires egress control outside ScopeWeaver.
+--   Network isolation requires egress control outside ScanTool.
 --   Automatic (source='auto'): top-level insertAssets adds conservative scope for explicitly inserted worker asset types.
 --     （root_domain→root_domain，subdomain/service/endpoint→subdomain(host)，ip→ip）；
 --     Side-effect-derived assets do not expand scope: the hook is in the handler, derivation stays inside the DB layer.

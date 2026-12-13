@@ -1,6 +1,6 @@
 <div align="center">
 
-# ScopeWeaver
+# ScanTool
 
 An LLM multi-agent autonomous penetration-testing system (Go backend + Next.js frontend)
 
@@ -10,7 +10,7 @@ English · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [�
 
 ---
 
-> **Authorization.** ScopeWeaver is a security-testing tool. Use it only against systems you own or are explicitly authorized to test — see [License and disclaimer](#license-and-disclaimer).
+> **Authorization.** ScanTool is a security-testing tool. Use it only against systems you own or are explicitly authorized to test — see [License and disclaimer](#license-and-disclaimer).
 
 ---
 
@@ -23,10 +23,10 @@ with a Traditional region. `zh-TW`, `zh-HK` and `zh-MO` select Traditional Chine
 explicit Hant tags keep their script even with a Simplified region. Japanese and Spanish regional
 tags resolve to `ja` and `es`. Unsupported languages fall through to the next preference. See the
 [contributor locale guide](web/src/i18n/README.md). The server's durable default is
-`language` in system settings; `SCOPEWEAVER_LANGUAGE` supplies the environment
+`language` in system settings; `SCANTOOL_LANGUAGE` supplies the environment
 fallback. Operating-system `LANG` does not select the application language.
 
-Requests prefer `lang`, then supported `Accept-Language` preferences, then the `scopeweaver_locale`
+Requests prefer `lang`, then supported `Accept-Language` preferences, then the `scantool_locale`
 cookie, then the server default. New HTTP-created tasks retain their language across queues and
 restarts; older tasks without saved language use the server default. Built-in agent guidance and
 output instructions use the run language; user-edited templates and stored evidence remain intact.
@@ -40,7 +40,7 @@ writer, and Finding retest fall back to their role defaults; render failures app
 
 ## Screenshots
 
-These captures show ScopeWeaver's English interface with the included fictional demo data.
+These captures show ScanTool's English interface with the included fictional demo data.
 They do not represent scans of live targets. See the [Korean screenshots](README.ko.md#스크린샷)
 and [mobile view](screenshots/en/mobile.png).
 
@@ -58,7 +58,7 @@ Company/task scope is the declared test scope: prompt-level guidance plus an ass
 and coverage filter, not a network boundary. To block out-of-scope tool calls such as WebFetch
 or Bash, configure **Interception rules**. No such rules are configured by default beyond the
 built-in destructive-command rules. A real network boundary requires egress control outside
-ScopeWeaver, such as a firewall or an enforced proxy.
+ScanTool, such as a firewall or an enforced proxy.
 
 Asset allow/block rules gate recording (`insert_assets`, `add_intent` and agent scope writes),
 not network calls. Edit task rules in **Task → Overview** and global block rules in
@@ -95,7 +95,7 @@ which saves you from collecting the same data twice:
 
 ## Installation
 
-Run only one active ScopeWeaver server per PostgreSQL database. Its data directory must also
+Run only one active ScanTool server per PostgreSQL database. Its data directory must also
 have a single owner. Stop the previous server before starting a replacement; concurrent replicas
 sharing either resource are unsupported. Startup recovery treats unfinished chat work as
 interrupted and reconciles unpublished transcript files before resuming queues.
@@ -105,11 +105,11 @@ interrupted and reconciles unpublished transcript files before resuming queues.
 The **LLM → New** form includes GLM-5.3 configuration templates for Z.ai's General API and a
 separately labeled Coding Plan reference. Add your own API key; template selection does not save,
 activate, or contact a provider. Coding Plan use is restricted to officially supported tools, and
-ScopeWeaver is not listed. See [provider setup and support limits](docs/llm-providers.md).
+ScanTool is not listed. See [provider setup and support limits](docs/llm-providers.md).
 To reduce cloud token use, see [Controlling token use](docs/llm-providers.md#controlling-token-use).
 
 Optional **OpenCode SDK bridge** profiles support pinned `native` CLI/client **2.3.0** (default) and
-`legacy` SDK/CLI **1.19.4**, with a separate bridge token and `providerID/modelID`. ScopeWeaver's
+`legacy` SDK/CLI **1.19.4**, with a separate bridge token and `providerID/modelID`. ScanTool's
 Norma runtime keeps host tools and approvals. Legacy preserves safe JSON structure, allowing benign
 whitespace/escape normalization; it does not preserve original bytes and rejects unsafe integers. Both runtimes
 are unsupported on Windows. Prior runtime tests cover macOS arm64; Linux hosted CI results are pending.
@@ -129,8 +129,8 @@ it does not download or run a model. They send a 32K context (`num_ctx` 32,768),
 ### Option 1: one-click install script (recommended)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git
-cd scopeweaver
+git clone https://github.com/cskwork/scopeweaver.git scantool
+cd scantool
 ./install.sh
 ```
 
@@ -145,17 +145,17 @@ The script detects (and optionally installs) Docker, then lets you choose **① 
 Once it is up, open **http://localhost:8787** (the first visit lands on `/setup` to set the admin
 password).
 
-> Script prompts default to English. Set `SCOPEWEAVER_LANGUAGE` to
-> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` or `es`, for example `SCOPEWEAVER_LANGUAGE=ko ./install.sh`.
+> Script prompts default to English. Set `SCANTOOL_LANGUAGE` to
+> `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` or `es`, for example `SCANTOOL_LANGUAGE=ko ./install.sh`.
 > Response tokens such as `y/n` and command/flag names remain unchanged.
 
 ### Option 2: Docker Compose (manual)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git
-cd scopeweaver
+git clone https://github.com/cskwork/scopeweaver.git scantool
+cd scantool
 cp .env.example .env          # set POSTGRES_PASSWORD, optionally ANTHROPIC_API_KEY
-docker compose up -d --build  # builds the scopeweaver image locally + postgres
+docker compose up -d --build  # builds the scantool image locally + postgres
 # → http://localhost:8787
 ```
 
@@ -174,7 +174,7 @@ servers usually open the event stream with `GET /sse` and then receive JSON-RPC 
 
 > Download a platform archive from [Releases](https://github.com/cskwork/scopeweaver/releases).
 > The archive for each platform is
-> `scopeweaver-<version>-<os>-<arch>.zip`, unpacking to `scopeweaver` + `start.sh`
+> `scantool-<version>-<os>-<arch>.zip`, unpacking to `scantool` + `start.sh`
 > (`start.bat` on Windows) + `skills/` + `config.example.json`:
 
 The archive also includes `adapters/agent/`; see the [agent setup instructions](adapters/agent/README.md).
@@ -184,11 +184,11 @@ cp config.example.json config.json   # fill in the database connection
 ./start.sh                            # → http://localhost:8787
 ```
 
-> Start with `start.sh` / `start.bat`, not `./scopeweaver` directly. It is a supervisor: after the
+> Start with `start.sh` / `start.bat`, not `./scantool` directly. It is a supervisor: after the
 > program exits it decides, from the exit code, whether to relaunch, and the
 > [in-app one-click update](#option-1-in-app-one-click-update-recommended) relies on it to swap in
-> the new build. Running `./scopeweaver` directly means an update will not be relaunched.
-> To run in the background: `nohup ./start.sh >scopeweaver.log 2>&1 &`.
+> the new build. Running `./scantool` directly means an update will not be relaunched.
+> To run in the background: `nohup ./start.sh >scantool.log 2>&1 &`.
 
 **Windows (PowerShell): prepare PostgreSQL first.** The ZIP does not include PostgreSQL. If `start.bat`
 keeps restarting after `connection refused`, the backend cannot reach the configured database and the
@@ -213,12 +213,12 @@ supervisor retries (1 s up to 60 s). Changing the port alone does not install or
    ```powershell
    if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
    ```
-   The startup log line `[config] Configuration file:` shows the file in use. `SCOPEWEAVER_CONFIG` can select another file, and `SCOPEWEAVER_PG_DSN` or `database.dsn` override the fields.
+   The startup log line `[config] Configuration file:` shows the file in use. `SCANTOOL_CONFIG` can select another file, and `SCANTOOL_PG_DSN` or `database.dsn` override the fields.
    The sample `database.password` is empty; if the server requires password authentication, set the
    password you just tested (or keep a working mechanism such as `PGPASSWORD`/pgpass). Never share
    passwords, full DSNs or the config file.
-6. If `skill_dir` holds a copied Unix path such as `/opt/scopeweaver/skills`, set it to `""` or remove it
-   so the adjacent `skills\` folder is used; keep an intentional custom path. `SCOPEWEAVER_SKILL_DIR` overrides
+6. If `skill_dir` holds a copied Unix path such as `/opt/scantool/skills`, set it to `""` or remove it
+   so the adjacent `skills\` folder is used; keep an intentional custom path. `SCANTOOL_SKILL_DIR` overrides
    the config, so check it if the `[config] Skill directory:` log line still shows the wrong path.
 7. Run `.\start.bat`. Startup may create the configured database if it is missing and initializes its
    schema, so the exact `dbname` matters; never point it at an unrelated or production database. The
@@ -238,7 +238,7 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) build (the embedui tag embeds the frontend)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
+CGO_ENABLED=0 go build -tags embedui -o scantool ./cmd/scantool
 ./start.sh
 ```
 
@@ -252,14 +252,14 @@ Archives include `THIRD_PARTY_NOTICES.txt`; container images retain the same not
 
 ```bash
 ./build.sh --release
-# output: dist/scopeweaver-0.3.3-*.zip
+# output: dist/scantool-0.3.3-*.zip
 ```
 
 UPX-packed self-extracting binaries can clash with some Linux kernels, virtualization, or security
-policies, so UPX is off by default. Set custom targets with `SCOPEWEAVER_TARGETS`, and pass `--upx` explicitly when you have confirmed the target is compatible:
+policies, so UPX is off by default. Set custom targets with `SCANTOOL_TARGETS`, and pass `--upx` explicitly when you have confirmed the target is compatible:
 
 ```bash
-SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCANTOOL_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -293,7 +293,7 @@ an explicit empty `NEXT_PUBLIC_SSE_BASE` selects the same origin.
 
 > Updates swap the program only; your data stays put. The Postgres volume `pgdata`, `./data`
 > (jwt.key / SQLite / …), and `./skills` are all preserved. **Database migrations run on their
-> own** — `scopeweaver` re-runs `schema.sql` idempotently on every start (including `ADD COLUMN` /
+> own** — `scantool` re-runs `schema.sql` idempotently on every start (including `ADD COLUMN` /
 > `CREATE INDEX IF NOT EXISTS`), so "restart is migrate." Still, back up `./data` and the database
 > before upgrading.
 
@@ -303,15 +303,15 @@ On the **System configuration** page (sidebar "System configuration" → `/syste
 **Version and updates** card checks for and installs new versions without logging into the server.
 
 After you click "Update": it downloads the release for your platform → checks it against the
-release's `SHA256SUMS` → smoke-tests the new binary with `-h` → stages it as `scopeweaver.new` →
+release's `SHA256SUMS` → smoke-tests the new binary with `-h` → stages it as `scantool.new` →
 the program exits and `start.sh` / `start.bat` relaunches it to finish the swap. The page waits for
 the new version to come up and refreshes.
 
 - **A failed update leaves no broken program**: if verification or the smoke test fails, the staged
   file is discarded and the current version keeps running. If a swapped-in version fails to start
-  three times in a row, it rolls back to `scopeweaver.old` automatically (the failed one is kept as
-  `scopeweaver.failed` for inspection).
-- **Roll back anytime**: the previous version is kept as `scopeweaver.old`, and the card has a
+  three times in a row, it rolls back to `scantool.old` automatically (the failed one is kept as
+  `scantool.failed` for inspection).
+- **Roll back anytime**: the previous version is kept as `scantool.old`, and the card has a
   "Roll back to previous version" button. Note that the database schema does not roll back.
 - **Updating interrupts running tasks** — an update is a restart, so do it when idle.
 - **Development builds get no updates**: this is disabled when the version is `dev` or a
@@ -319,46 +319,46 @@ the new version to come up and refreshes.
 - **Under Docker, only the program changes, not the image**: the playwright / nmap toolchains in the
   image do not upgrade along with it, and rebuilding the container with `docker compose up -d` reverts
   to the versions baked into the image. To upgrade the image too, use
-  `docker compose pull scopeweaver && docker compose up -d scopeweaver` (once a published image exists;
-  otherwise `docker compose up -d --build scopeweaver`).
+  `docker compose pull scantool && docker compose up -d scantool` (once a published image exists;
+  otherwise `docker compose up -d --build scantool`).
 - If reaching GitHub needs a proxy, configure the **global proxy** on the same page and the update
   path uses it. Updates download only from GitHub domains and force HTTPS.
 
 ### Option 2: one-click update script
 
 ```bash
-cd scopeweaver
+cd scantool
 ./update.sh
 ```
 
 The script optionally runs `git pull` first, then lets you choose **① Docker update** or
 **② local build update** (matching `install.sh`):
 
-- **① Docker**: rebuild the current checkout with `docker compose build scopeweaver`, then
-  recreate the service with `docker compose up -d scopeweaver`.
-- **② Local**: rebuild the frontend static output → recompile `./scopeweaver` (restart the process
+- **① Docker**: rebuild the current checkout with `docker compose build scantool`, then
+  recreate the service with `docker compose up -d scantool`.
+- **② Local**: rebuild the frontend static output → recompile `./scantool` (restart the process
   to apply).
 
 ### Option 3: Docker Compose (manual)
 
 ```bash
-cd scopeweaver
+cd scantool
 git pull                       # update compose / scripts (optional)
 # To pin a source version, check out a reviewed tag or commit before building.
-docker compose up -d --build scopeweaver   # rebuild from source and restart → auto-migrate schema
+docker compose up -d --build scantool   # rebuild from source and restart → auto-migrate schema
 docker image prune -f          # clean up old images (optional)
 ```
 
 > Once a published image exists and compose explicitly selects it, replace the build step with
-> `docker compose pull scopeweaver && docker compose up -d scopeweaver`.
+> `docker compose pull scantool && docker compose up -d scantool`.
 
 ### Option 4: prebuilt binary (Releases)
 
-Download the new `scopeweaver-<version>-<os>-<arch>.zip`, stop the old process,
-overwrite `scopeweaver` and `skills/` (keep your `config.json` and `data/`), and restart:
+Download the new `scantool-<version>-<os>-<arch>.zip`, stop the old process,
+overwrite `scantool` and `skills/` (keep your `config.json` and `data/`), and restart:
 
 ```bash
-cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
+cp -r <unpacked>/skills ./ && cp <unpacked>/scantool ./
 ./start.sh
 ```
 
@@ -368,11 +368,34 @@ cp -r <unpacked>/skills ./ && cp <unpacked>/scopeweaver ./
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
+CGO_ENABLED=0 go build -tags embedui -o scantool ./cmd/scantool
 # restart ./start.sh
 ```
 
 ---
+
+### Upgrading from ScopeWeaver
+
+ScopeWeaver was renamed ScanTool. Existing installs keep working with these exceptions:
+
+- **Environment variables**: `SCANTOOL_*` is preferred; the old `SCOPEWEAVER_*` and upstream `ARTEX_*`
+  names are still read (`SCANTOOL_` > `SCOPEWEAVER_` > `ARTEX_`). Your `.env`, `config.json`, database
+  and `./data` need no change; the default database and role stay `artex`.
+- **Sessions and preferences**: the old `scopeweaver_token` and `scopeweaver_locale` cookies and
+  browser-storage keys are still read, so signed-in users and saved languages carry over. Saved list
+  sort/filter preferences in the browser reset once.
+- **Program files**: the executable is now `scantool` (`scantool.exe`) and the update files are
+  `scantool.new`, `scantool.old` and `scantool.failed`. Replace the old `scopeweaver` binary together
+  with `start.sh`/`start.bat`. A pre-rename install cannot update itself in-app to the first renamed
+  release; download its archive manually once.
+- **Docker Compose**: the service is now `scantool`. Run `docker compose up -d --build --remove-orphans`
+  so the old `scopeweaver` container releases port 8787, and keep using the same project directory
+  (or set `COMPOSE_PROJECT_NAME`) so the existing `pgdata` volume is reused. A PostgreSQL container
+  created by `install.sh` keeps its `scopeweaver-pg` name and volume.
+- **Agent adapter**: MCP server and tool names are now `scantool_*` (for example `scantool_list_tasks`).
+  Re-register the server (`claude mcp add scantool …`) and update prompts that name the old tools.
+- **Unchanged**: the GitHub repository and container-image URLs (`cskwork/scopeweaver`), the Go
+  module path and the GitHub Pages address keep the repository's current name.
 
 ## Configuration
 
@@ -381,10 +404,10 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 Claude Code, Codex and Pi can create tasks, read progress, coverage and findings through the
 [agent adapter](adapters/agent/README.md). Claude Code/Codex use local stdio MCP; Pi uses a native
 extension. Reads are enabled by default, with task creation and pause/resume explicitly enabled
-through configuration. The adapter uses the existing authenticated API and keeps ScopeWeaver's
+through configuration. The adapter uses the existing authenticated API and keeps ScanTool's
 internal agents and model configuration intact.
 
-**Database** (`config.json`, or override with the environment variable `SCOPEWEAVER_PG_DSN`):
+**Database** (`config.json`, or override with the environment variable `SCANTOOL_PG_DSN`):
 
 ```json
 {
@@ -397,15 +420,15 @@ internal agents and model configuration intact.
 ```
 
 **LLM**: `export ANTHROPIC_API_KEY=sk-...` (or `OPENAI_API_KEY`), or set it on the UI's "LLM
-configuration" page. Optional: `SCOPEWEAVER_LLM_PROVIDER` / `SCOPEWEAVER_LLM_MODEL` / `SCOPEWEAVER_LLM_BASE_URL` /
-`SCOPEWEAVER_LLM_PROXY`; Ollama
+configuration" page. Optional: `SCANTOOL_LLM_PROVIDER` / `SCANTOOL_LLM_MODEL` / `SCANTOOL_LLM_BASE_URL` /
+`SCANTOOL_LLM_PROXY`; Ollama
 also accepts `CONTEXT_WINDOW_K`, `MAX_CONCURRENT`, `KEEP_ALIVE` and `MAX_TOKENS` suffixes
 ([full list](docs/llm-providers.md#environment-and-configuration)).
 
 **Concurrency**: the number of work agents per task is set in "System settings" (default 3).
 
 **Common flags**: `./start.sh -addr :8787 -proxy :8788` (`-addr` is frontend + API, `-proxy` is the
-traffic-capture proxy). The start script passes flags straight through to `scopeweaver`.
+traffic-capture proxy). The start script passes flags straight through to `scantool`.
 
 ---
 
@@ -444,7 +467,7 @@ Demo mode only produces clearly labeled simulated records and does not touch rea
 ./dev.sh    # backend(:8787) + traffic proxy(:8788) + frontend next dev(:5173) → http://localhost:5173
 ```
 
-- Backend: `go run ./cmd/scopeweaver` (without `-tags embedui` the frontend is not embedded)
+- Backend: `go run ./cmd/scantool` (without `-tags embedui` the frontend is not embedded)
 - Frontend: `cd web && npm run dev` (`/api` is reverse-proxied to the backend, with hot reload)
 - Tests: `go test ./...`
 - Mock preview (no backend): `cd web && NEXT_PUBLIC_MOCK=1 npm run dev`
@@ -453,7 +476,7 @@ Demo mode only produces clearly labeled simulated records and does not touch rea
 
 ## Architecture
 
-ScopeWeaver is an **LLM multi-agent autonomous penetration system**: a single
+ScanTool is an **LLM multi-agent autonomous penetration system**: a single
 Go backend (with the Next.js frontend embedded) plus PostgreSQL. Agent capabilities come from the
 [`norma`](https://github.com/Autumn-27/norma) SDK (`agentcore` / `tool` / `permission` / `harness` /
 `memory` / `transcript`). The core is a **two-graph architecture**, with two autonomy mechanisms
@@ -685,7 +708,7 @@ complete source code available to those users.**
 > The "usage restrictions" and "disclaimer" below are additional conditions and a serious statement
 > from the authors to users. Please observe them.
 
-**ScopeWeaver is intended only for personal study, source-code research, and local technical validation. It
+**ScanTool is intended only for personal study, source-code research, and local technical validation. It
 must not be used to launch real tests against any online system or website.**
 
 ### Permitted use

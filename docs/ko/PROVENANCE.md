@@ -2,11 +2,13 @@
 
 [English](../PROVENANCE.md) · 한국어 · [简体中文](../zh-Hans/PROVENANCE.md) · [繁體中文](../zh-Hant/PROVENANCE.md) · [日本語](../ja/PROVENANCE.md) · [Español](../es/PROVENANCE.md)
 
+> **ScanTool로 이름 변경.** 제품 이름이 ScopeWeaver에서 ScanTool로 바뀌었습니다. [ScopeWeaver에서 업그레이드](../../README.ko.md#scopeweaver에서-업그레이드)를 참고하세요. 아래 항목은 해당 날짜에 쓰던 이름을 그대로 유지합니다. GitHub 저장소, 컨테이너 이미지 경로, Go 모듈 경로는 바뀌지 않았고 `SCOPEWEAVER_*`와 `ARTEX_*` 환경 변수 이름도 계속 지원합니다.
+
 ScopeWeaver는 [Autumn-27/ARTEX](https://github.com/Autumn-27/ARTEX)의 커밋 `160fe13`을 바탕으로 만든 독립 파생 프로젝트입니다. GitHub 포크 네트워크 관계 없이 [cskwork/scopeweaver](https://github.com/cskwork/scopeweaver)에서 별도로 관리합니다.
 
 **2026-10-02** ScopeWeaver 변경 범위는 제품 이름, 영어 기본/한국어 선택 화면과 메시지, 문서와 내장 에이전트 지침, 설치/빌드/시작/업데이트/비밀번호 재설정 안내, 보고서 및 에이전트 언어 처리, 배포 이름입니다. 실행 파일은 `scopeweaver`(Windows는 `scopeweaver.exe`)이며 압축 파일 이름은 `scopeweaver-<version>-<os>-<arch>.zip`입니다. Docker Compose는 현재 소스를 로컬에서 빌드합니다. 릴리스 워크플로는 이 저장소와 GHCR을 대상으로 설정되어 있습니다.
 
-원본 `LICENSE`는 변경 없이 유지합니다. 원저자, 기여자 감사, 원본 변경 기록은 ARTEX의 기록으로 명시합니다. Go 모듈은 `github.com/cskwork/scopeweaver`, 진입 소스는 `./cmd/scopeweaver`, 기본 환경 변수는 `SCOPEWEAVER_*`이며, 업그레이드 호환성을 위해 기존 `ARTEX_*` 환경 변수 폴백, `artex` 데이터베이스 기본값, `ARTEX` 로그인 이름을 유지합니다.
+원본 `LICENSE`는 변경 없이 유지합니다. 원저자, 기여자 감사, 원본 변경 기록은 ARTEX의 기록으로 명시합니다. Go 모듈은 `github.com/cskwork/scopeweaver`, 진입 소스는 `./cmd/scantool`, 기본 환경 변수는 `SCOPEWEAVER_*`이며, 업그레이드 호환성을 위해 기존 `ARTEX_*` 환경 변수 폴백, `artex` 데이터베이스 기본값, `ARTEX` 로그인 이름을 유지합니다.
 
 이 변경 날짜는 릴리스 태그가 아니며 바이너리 릴리스나 컨테이너 이미지 공개를 뜻하지 않습니다. `sidequestion/`의 과거 검증 문서는 원본 실행 기록이며 새 ScopeWeaver 검증 결과가 아닙니다. 번역된 과거 JSON은 기술 식별자와 측정값을 유지하고 서술 번역임을 표시합니다.
 
@@ -38,7 +40,7 @@ ARTEX의 후속 커밋 `e2c8a23`, `86729b6`, `a951e4a`를 백포트했습니다.
 보관 자료는 유지하고, 더 줄일 수 없는 문맥은 계속 명시적으로 실패합니다.
 이미 사실이 아닌 작은 창의 한계 테스트는 실제 압축 동작을 확인하도록 바꿉니다.
 
-`third_party/norma/README.scopeweaver.md`에 수정한 원본 파일 10개와 추가 파일
+`third_party/norma/README.scantool.md`에 수정한 원본 파일 10개와 추가 파일
 4개를 열거합니다. 수정한 원본 파일마다 변경 고지를 넣었습니다. 나머지 원본
 파일, 원본 라이선스, 모듈 메타데이터는 변경하지 않았습니다. 공개 함수의
 시그니처와 직렬화 형식은 유지하며, 위에 설명한 동작 수정은 의도된 변경입니다.

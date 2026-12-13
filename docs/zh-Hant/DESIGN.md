@@ -1,20 +1,20 @@
 [English](../../DESIGN.md) · [한국어](../ko/DESIGN.md) · [简体中文](../zh-Hans/DESIGN.md) · 繁體中文 · [日本語](../ja/DESIGN.md) · [Español](../es/DESIGN.md)
 
-<a id="scopeweaver-landing--designmd"></a>
+<a id="scantool-landing--designmd"></a>
 
-# ScopeWeaver 介紹頁 — DESIGN.md
+# ScanTool 介紹頁 — DESIGN.md
 
 各語言版本請見本頁上方導覽。
 
 <!-- impeccable:design-schema 1 -->
 
-ScopeWeaver 的靜態 GitHub Pages 介紹頁。預設英文（`landing/index.html`）；韓文、簡體中文、繁體中文、日文與西班牙文為對等版本（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。純 HTML／CSS／JS，無框架、CDN、追蹤器或後端。在專案基底 `/scopeweaver/` 及其語言子目錄提供服務，使用相對素材路徑。
+ScanTool 的靜態 GitHub Pages 介紹頁。預設英文（`landing/index.html`）；韓文、簡體中文、繁體中文、日文與西班牙文為對等版本（`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`）。純 HTML／CSS／JS，無框架、CDN、追蹤器或後端。在專案基底 `/scopeweaver/` 及其語言子目錄提供服務，使用相對素材路徑。
 
 <a id="mode"></a>
 
 ## 模式
 
-說服。此頁為產品展示櫥窗：開發者或安全研究者應能了解 ScopeWeaver、看到執行畫面、理解任務流程與程式開發代理程式的操作方式、信任限制說明，並找到發行版或設定指令。
+說服。此頁為產品展示櫥窗：開發者或安全研究者應能了解 ScanTool、看到執行畫面、理解任務流程與程式開發代理程式的操作方式、信任限制說明，並找到發行版或設定指令。
 
 <a id="visual-world"></a>
 
@@ -73,7 +73,7 @@ ScopeWeaver 的靜態 GitHub Pages 介紹頁。預設英文（`landing/index.htm
 
 ## 誠實呈現與來源
 
-每張畫面均標示為虛構示範資料。擁有者工作流程段落僅為去識別化的協作證據，不含目標、發現、訊息、模型用量或憑證。宣稱可追溯至 README、配接器 README、PROVENANCE、VERIFICATION 與 v0.1.0 變更記錄。ScopeWeaver 衍生自 ARTEX，依 AGPL-3.0 授權；僅限本機隔離研究。
+每張畫面均標示為虛構示範資料。擁有者工作流程段落僅為去識別化的協作證據，不含目標、發現、訊息、模型用量或憑證。宣稱可追溯至 README、配接器 README、PROVENANCE、VERIFICATION 與 v0.1.0 變更記錄。ScanTool 衍生自 ARTEX，依 AGPL-3.0 授權；僅限本機隔離研究。
 
 <a id="verification-performed-build-time-non-browser"></a>
 

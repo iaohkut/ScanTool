@@ -1,4 +1,4 @@
-// Added by ScopeWeaver on 2026-10-25: originating tool-context regression tests.
+// Added by ScanTool on 2026-10-25: originating tool-context regression tests.
 package harness
 
 import (

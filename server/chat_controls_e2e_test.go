@@ -155,20 +155,20 @@ func (f *chatBrowserFixture) model(w http.ResponseWriter, r *http.Request) {
 // Opt-in browser gate: real API + static production UI, isolated database and
 // loopback-only model/tool fixtures. No production fixture routes are installed.
 func TestChatControlsE2E(t *testing.T) {
-	if os.Getenv("SCOPEWEAVER_CHAT_E2E") != "1" {
-		t.Skip("opt in with SCOPEWEAVER_CHAT_E2E=1, a fresh scopeweaver_test_* DB and the web/out build")
+	if os.Getenv("SCANTOOL_CHAT_E2E") != "1" {
+		t.Skip("opt in with SCANTOOL_CHAT_E2E=1, a fresh scantool_test_* DB and the web/out build")
 	}
 	dsn := dbtest.DSN(t)
 	parsed, err := pgx.ParseConfig(dsn)
-	if err != nil || !strings.HasPrefix(parsed.Database, "scopeweaver_test_") {
-		t.Fatal("a disposable scopeweaver_test_* database is required")
+	if err != nil || !strings.HasPrefix(parsed.Database, "scantool_test_") {
+		t.Fatal("a disposable scantool_test_* database is required")
 	}
 	for _, path := range []string{"../web/out/chat/index.html", "../e2e/node_modules/playwright/package.json"} {
 		if _, err = os.Stat(path); err != nil {
 			t.Fatalf("browser prerequisite %s: %v", path, err)
 		}
 	}
-	for _, key := range []string{"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "SCOPEWEAVER_LLM_PROVIDER", "ARTEX_LLM_PROVIDER"} {
+	for _, key := range []string{"ANTHROPIC_API_KEY", "OPENAI_API_KEY", "SCANTOOL_LLM_PROVIDER", "ARTEX_LLM_PROVIDER"} {
 		t.Setenv(key, "")
 	}
 	m, err := NewManager(t.TempDir(), "")
@@ -184,7 +184,7 @@ func TestChatControlsE2E(t *testing.T) {
 		t.Fatal(err)
 	}
 	fixture := &chatBrowserFixture{}
-	artifacts := os.Getenv("SCOPEWEAVER_E2E_ARTIFACTS")
+	artifacts := os.Getenv("SCANTOOL_E2E_ARTIFACTS")
 	if artifacts == "" {
 		artifacts = filepath.Join("..", "dist", "chat-e2e")
 	}
@@ -475,7 +475,7 @@ func TestChatControlsE2E(t *testing.T) {
 	defer cancel()
 	t.Logf("chat browser gate budget: %s (%d locales)", browserTimeout, len(locale.Languages()))
 	command := exec.CommandContext(ctx, "node", "../e2e/chat-controls-runner.mjs")
-	command.Env = append(os.Environ(), "SCOPEWEAVER_E2E_ARTIFACTS="+artifacts, "SCOPEWEAVER_E2E_URL="+listener.URL, "SCOPEWEAVER_E2E_FIXTURE="+fixtureToken)
+	command.Env = append(os.Environ(), "SCANTOOL_E2E_ARTIFACTS="+artifacts, "SCANTOOL_E2E_URL="+listener.URL, "SCANTOOL_E2E_FIXTURE="+fixtureToken)
 	output, err := command.CombinedOutput()
 	t.Log(string(output))
 	if err != nil {

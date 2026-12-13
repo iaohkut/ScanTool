@@ -1,7 +1,7 @@
-// Essential browser smoke test against a running ScopeWeaver binary and its PostgreSQL database.
-// It initializes the password, so the database must be fresh and disposable (scopeweaver_test_*).
+// Essential browser smoke test against a running ScanTool binary and its PostgreSQL database.
+// It initializes the password, so the database must be fresh and disposable (scantool_test_*).
 //
-// Usage: SCOPEWEAVER_URL=http://127.0.0.1:8787 SCOPEWEAVER_PG_DSN=postgres://.../scopeweaver_test_e2e node smoke.mjs
+// Usage: SCANTOOL_URL=http://127.0.0.1:8787 SCANTOOL_PG_DSN=postgres://.../scantool_test_e2e node smoke.mjs
 // Requires the psql client; it toggles connections to the test database to simulate an outage.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -10,10 +10,10 @@ import { runChatPasteChecks } from "./chat-paste.mjs";
 import { runOllamaProfileChecks } from "./ollama-profiles.mjs";
 import { LOCALES, intlLocale, namespaceMessages } from "./locale-resources.mjs";
 
-const base = process.env.SCOPEWEAVER_URL || "http://127.0.0.1:8787";
-const dsn = new URL((process.env.SCOPEWEAVER_PG_DSN || process.env.ARTEX_PG_DSN || "").replace("@/", "@localhost/"));
+const base = process.env.SCANTOOL_URL || "http://127.0.0.1:8787";
+const dsn = new URL((process.env.SCANTOOL_PG_DSN || process.env.ARTEX_PG_DSN || "").replace("@/", "@localhost/"));
 const dbName = dsn.pathname.slice(1);
-if (!dbName.startsWith("scopeweaver_test_")) throw new Error(`refusing to use non-test database "${dbName}"`);
+if (!dbName.startsWith("scantool_test_")) throw new Error(`refusing to use non-test database "${dbName}"`);
 const out = process.env.E2E_OUT || "e2e-results";
 fs.mkdirSync(out, { recursive: true });
 
@@ -61,8 +61,8 @@ const browser = await chromium.launch();
 async function openPage(locale, token) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   await context.addInitScript(([l, t]) => {
-    localStorage.setItem("scopeweaver.locale", l);
-    if (t) localStorage.setItem("scopeweaver_token", t);
+    localStorage.setItem("scantool.locale", l);
+    if (t) localStorage.setItem("scantool_token", t);
   }, [locale, token]);
   const page = await context.newPage();
   page.on("pageerror", (err) => pageErrors.push(`${locale}: ${err.message}`));
@@ -73,8 +73,8 @@ const localeSelector = (p) => p.locator('select:has(option[value="zh-Hans"])');
 async function switchLocale(p, locale) {
   await localeSelector(p).selectOption(locale);
   await p.waitForFunction((l) => document.documentElement.lang === l, locale);
-  const preference = await p.evaluate(() => ({stored:localStorage.getItem("scopeweaver.locale"),cookie:document.cookie}));
-  check(preference.stored === locale && preference.cookie.includes(`scopeweaver_locale=${locale}`), "preference stores disagree");
+  const preference = await p.evaluate(() => ({stored:localStorage.getItem("scantool.locale"),cookie:document.cookie}));
+  check(preference.stored === locale && preference.cookie.includes(`scantool_locale=${locale}`), "preference stores disagree");
 }
 async function checkDraftSwitches(p, selector, draft) {
   await p.locator(selector).fill(draft);
@@ -127,13 +127,13 @@ await step("[en] setup creates the password and login accepts it", async () => {
   const second = await page.request.post(`${base}/api/auth/init`, { data: { password: "another-pass-99" } });
   check(second.status() === 403, `second setup returned ${second.status()}`);
 
-  await page.evaluate(() => { localStorage.removeItem("scopeweaver_token"); localStorage.removeItem("artex_token"); });
+  await page.evaluate(() => { localStorage.removeItem("scantool_token"); localStorage.removeItem("artex_token"); });
   await page.goto(`${base}/login`);
   await page.fill("#password", PASSWORD);
   await page.locator("#agree-terms").click();
   await page.locator('button[type="submit"]').click();
   await page.waitForURL(/\/function\/tasks/);
-  token = await page.evaluate(() => localStorage.getItem("scopeweaver_token"));
+  token = await page.evaluate(() => localStorage.getItem("scantool_token"));
   check(token, "login stored no token");
 });
 
@@ -158,11 +158,11 @@ await step("[zh-Hans] login draft and persisted reload preserve preference", asy
 await step("[zh-Hans] cookie-only and locale-storage privacy fallback restore Chinese", async () => {
   for (const privacy of [false,true]) {
     const context=await browser.newContext();
-    await context.addCookies([{name:"scopeweaver_locale",value:"zh-Hans",url:base}]);
+    await context.addCookies([{name:"scantool_locale",value:"zh-Hans",url:base}]);
     if (privacy) await context.addInitScript(() => {
       const get=Storage.prototype.getItem, set=Storage.prototype.setItem;
-      Storage.prototype.getItem=function(key) {if(key==="scopeweaver.locale")throw new Error("blocked locale storage");return get.call(this,key);};
-      Storage.prototype.setItem=function(key,value) {if(key==="scopeweaver.locale")throw new Error("blocked locale storage");return set.call(this,key,value);};
+      Storage.prototype.getItem=function(key) {if(key==="scantool.locale")throw new Error("blocked locale storage");return get.call(this,key);};
+      Storage.prototype.setItem=function(key,value) {if(key==="scantool.locale")throw new Error("blocked locale storage");return set.call(this,key,value);};
     });
     const p=await context.newPage();
     p.on("pageerror",err=>pageErrors.push(`cookie/privacy: ${err.message}`));

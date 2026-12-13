@@ -1,4 +1,4 @@
-# ScopeWeaver `/btw`
+# ScanTool `/btw`
 
 [English](../../../sidequestion/README.md) · 한국어 · [简体中文](../../zh-Hans/sidequestion/README.md) · [繁體中文](../../zh-Hant/sidequestion/README.md) · [日本語](../../ja/sidequestion/README.md) · [Español](../../es/sidequestion/README.md)
 
@@ -63,6 +63,6 @@ flowchart LR
 
 ## 검증과 참고
 
-[VALIDATION.md](VALIDATION.md)는 원본의 자동 검사, 실제 모델 사용과 알려진 한계를 기록합니다. 이는 새로운 ScopeWeaver 검증 결과가 아닌 과거 기록입니다.
+[VALIDATION.md](VALIDATION.md)는 원본의 자동 검사, 실제 모델 사용과 알려진 한계를 기록합니다. 이는 새로운 ScanTool 검증 결과가 아닌 과거 기록입니다.
 
-독립 요청은 [Grok CLI 고정 커밋](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts), 실행 격리는 [OpenCode 고정 커밋](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b)을 참고했습니다. ARTEX는 프런트엔드 로그로 텍스트를 재조합하지 않고 norma 구조화 메시지를 사용했으며 ScopeWeaver도 이를 유지합니다.
+독립 요청은 [Grok CLI 고정 커밋](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts), 실행 격리는 [OpenCode 고정 커밋](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b)을 참고했습니다. ARTEX는 프런트엔드 로그로 텍스트를 재조합하지 않고 norma 구조화 메시지를 사용했으며 ScanTool도 이를 유지합니다.

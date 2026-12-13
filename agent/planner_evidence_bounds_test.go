@@ -35,7 +35,7 @@ func TestPlannerEvidenceVolumeIsolation(t *testing.T) {
 			}
 			defer d.Close()
 			var dbname string
-			if err := d.QueryRow("SELECT current_database()").Scan(&dbname); err != nil || !strings.HasPrefix(dbname, "scopeweaver_test_") {
+			if err := d.QueryRow("SELECT current_database()").Scan(&dbname); err != nil || !strings.HasPrefix(dbname, "scantool_test_") {
 				t.Fatal("disposable identity rejected")
 			}
 			row, err := d.CreateTask("QA independent "+mode, "Keep unproven objectives open", nil, 0, 600)
@@ -325,7 +325,7 @@ func TestPlannerEvidenceExplicitRecovery(t *testing.T) {
 			}
 			defer d.Close()
 			var dbname string
-			if e := d.QueryRow("SELECT current_database()").Scan(&dbname); e != nil || !strings.HasPrefix(dbname, "scopeweaver_test_") {
+			if e := d.QueryRow("SELECT current_database()").Scan(&dbname); e != nil || !strings.HasPrefix(dbname, "scantool_test_") {
 				t.Fatal("disposable identity rejected")
 			}
 			source, e := d.CreateTask("QA source", "Owned synthetic source", nil, 0, 600)

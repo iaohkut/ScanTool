@@ -1,8 +1,8 @@
 [English](../../../sidequestion/README.md) · [한국어](../../ko/sidequestion/README.md) · 简体中文 · [繁體中文](../../zh-Hant/sidequestion/README.md) · [日本語](../../ja/sidequestion/README.md) · [Español](../../es/sidequestion/README.md)
 
-<a id="scopeweaver-btw"></a>
+<a id="scantool-btw"></a>
 
-# ScopeWeaver `/btw`
+# ScanTool `/btw`
 
 各语言版本请见本页上方导览。
 
@@ -79,6 +79,6 @@ flowchart LR
 
 ## 验证与参考
 
-[VALIDATION.md](VALIDATION.md) 记录上游自动检查、实际模型使用及已知限制。这些历史收据并非最新 ScopeWeaver 测试结果。
+[VALIDATION.md](VALIDATION.md) 记录上游自动检查、实际模型使用及已知限制。这些历史收据并非最新 ScanTool 测试结果。
 
-独立请求参考[固定提交的 Grok CLI side-question.ts](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts)；运行隔离参考[固定提交的 OpenCode](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b)。ARTEX 使用 norma 结构化消息，而非从前端记录重建文字；ScopeWeaver 保留此实作。
+独立请求参考[固定提交的 Grok CLI side-question.ts](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts)；运行隔离参考[固定提交的 OpenCode](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b)。ARTEX 使用 norma 结构化消息，而非从前端记录重建文字；ScanTool 保留此实作。

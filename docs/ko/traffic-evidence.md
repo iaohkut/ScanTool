@@ -86,10 +86,10 @@ Markdown은 상대 경로로 메시지를 참조합니다. 다운로드 전 첨�
 
 ## 검증과 경계
 
-각 테스트 패키지에 새 독립 PostgreSQL 데이터베이스를 만들고 `SCOPEWEAVER_PG_DSN`으로 지정하세요. 남은 작업/모델 테스트 데이터가 백그라운드 실행을 일으키는 일을 방지합니다. 관련 패키지 전체를 실행하고 설정 누락으로 건너뛴 테스트가 없는지 확인합니다.
+각 테스트 패키지에 새 독립 PostgreSQL 데이터베이스를 만들고 `SCANTOOL_PG_DSN`으로 지정하세요. 남은 작업/모델 테스트 데이터가 백그라운드 실행을 일으키는 일을 방지합니다. 관련 패키지 전체를 실행하고 설정 누락으로 건너뛴 테스트가 없는지 확인합니다.
 
 ```sh
-# 각 패키지 실행 전에 해당 독립 테스트 DB의 SCOPEWEAVER_PG_DSN을 설정합니다.
+# 각 패키지 실행 전에 해당 독립 테스트 DB의 SCANTOOL_PG_DSN을 설정합니다.
 # 명시한 연결 설정에 문제가 있으면 테스트가 실패해야 합니다.
 go test ./<package> -count=1
 go test -race -p 1 ./evidence ./db ./agent ./server -run 'TestEvidence|TestFindingTraffic|TestFindingEvidence|TestReportFindingAtomicContract|TestTaskArchive'

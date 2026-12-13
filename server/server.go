@@ -35,12 +35,12 @@ import (
 	"github.com/Autumn-27/norma/transcript"
 )
 
-// BuildVersion is the backend application version, injected from cmd/scopeweaver at
+// BuildVersion is the backend application version, injected from cmd/scantool at
 // startup (which in turn gets it from -ldflags "-X main.version=<tag>").
 // Defaults to "dev" for local builds. Exposed to the frontend via GET /api/health.
 var BuildVersion = "dev"
 
-// Server exposes the ScopeWeaver backend over a JSON HTTP API for the shadcn/ui
+// Server exposes the ScanTool backend over a JSON HTTP API for the shadcn/ui
 // frontend.
 type Server struct {
 	m      *Manager
@@ -1014,7 +1014,7 @@ func (s *Server) Handler() http.Handler {
 // --- handlers ---
 
 func (s *Server) health(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, 200, map[string]any{"ok": true, "service": "scopeweaver", "version": BuildVersion})
+	writeJSON(w, 200, map[string]any{"ok": true, "service": "scantool", "version": BuildVersion})
 }
 
 func (s *Server) stats(w http.ResponseWriter, r *http.Request) {
@@ -2281,7 +2281,7 @@ func (s *Server) findingsExport(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	stage, err := os.MkdirTemp("", "scopeweaver-finding-export-")
+	stage, err := os.MkdirTemp("", "scantool-finding-export-")
 	if err != nil {
 		writeError(w, 500, err)
 		return

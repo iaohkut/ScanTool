@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"github.com/cskwork/scopeweaver/internal/envcompat"
 	"github.com/cskwork/scopeweaver/locale"
 	"io"
 	"log"
@@ -17,13 +18,10 @@ import (
 
 // smokeEnv makes the smoke-test subprocess skip Bootstrap explicitly.
 //
-// Even without it, the subprocess executable is scopeweaver.new, so its derived
+// Even without it, the subprocess executable is scantool.new, so its derived
 // paths have a .new prefix and cannot touch the real update files. Relying on
 // that coincidence is fragile; an explicit bypass is clearer and avoids disk I/O.
-const (
-	smokeEnv       = "SCOPEWEAVER_SELFUPDATE_SMOKE"
-	legacySmokeEnv = "ARTEX_SELFUPDATE_SMOKE"
-)
+const smokeSuffix = "SELFUPDATE_SMOKE"
 
 // Action is Bootstrap's instruction to main.
 type Action int
@@ -48,11 +46,11 @@ type State struct {
 //
 // Three possible states:
 //
-// 1. scopeweaver.new exists: verify and smoke-test, then replace/restart; discard on failure.
+// 1. scantool.new exists: verify and smoke-test, then replace/restart; discard on failure.
 // 2. Only a marker remains: increment the post-replacement attempt count; roll back after repeated failures.
 // 3. Neither exists: start normally.
 func Bootstrap() (Action, State) {
-	if os.Getenv(smokeEnv) != "" || os.Getenv(legacySmokeEnv) != "" {
+	if envcompat.Get(smokeSuffix) != "" {
 		return Continue, State{}
 	}
 	p, err := ResolvePaths()
@@ -186,7 +184,11 @@ func smokeTest(bin string) error {
 	defer cancel()
 
 	cmd := exec.CommandContext(ctx, bin, "-h")
-	cmd.Env = append(os.Environ(), smokeEnv+"=1")
+	// Set every accepted name so an older rollback target also recognises the bypass.
+	cmd.Env = os.Environ()
+	for _, name := range envcompat.Names(smokeSuffix) {
+		cmd.Env = append(cmd.Env, name+"=1")
+	}
 	out, err := cmd.CombinedOutput()
 	if ctx.Err() != nil {
 		return locale.NewError("Smoke test timed out (new executable did not respond)")

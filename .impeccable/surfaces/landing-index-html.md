@@ -5,14 +5,14 @@ primary_target: "landing/index.html"
 related_targets: ["landing/ko/index.html"]
 ---
 
-# Surface brief: ScopeWeaver public landing page
+# Surface brief: ScanTool public landing page
 
 Scope: `landing/index.html` (English, default) and `landing/ko/index.html`
 (Korean), static GitHub Pages at https://cskwork.github.io/scopeweaver/. Mode:
 Persuade. This brief is development-only context and is never shipped in
 `landing/`.
 
-Audience and job: developers and security researchers evaluating ScopeWeaver
+Audience and job: developers and security researchers evaluating ScanTool
 for locally isolated research. They should see the real application, understand
 how a task moves across its actual screens, learn how a coding agent can drive
 it, trust the stated limits, and reach the v0.1.0 release or setup commands.

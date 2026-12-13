@@ -1,8 +1,8 @@
 [English](../../PRODUCT.md) · [한국어](../ko/PRODUCT.md) · 简体中文 · [繁體中文](../zh-Hant/PRODUCT.md) · [日本語](../ja/PRODUCT.md) · [Español](../es/PRODUCT.md)
 
-<a id="scopeweaver-product"></a>
+<a id="scantool-product"></a>
 
-# ScopeWeaver 产品
+# ScanTool 产品
 
 各语言版本请见本页上方导览。
 
@@ -46,12 +46,12 @@
 <a id="brand-commitments"></a>
 
 ## 品牌承诺
-保留 ScopeWeaver 名称与既有范围格线标志。应用程序画面创建精确、中性的控制台风格，仅使用节制的蓝色重点。默认英文，可选韩文、简体中文、繁体中文、日文与西班牙文。尊重 ARTEX 作者归属与 AGPL-3.0。
+保留 ScanTool 名称与既有范围格线标志。应用程序画面创建精确、中性的控制台风格，仅使用节制的蓝色重点。默认英文，可选韩文、简体中文、繁体中文、日文与西班牙文。尊重 ARTEX 作者归属与 AGPL-3.0。
 
 <a id="evidence-on-hand"></a>
 
 ## 现有证据
-仓库的 screenshots/en 与 screenshots/ko 画面展示虚构示范数据，必须标示为示范画面。既有标志：web/public/scopeweaver.svg。README、来源、验证说明、适配器文件与发行产物为主要证据。已在登录的本地界面检视拥有者实际运行的对话，记录了创建任务、检查探索图与工作智能体追踪及韩文进度更新。公开页面只可使用此保护隐私的流程摘要，不得包含目标名称、原始消息、漏洞宣称、token 数或私人画面。这是协作流程证据，并非独立安全验证。未提供经验证客户推荐、采用统计、效能基准或外部审计安全宣称。
+仓库的 screenshots/en 与 screenshots/ko 画面展示虚构示范数据，必须标示为示范画面。既有标志：web/public/scantool.svg。README、来源、验证说明、适配器文件与发行产物为主要证据。已在登录的本地界面检视拥有者实际运行的对话，记录了创建任务、检查探索图与工作智能体追踪及韩文进度更新。公开页面只可使用此保护隐私的流程摘要，不得包含目标名称、原始消息、漏洞宣称、token 数或私人画面。这是协作流程证据，并非独立安全验证。未提供经验证客户推荐、采用统计、效能基准或外部审计安全宣称。
 
 <a id="product-principles"></a>
 

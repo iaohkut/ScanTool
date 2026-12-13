@@ -1,4 +1,4 @@
-// Modified by ScopeWeaver on 2026-10-25: replace the stale small-window tier-2
+// Modified by ScanTool on 2026-10-25: replace the stale small-window tier-2
 // limitation with a positive consolidation regression.
 package noaadapter
 
@@ -88,7 +88,7 @@ func TestTierNudgeNamesItsTargetsInAReadableFormat(t *testing.T) {
 
 // Tier 2 must keep working on a small window.
 //
-// ScopeWeaver: upstream pinned this as a documented limitation and asserted
+// ScanTool: upstream pinned this as a documented limitation and asserted
 // that tier 2 never fires at 40K, but upstream v0.4.3 already formed tier-2
 // blocks on this exact fixture (active blocks map[1:26 2:2]) and the test asked
 // to be replaced "by an assertion that it keeps working". The same 40K /

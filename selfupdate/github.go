@@ -95,7 +95,7 @@ func FetchLatest(ctx context.Context, c *http.Client) (*Release, error) {
 		return nil, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "scopeweaver-selfupdate")
+	req.Header.Set("User-Agent", "scantool-selfupdate")
 
 	resp, err := c.Do(req)
 	if err != nil {
@@ -124,9 +124,9 @@ func FetchLatest(ctx context.Context, c *http.Client) (*Release, error) {
 }
 
 // AssetName returns the platform package name, matching build.sh package_binary:
-// scopeweaver-<version>-<os>-<arch>.zip, with the leading v removed from the version.
+// scantool-<version>-<os>-<arch>.zip, with the leading v removed from the version.
 func AssetName(tag, goos, goarch string) string {
-	return fmt.Sprintf("scopeweaver-%s-%s-%s.zip", strings.TrimPrefix(tag, "v"), goos, goarch)
+	return fmt.Sprintf("scantool-%s-%s-%s.zip", strings.TrimPrefix(tag, "v"), goos, goarch)
 }
 
 // FindAsset looks up a release asset by name.

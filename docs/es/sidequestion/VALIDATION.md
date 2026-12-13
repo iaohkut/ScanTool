@@ -2,7 +2,7 @@
 
 [English](../../../sidequestion/VALIDATION.md) · [한국어](../../ko/sidequestion/VALIDATION.md) · [简体中文](../../zh-Hans/sidequestion/VALIDATION.md) · [繁體中文](../../zh-Hant/sidequestion/VALIDATION.md) · [日本語](../../ja/sidequestion/VALIDATION.md) · Español
 
-Registro histórico original. Fecha: 2026-09-10. Rama: `codex/btw-side-question`. Base: `8dae851b9b622f2ff2631f332fde9719d0b16fba`. No son resultados nuevos de ScopeWeaver.
+Registro histórico original. Fecha: 2026-09-10. Rama: `codex/btw-side-question`. Base: `8dae851b9b622f2ff2631f332fde9719d0b16fba`. No son resultados nuevos de ScanTool.
 
 Se usaron BD y directorio de datos aislados. Las credenciales de modelos reales se inyectaron solo en ese entorno, nunca en código ni este registro. No cambió el modelo predeterminado. Go 1.26.3, norma v0.3.6, Next.js 16.2.9.
 
@@ -34,7 +34,7 @@ Conversaciones, objetos devueltos, aserciones y revisión Qwen están en [valida
 | TypeScript y compilación de producción | Correcto | `npx tsc --noEmit`, `npm run build` |
 | Biome de módulos frontend nuevos | Correcto | `biome check`, tres módulos nuevos |
 
-Reproduce las comprobaciones con `SCOPEWEAVER_PG_DSN` dirigido a una BD desechable separada, nunca producción:
+Reproduce las comprobaciones con `SCANTOOL_PG_DSN` dirigido a una BD desechable separada, nunca producción:
 
 ```sh
 go test -race ./agent ./db ./server ./sidequestion ./llmrec ./llmpool \

@@ -150,7 +150,7 @@ return tsx.GoalMet, tsx.Reason, err
 ```
 The first old line waits for the whole session; the second exposes its goal result only afterward. The added line installs the next-request boundary before capture starts. It lets the current response, actual tool result, late usage and transcript finish, then supplies a content-free local `end_turn` with zero upstream usage and skips unnecessary post-proof `Compactor.Pre`. It preserves the selected compactor, optional `ContextView`, normal pre-proof/recovery behavior and existing provider/tool wrappers. Original `ToolUseID` and successful/failed response qualification prevent a delayed handler from attributing an old failed proof to a later successful response. The newest proof origin is retained with compare-and-swap; an older or unknown origin cannot erase a newer valid proof. Failure bookkeeping runs before yielding an error, including when its consumer stops immediately.
 
-Concrete lab row: in the **standalone CLI R11 candidate**, not an original-production incident, finding node `5` proved goal `2` at **2026-10-17 18:36:24+09:00**. Model output was still active when the unchanged 420-second harness paused at **18:37:48+09:00**, 84 seconds later. That run had exactly one GET, one intent and one finding. The receipt is `scopeweaver-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt`; it demonstrates the completion wait, not an underlying provider-latency cause. Counterexample: partial/rejected proof must continue normally; a failed proof response retains its real error/recovery path and cannot qualify local completion.
+Concrete lab row: in the **standalone CLI R11 candidate**, not an original-production incident, finding node `5` proved goal `2` at **2026-10-17 18:36:24+09:00**. Model output was still active when the unchanged 420-second harness paused at **18:37:48+09:00**, 84 seconds later. That run had exactly one GET, one intent and one finding. The receipt is `scantool-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt`; it demonstrates the completion wait, not an underlying provider-latency cause. Counterexample: partial/rejected proof must continue normally; a failed proof response retains its real error/recovery path and cannot qualify local completion.
 
 Original-source proof uses controlled providers and disposable PostgreSQL, with no paid inference:
 
@@ -183,7 +183,7 @@ Tests-first proof compiled and produced **8 top-level agent assertion failures**
 | Saved public-tool scenarios | S11: all 10 main-agent/planner callback cases passed; S12: historical lineage, source provenance and unrelated/indirect parent rejection passed; S3: invalid-kind/blank-summary rejection, partial errors and omitted/empty/null origin linkage passed |
 | `go build ./...`, `go vet ./...`, diff whitespace | Passed |
 
-`TestStockMetadataRuntimePostgres` and `TestEngineTerminalProofPersistsAuthenticReceipt` require an explicit disposable `SCOPEWEAVER_TEST_DSN` selecting `scopeweaver_test_*`. The database-owning test role may have **NOCREATEDB**, matching `make test-db`. Each fixture creates its own `stock_*` schema and sets every pooled connection's `search_path` to only that schema, preserving the selected database and other connection options. Tests close stores before dropping only their owned schema with `CASCADE`; cleanup errors are reported, but schema deletion does not itself detect idle leaked connections. `TestStockFixtureIsolationAndCleanup` checks multiple pooled connections, parent-table invisibility/preservation and schema removal. Reproduce isolation with `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2`. Production database privileges and schema are unchanged. This fixture repair supersedes the earlier child-database/CREATE DATABASE requirement.
+`TestStockMetadataRuntimePostgres` and `TestEngineTerminalProofPersistsAuthenticReceipt` require an explicit disposable `SCANTOOL_TEST_DSN` selecting `scantool_test_*`. The database-owning test role may have **NOCREATEDB**, matching `make test-db`. Each fixture creates its own `stock_*` schema and sets every pooled connection's `search_path` to only that schema, preserving the selected database and other connection options. Tests close stores before dropping only their owned schema with `CASCADE`; cleanup errors are reported, but schema deletion does not itself detect idle leaked connections. `TestStockFixtureIsolationAndCleanup` checks multiple pooled connections, parent-table invisibility/preservation and schema removal. Reproduce isolation with `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2`. Production database privileges and schema are unchanged. This fixture repair supersedes the earlier child-database/CREATE DATABASE requirement.
 
 The first S3 harness attempt failed while seeding a hint with invalid state `open`; the fixture was corrected to the existing `active` state, with no product/assertion change, before the passing rerun. The final S7 setup also passed twice after other tests populated the parent database. These checks establish contract and compatibility behavior, not the cause of the earlier live Flash duplicate/timeout. Full `go test ./...`, frontend/browser checks and the seven required exact-candidate CI jobs remain pending for this branch; no merge or release is claimed.
 
@@ -198,7 +198,7 @@ Candidate branch `fix/cli-discovered-runtime-bugs`, based on `dev` commit `3f0ef
 
 Real PostgreSQL shutdown checks passed 11 tests/subtests, including close/reopen persistence and injected final-write failures. Main-process checks passed 4 tests, covering normal exit 0, restart 75, bounded failures and cleanup on a real occupied-port serve failure. Focused proxy/startup/locale regressions passed. The full Windows backend run had 1,975 passes, 2 failures and 15 skips: one failure was an unchanged symlink-creation privilege limitation; the other exposed the catalog's expected count, updated from 1,980 to 1,982 for the two added diagnostics without removing completeness checks. The corrected catalog is verified separately. Linux/hosted checks must establish the remaining platform results.
 
-Frontend: 65 tests passed and the static export passed using Git Bash for the existing POSIX-style npm script. Agent adapter: 7 tests and syntax checks passed. Focused backend static analysis passed. No user database, real online target or notification delivery was used; each database-writing run created and dropped a separate `scopeweaver_test_*` database. No merge or release is claimed.
+Frontend: 65 tests passed and the static export passed using Git Bash for the existing POSIX-style npm script. Agent adapter: 7 tests and syntax checks passed. Focused backend static analysis passed. No user database, real online target or notification delivery was used; each database-writing run created and dropped a separate `scantool_test_*` database. No merge or release is claimed.
 
 ## Chat controls and context (2026-10-16)
 
@@ -274,7 +274,7 @@ Local verification of the new-profile Ollama default selection on `feat/ollama-n
 | Frontend unit and localization tests (`npm --prefix web test`) | 45 passed, 0 failures |
 | Production static export (`npm --prefix web run build:static`) | Passed, including TypeScript and all 31 pages |
 | Real host installed-model discovery through the browser and authenticated backend | Passed on an unsaved new profile, same-machine Ollama, blank proxy and API key |
-| Expanded full browser smoke on the embedded binary and fresh `scopeweaver_test_default_final` database | 43 passed, 0 failures (31 smoke checks + 12 dashboard scenarios). Covers English/Korean installed defaults for all three templates, direct format selection, cloud compatibility, metadata-only selection, failed/empty discovery, manual edits and late-response rejection, reopening drafts and existing profiles, plus existing setup, sign-in, localization, SSE and dashboard regressions |
+| Expanded full browser smoke on the embedded binary and fresh `scantool_test_default_final` database | 43 passed, 0 failures (31 smoke checks + 12 dashboard scenarios). Covers English/Korean installed defaults for all three templates, direct format selection, cloud compatibility, metadata-only selection, failed/empty discovery, manual edits and late-response rejection, reopening drafts and existing profiles, plus existing setup, sign-in, localization, SSE and dashboard regressions |
 
 The real host's `/api/tags` returned `qwen2.5-coder:7b`, `qwen3:4b`, and `embeddinggemma:latest`. The browser selected **`qwen2.5-coder:7b`**, the first returned installed model declaring `tools`. Its metadata reported `completion`, `tools`, `insert`, 7.6B parameters and Q4_K_M quantization. `qwen3:4b` also declared `tools`; `embeddinggemma:latest` declared only `embedding`.
 
@@ -294,7 +294,7 @@ Local checks on `feat/ollama-native-flexible-providers`, recorded before the pul
 | TypeScript and production static export | Passed, rebuilt after the final health UI changes |
 | Frontend dependency audit (`npm audit`) | 0 vulnerabilities |
 | Builds | Embedded `CGO_ENABLED=0` binary rebuilt after the final health UI changes; Windows amd64 `CGO_ENABLED=0` cross-build passed (native Windows runtime not run) |
-| Browser smoke (`npm run smoke`) on the real embedded binary and a fresh `scopeweaver_test_ollama_final_health` database | 37 passed, 0 failures (25 smoke checks + 12 dashboard scenarios). Covers the three Ollama templates in English and Korean with no implicit requests, keyless save/activate, keyless local compatible health versus a public cloud profile with a missing key, cloud formats and editable GLM, per-model metadata and tool warnings, the exact missing-model pull command, tool/context/load/speed diagnostics and the default-off local-only policy, plus the existing English/Korean/Simplified Chinese setup, sign-in, language, draft, SSE and approval-usage regressions |
+| Browser smoke (`npm run smoke`) on the real embedded binary and a fresh `scantool_test_ollama_final_health` database | 37 passed, 0 failures (25 smoke checks + 12 dashboard scenarios). Covers the three Ollama templates in English and Korean with no implicit requests, keyless save/activate, keyless local compatible health versus a public cloud profile with a missing key, cloud formats and editable GLM, per-model metadata and tool warnings, the exact missing-model pull command, tool/context/load/speed diagnostics and the default-off local-only policy, plus the existing English/Korean/Simplified Chinese setup, sign-in, language, draft, SSE and approval-usage regressions |
 | Compose credentials | 11 cases passed in real `network_mode: none` containers, through container environment and `FromEnv` |
 | Installer and packaging | 8 installer fixtures passed in total, including English and Korean selection cases; 5 archives passed in each of English and Korean |
 | Release notice (Python 3.12) | 6 tests passed |
@@ -304,7 +304,7 @@ Local checks on `feat/ollama-native-flexible-providers`, recorded before the pul
 
 Host Ollama 0.32.15 with `qwen3:4b`, through the native streaming API:
 
-- In an SDK-level streaming check with a synthetic tool fixture, the model made a `record_fact` tool call; ScopeWeaver executed it locally, replayed the result, and the turn completed. This was not a platform database `record_fact`.
+- In an SDK-level streaming check with a synthetic tool fixture, the model made a `record_fact` tool call; ScanTool executed it locally, replayed the result, and the turn completed. This was not a platform database `record_fact`.
 - 32K context was requested; `/api/ps` reported 32,768 allocated.
 - Exact usage in that check: streaming turn 186 input / 750 output tokens; completing turn 826 input / 193 output.
 - Keyless save/activate through the real API passed. Diagnostics reported `tool_call_verified` and `context_verified` true, context 32,768, load 2.225375 ms, 29.231 tokens/s and latency 18,958 ms. **This was one warm run, not a cold-start benchmark or a hardware generalization.**
@@ -315,7 +315,7 @@ Host Ollama 0.32.15 with `qwen3:4b`, through the native streaming API:
 
 A passing tool-call diagnostic proves the wire path, not that a model can complete a task.
 
-- `qwen2.5-coder:7b` declares `tools`, yet wrote tool-shaped JSON in `assistant.content` instead of wire `tool_calls`, so no Bash or fact tool ran. ScopeWeaver correctly kept it as text.
+- `qwen2.5-coder:7b` declares `tools`, yet wrote tool-shaped JSON in `assistant.content` instead of wire `tool_calls`, so no Bash or fact tool ran. ScanTool correctly kept it as text.
 - `qwen3:4b` as the main agent, given a long prompt, deliberated and wrote the expected marker as text. As a task worker it did run Bash (above), but the task was paused at 360 s without `record_fact` or autonomous completion; one successful worker tool call does not establish autonomous completion.
 
 **No end-to-end autonomous task completion or security-assessment quality is claimed for any local model, and 7B-class models are not validated as a full agent.** The [hardware tiers](llm-providers.md#hardware-tiers) are estimates, not benchmarks.
@@ -327,17 +327,17 @@ No paid cloud calls, external target scans, real notifications, publication, dep
 ## Running database-backed tests
 
 The `db`, `server` and `agent` suites need PostgreSQL. They resolve their
-connection string **only** from the `SCOPEWEAVER_TEST_DSN` environment variable and
-will never fall back to the application's own DSN (`SCOPEWEAVER_PG_DSN` /
+connection string **only** from the `SCANTOOL_TEST_DSN` environment variable and
+will never fall back to the application's own DSN (`SCANTOOL_PG_DSN` /
 `config.json`). This is deliberate: it keeps `go test` from mutating the
 live/production database the running app uses.
 
-- **`SCOPEWEAVER_TEST_DSN` unset** → every database-backed test skips. No database is
+- **`SCANTOOL_TEST_DSN` unset** → every database-backed test skips. No database is
   touched.
-- **`SCOPEWEAVER_TEST_DSN` set to a throwaway database** → the suites run against it.
-- **`SCOPEWEAVER_TEST_DSN` resolving to the same database as the app** (same host,
+- **`SCANTOOL_TEST_DSN` set to a throwaway database** → the suites run against it.
+- **`SCANTOOL_TEST_DSN` resolving to the same database as the app** (same host,
   port and database name) → the run fails fast with
-  `refusing to run tests against the live database; point SCOPEWEAVER_TEST_DSN at a
+  `refusing to run tests against the live database; point SCANTOOL_TEST_DSN at a
   throwaway DB`, before any test connects.
 
 The simplest way to run them is:
@@ -347,18 +347,18 @@ make test-db
 ```
 
 `make test-db` (via `scripts/test-db.sh`) creates a throwaway database named
-`scopeweaver_test_<pid>` owned by the `sw_user_test` role, points
-`SCOPEWEAVER_TEST_DSN` at it, runs `go test ./db/ ./server/ ./agent/ -count=1`, and
+`scantool_test_<pid>` owned by the `sw_user_test` role, points
+`SCANTOOL_TEST_DSN` at it, runs `go test ./db/ ./server/ ./agent/ -count=1`, and
 drops the database on exit — even if the tests fail. Override `TEST_DB_ROLE`,
 `TEST_DB_HOST` or `TEST_DB_NAME` to match your local PostgreSQL. The database
-name must start with `scopeweaver_test_` (or `scopeweaver_adapter_` for the
+name must start with `scantool_test_` (or `scantool_adapter_` for the
 agent-adapter E2E test).
 
-To run a subset against a database you manage yourself, export `SCOPEWEAVER_TEST_DSN`
+To run a subset against a database you manage yourself, export `SCANTOOL_TEST_DSN`
 and call `go test` directly:
 
 ```bash
-export SCOPEWEAVER_TEST_DSN='postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable'
+export SCANTOOL_TEST_DSN='postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable'
 go test ./server/ -run TestSomething -count=1
 ```
 
@@ -391,7 +391,7 @@ Existing configured Python interpreter paths are preserved. If a prior installat
 
 ## Historical verification — 2026-10-03
 
-Validation recorded on **2026-10-03** for the English/Korean ScopeWeaver edition, based on upstream ARTEX commit `160fe13`. Tests use disposable PostgreSQL databases and local fixtures. This is source delivery; no binary release or container image has been published.
+Validation recorded on **2026-10-03** for the English/Korean ScanTool edition, based on upstream ARTEX commit `160fe13`. Tests use disposable PostgreSQL databases and local fixtures. This is source delivery; no binary release or container image has been published.
 
 | Check | Result |
 | --- | --- |
@@ -415,9 +415,9 @@ Counts include Go parent tests and their subtests. Package runs use separate dat
 
 ### Inherited issues at the time
 
-`TestGraphOverviewExpandsAssociatedCompanyScope` failed with `task scope missing: <nil>` in both ScopeWeaver and untouched upstream source. The test expected detailed scope in the graph overview, which upstream commit `06a43f3` deliberately made compact. Commit `75a706d` replaced it with `TestGraphOverviewKeepsAssociatedCompanyScopeCompact`, which checks the compact overview and verifies the stored company scope directly. The complete backend CI has passed since then.
+`TestGraphOverviewExpandsAssociatedCompanyScope` failed with `task scope missing: <nil>` in both ScanTool and untouched upstream source. The test expected detailed scope in the graph overview, which upstream commit `06a43f3` deliberately made compact. Commit `75a706d` replaced it with `TestGraphOverviewKeepsAssociatedCompanyScopeCompact`, which checks the compact overview and verifies the stored company scope directly. The complete backend CI has passed since then.
 
-`TestTaskMetadataPatchReturnsRenameAndPin` previously produced an intermittent temporary-directory cleanup failure in upstream verification. It passed in the final ScopeWeaver server run; no unrelated lifecycle change was made to hide it.
+`TestTaskMetadataPatchReturnsRenameAndPin` previously produced an intermittent temporary-directory cleanup failure in upstream verification. It passed in the final ScanTool server run; no unrelated lifecycle change was made to hide it.
 
 The upstream mock preview has no notification metadata mock, so its Notifications page errors. The **real backend Notifications page and add-channel form pass** in both languages. No notification was sent during verification.
 
@@ -426,11 +426,11 @@ The v0.1.0 verification recorded **14 npm audit findings: 1 critical, 9 high and
 ### Historical scope and limits
 
 - The optional `TestLiveContextReview` requires private external-provider configuration and was not run. No paid model calls, external target scans, or real notification deliveries were performed.
-- GLM tests prove the local request/response contract, not account access or provider availability. Coding Plan is restricted to officially supported tools, and ScopeWeaver is not listed; see [provider setup](llm-providers.md).
+- GLM tests prove the local request/response contract, not account access or provider availability. Coding Plan is restricted to officially supported tools, and ScanTool is not listed; see [provider setup](llm-providers.md).
 - Docker image execution and Windows batch execution were not verified. Packaging fixtures do not claim a real Windows runtime test.
 - Setup reached the authenticated route, but one browser wait for the window load event timed out; initialization and the new password were then confirmed through the real API.
 - User-entered text, stored evidence, edited prompts, wire identifiers, legacy parsing markers, Unicode fixtures, and original upstream screenshots retain their original content. The English/Korean app does not translate arbitrary user data or third-party tool output.
-- Historical validation documents under `sidequestion/` describe upstream work, not new ScopeWeaver runs.
+- Historical validation documents under `sidequestion/` describe upstream work, not new ScanTool runs.
 
 Current remote checks are available in [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml).
 

@@ -1,4 +1,4 @@
-# ScopeWeaver's Norma fixes
+# ScanTool's Norma fixes
 
 This directory starts from upstream commit
 [`52f17dd52d95b087265e5d5b306fe85c1ea05599`](https://github.com/Autumn-27/Norma/commit/52f17dd52d95b087265e5d5b306fe85c1ea05599).
@@ -6,7 +6,7 @@ It contains exactly v0.4.3 (`320ae32989da97dd91469bb89164cbfe87d83d5d`)
 plus the upstream Apache-2.0 `LICENSE`: 211 files / 1,293,448 bytes before local
 changes. Original source, tests, module metadata and notices are retained.
 
-ScopeWeaver modified these upstream files on 2026-10-25:
+ScanTool modified these upstream files on 2026-10-25:
 
 - `harness/streaming.go`, `harness/tools.go`, `harness/rawinput_test.go`: capture
   each executor's originating tool context, pass it to the private tool caller,
@@ -48,7 +48,7 @@ go build ./...
 go vet ./...
 ```
 
-ScopeWeaver also forwards the profile's resolved context window when enabling
+ScanTool also forwards the profile's resolved context window when enabling
 Noa. The host's real-session tests cover 40K, 128K, 200K, 250K, 400K and 1M;
 output-token limits are separate. An absent window retains the existing 200K
 fallback. This is a host integration fix, not a claim that all models share a

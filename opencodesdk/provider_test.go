@@ -115,7 +115,7 @@ func TestBridgeErrorDiagnosticCatalogAndUnknownEvidence(t *testing.T) {
 	}
 }
 
-const capabilities = `{"protocol":"scopeweaver-opencode-sdk","version":1,"runtime":"native","sdk_version":"2.3.0","tool_execution":"capture-only","streaming":true}`
+const capabilities = `{"protocol":"scantool-opencode-sdk","version":1,"runtime":"native","sdk_version":"2.3.0","tool_execution":"capture-only","streaming":true}`
 const completeFixture = `{"message":{"role":"assistant","content":[{"type":"text","text":"Ready"},{"type":"tool_use","id":"host-call","name":"host_read","input":{"id":9223372036854775807}}]},"stop_reason":"tool_use","usage":{"input_tokens":11,"output_tokens":7,"cache_read_tokens":3,"cache_write_tokens":2}}`
 const streamFixture = `{"type":"message_start"}
 {"type":"text_delta","text":"Ready"}
@@ -425,5 +425,25 @@ func TestSupportedRuntimePairs(t *testing.T) {
 				t.Fatalf("capabilities error=%v want supported=%v", err, tc.ok)
 			}
 		})
+	}
+}
+
+// A bridge process started before the ScanTool rename still announces the old protocol id;
+// it must keep working against the renamed backend, while unknown ids stay rejected.
+func TestCapabilitiesAcceptPreRenameBridgeProtocol(t *testing.T) {
+	for _, tc := range []struct {
+		protocol string
+		ok       bool
+	}{
+		{"scantool-opencode-sdk", true},
+		{"scopeweaver-opencode-sdk", true},
+		{"somebody-elses-sdk", false},
+	} {
+		body := strings.Replace(capabilities, "scantool-opencode-sdk", tc.protocol, 1)
+		p := newFixture(t, func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, body) })
+		_, err := p.Capabilities(context.Background())
+		if (err == nil) != tc.ok {
+			t.Errorf("protocol %q: accepted=%v, want %v (err=%v)", tc.protocol, err == nil, tc.ok, err)
+		}
 	}
 }

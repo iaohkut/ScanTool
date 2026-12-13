@@ -1,8 +1,8 @@
 "use client";
 
 function legacyStorageKey(key: string): string | null {
-  if (key.startsWith("scopeweaver_") || key.startsWith("scopeweaver.")) {
-    return `artex${key.slice("scopeweaver".length)}`;
+  if (key.startsWith("scantool_") || key.startsWith("scantool.")) {
+    return `artex${key.slice("scantool".length)}`;
   }
   return null;
 }

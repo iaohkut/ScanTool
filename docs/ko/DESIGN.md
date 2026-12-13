@@ -1,10 +1,10 @@
-# ScopeWeaver 소개 페이지 — DESIGN.md
+# ScanTool 소개 페이지 — DESIGN.md
 
 [English](../../DESIGN.md) · 한국어 · [简体中文](../zh-Hans/DESIGN.md) · [繁體中文](../zh-Hant/DESIGN.md) · [日本語](../ja/DESIGN.md) · [Español](../es/DESIGN.md)
 
 <!-- impeccable:design-schema 1 -->
 
-ScopeWeaver의 정적 GitHub Pages 소개 페이지입니다. 영어가 기본이며
+ScanTool의 정적 GitHub Pages 소개 페이지입니다. 영어가 기본이며
 (`landing/index.html`), 한국어·간체 중국어·번체 중국어·일본어·스페인어를 동등하게 제공합니다
 (`landing/{ko,zh-Hans,zh-Hant,ja,es}/index.html`). 일반 HTML/CSS/JS를 사용하며
 프레임워크, CDN, 추적기, 백엔드가 없습니다. 프로젝트 기본 경로 `/scopeweaver/`와
@@ -12,7 +12,7 @@ ScopeWeaver의 정적 GitHub Pages 소개 페이지입니다. 영어가 기본�
 
 ## 모드
 
-설득. 이 화면은 제품의 진열창입니다. 개발자나 보안 연구자는 ScopeWeaver가 무엇인지,
+설득. 이 화면은 제품의 진열창입니다. 개발자나 보안 연구자는 ScanTool가 무엇인지,
 어떻게 실행되는지, 작업이 어떻게 흐르고 코딩 에이전트가 어떻게 제어하는지 이해해야 합니다.
 제품의 한계를 신뢰할 수 있어야 하며 릴리스나 설치 명령에 도달해야 합니다.
 
@@ -101,7 +101,7 @@ roving tabindex를 쓰며 가로 에이전트 탭은 Left/Right를 사용합니�
 모든 스크린샷에 가상 데모 데이터라는 캡션을 답니다. 소유자 워크플로 문단은
 비식별 조율 근거일 뿐이며 대상, 발견 사항, 메시지, 모델 사용량, 자격 증명을
 포함하지 않습니다. 주장의 근거는 README, 어댑터 README, PROVENANCE,
-VERIFICATION과 v0.1.0 변경 기록입니다. ScopeWeaver는 AGPL-3.0을 따르는
+VERIFICATION과 v0.1.0 변경 기록입니다. ScanTool는 AGPL-3.0을 따르는
 ARTEX 파생물이며 사용은 로컬로 격리한 연구로 제한됩니다.
 
 ## 수행한 검증(빌드 시점, 브라우저 외)

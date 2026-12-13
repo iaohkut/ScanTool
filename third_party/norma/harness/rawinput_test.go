@@ -1,4 +1,4 @@
-// Modified by ScopeWeaver on 2026-10-25: pass an explicit context to the private executor.
+// Modified by ScanTool on 2026-10-25: pass an explicit context to the private executor.
 package harness
 
 import (

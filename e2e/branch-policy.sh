@@ -13,9 +13,9 @@ check() {
 }
 
 check 0 dev feat/chat cskwork/scopeweaver
-check 0 dev fix/chat contributor/scopeweaver
+check 0 dev fix/chat contributor/scantool
 check 0 main dev cskwork/scopeweaver
-check 1 main dev contributor/scopeweaver
+check 1 main dev contributor/scantool
 check 1 main fix/chat cskwork/scopeweaver
 check 1 dev main cskwork/scopeweaver
 check 1 dev feat/ cskwork/scopeweaver

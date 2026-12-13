@@ -5,7 +5,7 @@
 
 
 
-ScopeWeaver は **Anthropic**、**OpenAI Chat Completions**、**OpenAI Responses**、ネイティブ **Ollama** と任意の **OpenCode SDK ブリッジ**に対応します。元の 4 形式は独自ベース URL、プロキシ、セッションヘッダー、再試行、レート、同時実行設定を保持し、クラウド、ゲートウェイ、セルフホスト OpenAI 互換サーバーの動作は変わりません。SDK は独立した認証情報と下記の制限を使い、API／OpenCode Go を置き換えません。
+ScanTool は **Anthropic**、**OpenAI Chat Completions**、**OpenAI Responses**、ネイティブ **Ollama** と任意の **OpenCode SDK ブリッジ**に対応します。元の 4 形式は独自ベース URL、プロキシ、セッションヘッダー、再試行、レート、同時実行設定を保持し、クラウド、ゲートウェイ、セルフホスト OpenAI 互換サーバーの動作は変わりません。SDK は独立した認証情報と下記の制限を使い、API／OpenCode Go を置き換えません。
 
 SDK テンプレートも要求を送信しません。モデル探索には明示的な**モデル読み込み**操作が必要です。
 
@@ -18,7 +18,7 @@ SDK テンプレートも要求を送信しません。モデル探索には明�
 
 API キー未入力のテンプレートのプレビューです。実際のプロバイダー接続ではありません。
 
-**LLM → 新規 → 設定テンプレート**を開きます。API 課金には **General API（推奨）**、**Coding Plan（参考）**は ScopeWeaver に対する Z.ai の許可を得た後にのみ選択してください。
+**LLM → 新規 → 設定テンプレート**を開きます。API 課金には **General API（推奨）**、**Coding Plan（参考）**は ScanTool に対する Z.ai の許可を得た後にのみ選択してください。
 
 | フィールド | General API | Coding Plan の参考設定 |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ API キー未入力のテンプレートのプレビューです。実際のプ�
 
 GLM-5.3 はテキストを受け付け、コンテキストは 1M トークンで、推論は有効のままにする必要があります。強度は `low`、`high`、`max` に対応します。このテンプレートは `low` を使い、同じ検出事項に到達する小規模タスクの[測定](#measured-effect-glm-proxy)では、トークン数は `max` の半分を大きく下回りました。難しいタスクでは上げてください。モデル欄は編集できるため、別モデルを選ぶ場合は推論とコンテキストも見直してください。[公式 GLM-5.3 ガイド](https://docs.z.ai/guides/llm/glm-5.3)を参照。
 
-**Coding Plan の対応境界:** Z.ai は Coding Plan を公式対応ツールに制限しています。ScopeWeaver は一覧に含まれず、エンドポイントのテンプレートは許可や対応を証明しません。使用前に Z.ai の許可を得てください。[ツール連携](https://docs.z.ai/devpack/tool/others)と[利用方針](https://docs.z.ai/devpack/usage-policy)を参照。ScopeWeaver は対応ツールを偽装したり、課金エンドポイントを自動で切り替えたりしません。
+**Coding Plan の対応境界:** Z.ai は Coding Plan を公式対応ツールに制限しています。ScanTool は一覧に含まれず、エンドポイントのテンプレートは許可や対応を証明しません。使用前に Z.ai の許可を得てください。[ツール連携](https://docs.z.ai/devpack/tool/others)と[利用方針](https://docs.z.ai/devpack/usage-policy)を参照。ScanTool は対応ツールを偽装したり、課金エンドポイントを自動で切り替えたりしません。
 
 プロファイル名と自分の API キーを入力します。どちらのテンプレートも、入力済みの名前、キー、プロキシ、セッションヘッダー、その他の無関係な設定を保持します。準備できたら保存し、新規プロファイルは別途有効化してください。既存の**接続をテスト**と**モデルを読み込む**は、クリック時にのみ実際のプロバイダーへ要求を送ります。この変更で実際のプロバイダーテストを行うわけではありません。
 
@@ -45,9 +45,9 @@ GLM-5.3 はテキストを受け付け、コンテキストは 1M トークン�
 
 ## OpenCode SDK ブリッジ
 
-`opencode-sdk` は独立した任意のプロファイル形式であり、OpenCode 内蔵 HTTP API ではありません。ScopeWeaver の Norma が対話、ツール、承認、スコープ、再試行、圧縮を管理します。ブリッジはモデルの 1 ステップとホストツール要求の収集のみを処理します。
+`opencode-sdk` は独立した任意のプロファイル形式であり、OpenCode 内蔵 HTTP API ではありません。ScanTool の Norma が対話、ツール、承認、スコープ、再試行、圧縮を管理します。ブリッジはモデルの 1 ステップとホストツール要求の収集のみを処理します。
 
-| `SCOPEWEAVER_OPENCODE_RUNTIME` | 固定ランタイム | 引数・履歴の境界 |
+| `SCANTOOL_OPENCODE_RUNTIME` | 固定ランタイム | 引数・履歴の境界 |
 | --- | --- | --- |
 | `native`（既定） | 公式 CLI／クライアント／SDK **2.3.0** | 応答とホスト履歴の生ツール引数 JSON を 64 ビット整数も含め保持。正本の生引数以外で危険な数値は拒否。 |
 | `legacy` | SDK／CLI **1.19.4** | 正しく安全に表現できる JSON、絶対値 **9,007,199,254,740,991** 以下の整数のみ。空白や同値 HTML／Unicode エスケープは正規化され、生のバイトは保持しません。危険な整数と不透明／署名付き思考履歴は拒否。生引数の忠実性が必要なら `native` を使用。 |
@@ -56,25 +56,25 @@ GLM-5.3 はテキストを受け付け、コンテキストは 1M トークン�
 
 旧版のカスタムプロバイダーは明示的な OpenAI 互換マッピングを使います。必要な POSIX プロセスツリー終了処理が未実装のため、**両ランタイムとも Windows 非対応**です。ローカルのランタイム検証範囲は **macOS arm64** です。CI は **Linux x64** で実際のランタイムを使うテストを実行します。他のプラットフォームを検証済みとはしません。未テストの SDK バージョンには別途検証が必要です。
 
-[アダプターの起動手順](../../adapters/opencode-sdk/README.ja.md)に従い **Bun 1.3.14** を使います。ブリッジは独自設定を持ち、保存済み OpenCode／クラウド認証情報を取り込みません。空白以外の文字 **32 文字以上**の独立した `SCOPEWEAVER_OPENCODE_TOKEN` を設定し、**LLM → 新規 → 設定テンプレート → OpenCode SDK ブリッジ**に入力します。OpenCode Go／Console API キーを貼り付けないでください。
+[アダプターの起動手順](../../adapters/opencode-sdk/README.ja.md)に従い **Bun 1.3.14** を使います。ブリッジは独自設定を持ち、保存済み OpenCode／クラウド認証情報を取り込みません。空白以外の文字 **32 文字以上**の独立した `SCANTOOL_OPENCODE_TOKEN` を設定し、**LLM → 新規 → 設定テンプレート → OpenCode SDK ブリッジ**に入力します。OpenCode Go／Console API キーを貼り付けないでください。
 
 ```sh
 cd adapters/opencode-sdk
 bun install --frozen-lockfile --ignore-scripts
-export SCOPEWEAVER_OPENCODE_TOKEN="$(openssl rand -hex 32)"
+export SCANTOOL_OPENCODE_TOKEN="$(openssl rand -hex 32)"
 bun run start
 ```
 
-トークンをプロファイルの**ブリッジトークン**欄用に保持します。既定は `native`、起動前の `SCOPEWEAVER_OPENCODE_RUNTIME=legacy` で旧版を選択します。待受は `127.0.0.1:4097`。明示的プロバイダーには `SCOPEWEAVER_OPENCODE_PROVIDER_CONFIG` の専用 JSON を使います。ユーザーの認証ファイルではなく、アダプター記載の形式を使用してください。オプションのプラットフォーム依存を省略しません。
+トークンをプロファイルの**ブリッジトークン**欄用に保持します。既定は `native`、起動前の `SCANTOOL_OPENCODE_RUNTIME=legacy` で旧版を選択します。待受は `127.0.0.1:4097`。明示的プロバイダーには `SCANTOOL_OPENCODE_PROVIDER_CONFIG` の専用 JSON を使います。ユーザーの認証ファイルではなく、アダプター記載の形式を使用してください。オプションのプラットフォーム依存を省略しません。
 
-`SCOPEWEAVER_OPENCODE_TIMEOUT_MS` は **0–86,400,000 ミリ秒**、既定 **0** はホストによるキャンセルに委ねます。要求本文は **16 MiB** が上限で、超過は明示的に失敗します。他の出力・終了処理制限はアダプターガイドを参照してください。
+`SCANTOOL_OPENCODE_TIMEOUT_MS` は **0–86,400,000 ミリ秒**、既定 **0** はホストによるキャンセルに委ねます。要求本文は **16 MiB** が上限で、超過は明示的に失敗します。他の出力・終了処理制限はアダプターガイドを参照してください。
 
 | 項目 | 値 |
 | --- | --- |
 | 形式 | `opencode-sdk` |
 | ブリッジ URL | `http://127.0.0.1:4097` |
 | モデル | **モデル読み込み**で選択、または正確な `providerID/modelID` |
-| ブリッジトークン | ブリッジの `SCOPEWEAVER_OPENCODE_TOKEN`。クラウド API キーではありません |
+| ブリッジトークン | ブリッジの `SCANTOOL_OPENCODE_TOKEN`。クラウド API キーではありません |
 | ストリーミング | 有効。選択した固定ランタイムを使用 |
 | 思考／推論強度 | テンプレートでは省略。モデル対応値のみ指定 |
 | 出力上限 | `0` は従来のホスト経路の既定値。モデルの宣言する小さい上限で制限 |
@@ -86,7 +86,7 @@ bun run start
 
 編集中に空トークンで保存値を保持できるのは同じ SDK URL のみです。URL 変更で入力トークンを消し、宛先・形式変更後の空欄では保存認証情報を流用しません。`localhost`、`127.0.0.1`、`::1` は別スコープです。モデル ID／出力上限は現在のメタデータを使います。推論設定はモデル・プロバイダー次第で、未対応なら明示的に失敗します。
 
-**ネットワークとアカウント：** ブリッジと ScopeWeaver は同じネットワーク名前空間で動かします。コンテナー内 localhost はコンテナー自身です。下流はクラウドの場合があるため、**ローカル専用 LLM** モードは SDK を拒否します。ブリッジプロキシは非対応で、下流接続はブリッジ側で設定します。無料モデル ID は購読資格、継続提供、無制限利用を保証しません。規約と現在の制限を確認してください。ブリッジは有料代替やアカウント取り込みを行いません。ホストの設定済みフェイルオーバーは別管理です。既存 API／OpenCode Go プロファイルは独立しています。
+**ネットワークとアカウント：** ブリッジと ScanTool は同じネットワーク名前空間で動かします。コンテナー内 localhost はコンテナー自身です。下流はクラウドの場合があるため、**ローカル専用 LLM** モードは SDK を拒否します。ブリッジプロキシは非対応で、下流接続はブリッジ側で設定します。無料モデル ID は購読資格、継続提供、無制限利用を保証しません。規約と現在の制限を確認してください。ブリッジは有料代替やアカウント取り込みを行いません。ホストの設定済みフェイルオーバーは別管理です。既存 API／OpenCode Go プロファイルは独立しています。
 
 **ダウングレード準備：** DB のプロファイル形式 `CHECK` 制約に `opencode-sdk` を追加します。SDK プロファイルが残ると旧バイナリは起動できません。DB をバックアップし、現バージョンで旧対応形式に変換するか SDK プロファイルを削除してから戻します。過去の検証は使い捨て DB のみで、稼働 DB は移行していません。
 
@@ -105,19 +105,19 @@ bun run start
 | 出力上限 | `16384`、`max_tokens` として送信 |
 | セッションヘッダー | `x-opencode-session`（ゲートウェイで必須。テンプレートで設定）|
 
-このゲートウェイは OpenAI 互換です。opencode 1.18.5 のプロバイダー定義（`opencode-go`）は、`https://opencode.ai/zen/go/v1` で `@ai-sdk/openai-compatible` と環境変数 `OPENCODE_API_KEY` を使います（2026-10-20 確認）。GLM 系の強度は `low`、`high`、`max` に対応し、このテンプレートはオペレーターの要求で意図的に `max` を設定するため、推論トークンは最も多くなります。**モデルを読み込む**はゲートウェイの一覧を取得し、モデル欄は `qwen3.7-plus` など他の ID に編集できます。全リクエストで `x-opencode-session` が必須です（ない場合は `400 MissingSessionID`）。テンプレートはこの名前を**セッションヘッダー**に設定し、ScopeWeaver は独自のセッション ID を値として送信します。
+このゲートウェイは OpenAI 互換です。opencode 1.18.5 のプロバイダー定義（`opencode-go`）は、`https://opencode.ai/zen/go/v1` で `@ai-sdk/openai-compatible` と環境変数 `OPENCODE_API_KEY` を使います（2026-10-20 確認）。GLM 系の強度は `low`、`high`、`max` に対応し、このテンプレートはオペレーターの要求で意図的に `max` を設定するため、推論トークンは最も多くなります。**モデルを読み込む**はゲートウェイの一覧を取得し、モデル欄は `qwen3.7-plus` など他の ID に編集できます。全リクエストで `x-opencode-session` が必須です（ない場合は `400 MissingSessionID`）。テンプレートはこの名前を**セッションヘッダー**に設定し、ScanTool は独自のセッション ID を値として送信します。
 
-**認証情報と規約:** キーは opencode のサブスクリプションに属し、opencode が独自の認証ファイルに保存します。ScopeWeaver はそのファイルを読みません。キーをプロファイルに貼り付けるか `OPENCODE_API_KEY` を設定してください。キーは opencode のサブスクリプション規約に従います。別のツールからの使用が許されることを保存前に確認してください。Z.ai Coding Plan と同様、テンプレートは許可を証明しません。
+**認証情報と規約:** キーは opencode のサブスクリプションに属し、opencode が独自の認証ファイルに保存します。ScanTool はそのファイルを読みません。キーをプロファイルに貼り付けるか `OPENCODE_API_KEY` を設定してください。キーは opencode のサブスクリプション規約に従います。別のツールからの使用が許されることを保存前に確認してください。Z.ai Coding Plan と同様、テンプレートは許可を証明しません。
 
 環境変数による設定:
 
 ```bash
-SCOPEWEAVER_LLM_PROVIDER=opencode-go
-SCOPEWEAVER_LLM_MODEL=glm-5.3-flash
-# Key: OPENCODE_API_KEY is used when no generic key is set; SCOPEWEAVER_LLM_API_KEY overrides.
+SCANTOOL_LLM_PROVIDER=opencode-go
+SCANTOOL_LLM_MODEL=glm-5.3-flash
+# Key: OPENCODE_API_KEY is used when no generic key is set; SCANTOOL_LLM_API_KEY overrides.
 ```
 
-`SCOPEWEAVER_LLM_PROVIDER=opencode-go` は OpenAI Chat Completions の通信形式に対応し、ベース URL とモデルが未設定なら上記表の既定値を使います。
+`SCANTOOL_LLM_PROVIDER=opencode-go` は OpenAI Chat Completions の通信形式に対応し、ベース URL とモデルが未設定なら上記表の既定値を使います。
 
 <a id="cheaper-inference-openai-compatible-gateway"></a>
 ## Cheaper Inference（OpenAI 互換ゲートウェイ）
@@ -253,7 +253,7 @@ GLM-5.3 は常に思考するため、この実行は思考無効化の効果を
 - **DeepSeek のウェブ検索:** 検索ごとに有効プロファイルのキーで別の DeepSeek 呼び出しを行います（出力上限 1024、1 呼び出し最大 3 検索）。エージェントの検索と設定画面の検索テストは、`llm_usage` に `web_search` 区分と有効プロファイルの名前・モデルで記録し、LLM の記録には含めません。DeepSeek は検索応答の使用量形式を文書化していないため、Anthropic 形式の使用量を読みます。**使用量フレームのない応答は 0 トークンで記録します。呼び出し回数は分かりますがトークン数は不明です。** 請求分は DeepSeek コンソールで確認してください。
 - 承認判定（既定で無効）: 一致するルールのないツール操作ごとに 1 呼び出し。補足の質問は要求時のみで、回答前に最大 12 回の要約を行います。
 - **接続をテスト**は、記録されない実際の呼び出しを行います（出力上限 8192）。
-- 集計の誤りを修正: Anthropic 形式のストリーム（Claude と互換エンドポイント）が `llm_usage` の出力を過大計上していました。累積出力 10、20 のテストストリームを、20 でなく 30 と記録していました。過大だったのは ScopeWeaver の数値だけで、プロバイダーの課金ではありません。
+- 集計の誤りを修正: Anthropic 形式のストリーム（Claude と互換エンドポイント）が `llm_usage` の出力を過大計上していました。累積出力 10、20 のテストストリームを、20 でなく 30 と記録していました。過大だったのは ScanTool の数値だけで、プロバイダーの課金ではありません。
 - 修正: 内部のセッション・会話記録の合計も、同じ 10→20 のストリームを 30 と過大計上していましたが、現在は 20 です。これは `llm_usage` とは別で、過大計上による影響は圧縮を早めることだけでした。
 - 修正: OpenAI Responses の補足の質問は、停止イベントがないため中断と報告されていました。現在は `response.completed` で正常に終了し、`response.incomplete` は引き続き中断とします。
 
@@ -292,9 +292,9 @@ ORDER BY SUM(input_tokens) + SUM(output_tokens) DESC;
 <a id="native-ollama-local-inference"></a>
 ## ネイティブ Ollama（ローカル推論）
 
-ScopeWeaver は Ollama のネイティブ `/api/chat` を使います。OpenAI 互換エンドポイントではコンテキストサイズを設定できないため（[Ollama の OpenAI 互換性](https://docs.ollama.com/api/openai-compatibility)）、`/v1` に向けたプロファイルでは `num_ctx` を保証できません。ネイティブ形式は毎回送信します。ベース URL の末尾の `/v1`、`/api`、`/api/chat` はサーバーのルートに正規化します。
+ScanTool は Ollama のネイティブ `/api/chat` を使います。OpenAI 互換エンドポイントではコンテキストサイズを設定できないため（[Ollama の OpenAI 互換性](https://docs.ollama.com/api/openai-compatibility)）、`/v1` に向けたプロファイルでは `num_ctx` を保証できません。ネイティブ形式は毎回送信します。ベース URL の末尾の `/v1`、`/api`、`/api/chat` はサーバーのルートに正規化します。
 
-Ollama の既定コンテキストは資料で異なり、[FAQ](https://docs.ollama.com/faq) は 4,096、[コンテキスト長](https://docs.ollama.com/context-length)は VRAM ベース（24 GiB 未満は約 4K、24～48 GiB は 32K、それ以上は 256K）としています。そのため、ScopeWeaver はサーバーの既定値に依存しません。
+Ollama の既定コンテキストは資料で異なり、[FAQ](https://docs.ollama.com/faq) は 4,096、[コンテキスト長](https://docs.ollama.com/context-length)は VRAM ベース（24 GiB 未満は約 4K、24～48 GiB は 32K、それ以上は 256K）としています。そのため、ScanTool はサーバーの既定値に依存しません。
 
 <a id="templates"></a>
 ### テンプレート
@@ -317,7 +317,7 @@ Ollama テンプレートの選択は、選択した接続先の `/api/tags` と
 
 **API キーの動作:** Ollama テンプレートと形式への切り替えは、検出前に未保存のキーを消去します。名前、プロキシ、セッションヘッダー、その他の入力設定は保持しますが、クラウドの認証情報がローカルへ送られないよう、**未保存の API キーは消去**します。GLM テンプレートは引き続き入力済みキーを保持します。ローカル Ollama は空欄、前段のリバースプロキシで必要な場合のみトークンを入力してください（`Authorization: Bearer` で送信）。キーなしでもテスト、保存、有効化、フェイルオーバーが可能で、カードはキー不足の警告でなく**キー不要**と表示します。保存済みネイティブ Ollama の編集で空欄なら保存済みトークンを保持し、クラウドから Ollama への切り替えで空欄なら以前のクラウドキーを削除します。
 
-**他の形式のキー:** Anthropic と OpenAI 形式は、ベース URL が明示的にローカル（名前解決先がループバックかプライベートアドレスのみ）でない限りキーが必要です。そのため vLLM や LM Studio などのキー不要なローカル互換サーバーでは空欄を使えます。ScopeWeaver は非機密の内部プレースホルダーを送信し、SDK が環境の `OPENAI_API_KEY`・`ANTHROPIC_API_KEY` を継承しないようにします。ローカル以外でキーがなければ拒否します（*llm: API key required for non-local compatible endpoint*）。
+**他の形式のキー:** Anthropic と OpenAI 形式は、ベース URL が明示的にローカル（名前解決先がループバックかプライベートアドレスのみ）でない限りキーが必要です。そのため vLLM や LM Studio などのキー不要なローカル互換サーバーでは空欄を使えます。ScanTool は非機密の内部プレースホルダーを送信し、SDK が環境の `OPENAI_API_KEY`・`ANTHROPIC_API_KEY` を継承しないようにします。ローカル以外でキーがなければ拒否します（*llm: API key required for non-local compatible endpoint*）。
 
 <a id="context-output-and-residency-controls"></a>
 ### コンテキスト、出力、常駐の制御
@@ -351,14 +351,14 @@ Ollama テンプレートの選択は、選択した接続先の `/api/tags` と
 <a id="load-models-and-test-connection"></a>
 ### モデルの読み込みと接続テスト
 
-**モデルを読み込む**は `/api/tags` と `/api/show` を読み、パラメーター数、量子化、`tools` / `thinking` / `vision` のバッジを表示します。`tools` のないメタデータには「このモデルはネイティブのツール呼び出し対応を宣言していません。ScopeWeaver のエージェントは、資産グラフと探索グラフの更新にツール呼び出しが必要です」と警告します。メタデータの取得失敗は、非対応でなく不明と表示します。
+**モデルを読み込む**は `/api/tags` と `/api/show` を読み、パラメーター数、量子化、`tools` / `thinking` / `vision` のバッジを表示します。`tools` のないメタデータには「このモデルはネイティブのツール呼び出し対応を宣言していません。ScanTool のエージェントは、資産グラフと探索グラフの更新にツール呼び出しが必要です」と警告します。メタデータの取得失敗は、非対応でなく不明と表示します。
 
-**接続をテスト**は `/api/show` を確認し、プロファイルの `num_ctx`、`keep_alive`、`num_predict` で 1 ターンのツール呼び出しスモークテストを行い、`/api/ps` を読みます。要求以上のコンテキスト割り当て、ツール呼び出しの返却、コールドロードのミリ秒、毎秒の生成トークン数を表示します。モデルがなければ、`ollama pull qwen2.5-coder:32b` など、サーバーで実行する正確なコマンドを示します。ScopeWeaver はモデルを取得せず、Modelfile も作成しません。
+**接続をテスト**は `/api/show` を確認し、プロファイルの `num_ctx`、`keep_alive`、`num_predict` で 1 ターンのツール呼び出しスモークテストを行い、`/api/ps` を読みます。要求以上のコンテキスト割り当て、ツール呼び出しの返却、コールドロードのミリ秒、毎秒の生成トークン数を表示します。モデルがなければ、`ollama pull qwen2.5-coder:32b` など、サーバーで実行する正確なコマンドを示します。ScanTool はモデルを取得せず、Modelfile も作成しません。
 
 <a id="host-and-container-routing"></a>
 ### ホストとコンテナーの経路
 
-| ScopeWeaver の実行場所 | Ollama の実行場所 | ベース URL |
+| ScanTool の実行場所 | Ollama の実行場所 | ベース URL |
 | --- | --- | --- |
 | ホスト | 同じホスト | `http://127.0.0.1:11434` |
 | Docker Compose 内 | ホスト | `http://host.docker.internal:11434` |
@@ -371,32 +371,32 @@ Ollama テンプレートの選択は、選択した接続先の `/api/tags` と
 <a id="network-policy-local_llm_only"></a>
 ### ネットワーク方針（`local_llm_only`）
 
-既定では無効でクラウドも利用可能です。**システム設定 → LLM のローカル限定ネットワーク**または `SCOPEWEAVER_LOCAL_LLM_ONLY=true` で有効にすると:
+既定では無効でクラウドも利用可能です。**システム設定 → LLM のローカル限定ネットワーク**または `SCANTOOL_LOCAL_LLM_ONLY=true` で有効にすると:
 
 - LLM の HTTP（推論、モデル一覧、接続テスト、ウォームアップ、承認判定）は、**ループバックと明示的に信頼した CIDR**（`local_llm_allowed_cidrs`）のみを許可します。プライベート IPv4、IPv6 ULA、LAN、Docker のアドレスを暗黙には信頼しません。管理する推論サーバーだけを、できれば IPv4 は `/32`、IPv6 は `/128` で追加してください。
 - リンクローカル、マルチキャスト、未指定のアドレスは、信頼する CIDR 内でも常に拒否します。接続を開くたびに DNS の全解決アドレスを確認し、すべてが許可される必要があります。リダイレクトと LLM プロファイルのプロキシはすべて拒否します。
 - **すべてのバックエンドのエージェント検索、検索接続の検査、更新の確認・ダウンロードをブロックします。** 更新画面は、この意図した方針をネットワーク障害と区別して示します。ローカルのバージョン、更新進捗、ロールバックは維持し、迂回のためにキャッシュしたリモートリリース情報を返しません。
 - 実行時の変更は、既存セッションも含め再起動なしで適用します。有効化前に許可したダウンロードも、次の保護された通信操作・本文読み取りで停止し、一部の準備ファイルを削除します。送信済みの通信は取り消せません。
-- `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS`（または保持された `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`）も適用します。保存済み一覧にはコピーせず、UI では編集できません。環境の `true` は UI で無効にできない最低条件です。
+- `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS`（または保持された `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`）も適用します。保存済み一覧にはコピーせず、UI では編集できません。環境の `true` は UI で無効にできない最低条件です。
 - 対象への通信、対象用ツール、全体のプロキシは接続を維持します。これはアプリケーションの方針であり、暗号学的な保証やホスト全体のオフライン保証ではありません。
 
-**既存の厳密な LAN/Docker プロファイルの移行:** 同じマシンの `http://127.0.0.1:11434` に CIDR は不要です。LAN の `http://192.168.1.20:11434` は `192.168.1.20/32`、IPv6 の `fd00::20` は `fd00::20/128` が必要です。Docker は、ホストとコンテナーで結果が異なる場合があるため、**ScopeWeaver のコンテナー内から**名前解決してください:
+**既存の厳密な LAN/Docker プロファイルの移行:** 同じマシンの `http://127.0.0.1:11434` に CIDR は不要です。LAN の `http://192.168.1.20:11434` は `192.168.1.20/32`、IPv6 の `fd00::20` は `fd00::20/128` が必要です。Docker は、ホストとコンテナーで結果が異なる場合があるため、**ScanTool のコンテナー内から**名前解決してください:
 
 ```bash
 # Existing Compose service; read its actual name resolution and network addresses.
-docker compose exec scopeweaver getent ahosts host.docker.internal
-docker compose exec scopeweaver getent ahosts ollama
+docker compose exec scantool getent ahosts host.docker.internal
+docker compose exec scantool getent ahosts ollama
 docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{.GlobalIPv6Address}}{{end}}' "$(docker compose ps -q ollama)"
 ```
 
-`getent` がなければ、`docker compose exec scopeweaver cat /etc/hosts` でホストゲートウェイの既存割り当てを、`docker inspect` で Ollama コンテナーのアドレスを確認します。例のコピーや Docker サブネット全体でなく、ScopeWeaver が実際に到達する推論 IP を使ってください。**追加で信頼する CIDR**または環境の許可リスト（例: `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`）に追加します。`host.docker.internal` や `ollama` という名前自体は暗黙の信頼を与えません。再作成やアドレス変更後に再確認し、**モデルを読み込む**・**接続をテスト**の再試行前に限定した許可リストを更新してください。
+`getent` がなければ、`docker compose exec scantool cat /etc/hosts` でホストゲートウェイの既存割り当てを、`docker inspect` で Ollama コンテナーのアドレスを確認します。例のコピーや Docker サブネット全体でなく、ScanTool が実際に到達する推論 IP を使ってください。**追加で信頼する CIDR**または環境の許可リスト（例: `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`）に追加します。`host.docker.internal` や `ollama` という名前自体は暗黙の信頼を与えません。再作成やアドレス変更後に再確認し、**モデルを読み込む**・**接続をテスト**の再試行前に限定した許可リストを更新してください。
 
-ScopeWeaver は、Ollama サーバーのその先の動作は確認できません。**Ollama はクラウドモデルへ要求を転送できます**。同梱 Compose は `OLLAMA_NO_CLOUD=1` を設定しますが、ホストやリモートでは別途無効にする必要があります（[FAQ](https://docs.ollama.com/faq) に従い、`OLLAMA_NO_CLOUD=1` または `~/.ollama/server.json` の `disable_ollama_cloud`）。
+ScanTool は、Ollama サーバーのその先の動作は確認できません。**Ollama はクラウドモデルへ要求を転送できます**。同梱 Compose は `OLLAMA_NO_CLOUD=1` を設定しますが、ホストやリモートでは別途無効にする必要があります（[FAQ](https://docs.ollama.com/faq) に従い、`OLLAMA_NO_CLOUD=1` または `~/.ollama/server.json` の `disable_ollama_cloud`）。
 
 <a id="environment-and-configuration"></a>
 ### 環境変数と設定
 
-`SCOPEWEAVER_LLM_*` は `ARTEX_LLM_*` より優先し、明示的に空でも旧変数を上書きします。両者は `config.json` の `llm`（パスは `SCOPEWEAVER_CONFIG` または `ARTEX_CONFIG`）より優先します。
+`SCANTOOL_LLM_*` は `ARTEX_LLM_*` より優先し、明示的に空でも旧変数を上書きします。両者は `config.json` の `llm`（パスは `SCANTOOL_CONFIG` または `ARTEX_CONFIG`）より優先します。
 
 | 接尾辞 | 意味 |
 | --- | --- |
@@ -406,24 +406,24 @@ ScopeWeaver は、Ollama サーバーのその先の動作は確認できませ�
 | `CONTEXT_WINDOW_K`, `MAX_TOKENS`, `KEEP_ALIVE`, `MAX_CONCURRENT` | 上記の制御項目 |
 | `THINKING_TYPE`, `REASONING_EFFORT`, `STREAM` | 既存の推論・ストリーミング設定 |
 
-方針の変数: `SCOPEWEAVER_LOCAL_LLM_ONLY` / `ARTEX_LOCAL_LLM_ONLY`、カンマ区切りの `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS` / `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`。
+方針の変数: `SCANTOOL_LOCAL_LLM_ONLY` / `ARTEX_LOCAL_LLM_ONLY`、カンマ区切りの `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS` / `ARTEX_LOCAL_LLM_ALLOWED_CIDRS`。
 
-起動時、共通キーが未設定なら、Anthropic/OpenAI は `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` を認証付きローカルゲートウェイも含め使用します。`opencode-go` は `OPENAI_API_KEY` ではなく `OPENCODE_API_KEY` のみを使い、`OPENCODE_API_KEY` だけがあればプロバイダーを推定します。これらのキーがある環境で意図的にキー不要のローカルプロファイルを起動するには、`SCOPEWEAVER_LLM_API_KEY=`（または `ARTEX_LLM_API_KEY=`）を明示します。ファイルの認証情報を上書きし、各社キーへのフォールバックを抑止します。ネイティブ Ollama は `OLLAMA_API_KEY` のみに戻り、Anthropic、OpenAI、OpenCode のキーは使いません。
+起動時、共通キーが未設定なら、Anthropic/OpenAI は `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` を認証付きローカルゲートウェイも含め使用します。`opencode-go` は `OPENAI_API_KEY` ではなく `OPENCODE_API_KEY` のみを使い、`OPENCODE_API_KEY` だけがあればプロバイダーを推定します。これらのキーがある環境で意図的にキー不要のローカルプロファイルを起動するには、`SCANTOOL_LLM_API_KEY=`（または `ARTEX_LLM_API_KEY=`）を明示します。ファイルの認証情報を上書きし、各社キーへのフォールバックを抑止します。ネイティブ Ollama は `OLLAMA_API_KEY` のみに戻り、Anthropic、OpenAI、OpenCode のキーは使いません。
 
 UI の新規プロファイルを空のキーで保存しても、環境の認証情報は取り込みません。空のキーでの**接続をテスト**は、既存プロファイル ID があれば保存済みキーを再利用できます。ID がなければ、ローカル Anthropic/OpenAI のテストは、新しい下書きも含め、形式・正規化したベース URL・プロキシが有効サービスとすべて一致する場合のみ有効キーを再利用します。別のローカル接続先、形式、プロキシでは継承しません。ネイティブ Ollama は有効なクラウドキーを決して継承しません。既存のローカル以外のテストは、有効キーへのフォールバックを保持します。
 
 ```bash
-# .env for ScopeWeaver in Docker with Ollama on the host
+# .env for ScanTool in Docker with Ollama on the host
 # Replace your-installed-tool-model with a tool-capable tag shown by Load models.
-SCOPEWEAVER_LLM_PROVIDER=ollama
-SCOPEWEAVER_LLM_BASE_URL=http://host.docker.internal:11434
-SCOPEWEAVER_LLM_MODEL=your-installed-tool-model
-SCOPEWEAVER_LLM_CONTEXT_WINDOW_K=32
-SCOPEWEAVER_LLM_MAX_CONCURRENT=1
-SCOPEWEAVER_LLM_KEEP_ALIVE=30m
-SCOPEWEAVER_LLM_MAX_TOKENS=4096
-SCOPEWEAVER_LOCAL_LLM_ONLY=false   # add the actual host /32 or /128 before enabling strict mode
-# SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # replace with the resolved inference IP
+SCANTOOL_LLM_PROVIDER=ollama
+SCANTOOL_LLM_BASE_URL=http://host.docker.internal:11434
+SCANTOOL_LLM_MODEL=your-installed-tool-model
+SCANTOOL_LLM_CONTEXT_WINDOW_K=32
+SCANTOOL_LLM_MAX_CONCURRENT=1
+SCANTOOL_LLM_KEEP_ALIVE=30m
+SCANTOOL_LLM_MAX_TOKENS=4096
+SCANTOOL_LOCAL_LLM_ONLY=false   # add the actual host /32 or /128 before enabling strict mode
+# SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # replace with the resolved inference IP
 ```
 
 ```json
@@ -460,7 +460,7 @@ GPU VRAM または Apple の統合メモリーに対する、おおよその開�
 <a id="model-candidates"></a>
 ### モデル候補
 
-[Ollama ライブラリー](https://ollama.com/library)で `tools` を宣言するモデルのみを掲載しています（2026-10-15 確認）。ダウンロードサイズは既定の量子化です。**メモリーの指針は推定**で、重みと、コンテキスト・並列要求で増える KV キャッシュを含みます。ScopeWeaver はモデル・ハードウェアのベンチマークを行っておらず、ツール呼び出しの品質はモデルに依存します。
+[Ollama ライブラリー](https://ollama.com/library)で `tools` を宣言するモデルのみを掲載しています（2026-10-15 確認）。ダウンロードサイズは既定の量子化です。**メモリーの指針は推定**で、重みと、コンテキスト・並列要求で増える KV キャッシュを含みます。ScanTool はモデル・ハードウェアのベンチマークを行っておらず、ツール呼び出しの品質はモデルに依存します。
 
 | モデル | ダウンロード | 注記 |
 | --- | --- | --- |

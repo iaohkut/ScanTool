@@ -18,14 +18,14 @@
 - [OpenCode 会话压缩](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/compaction.ts)：估算完整请求、预留输出／缓冲空间、结合近期内容与滚动摘要，摘要请求不含工具。该实作默认近期上下文 8000 token、摘要输出 4096 token。
 - [OpenCode 溢位回滚](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/runner/llm.ts)：仅在助理开始输出前尝试回滚，回滚呼叫不再次进入同一路径。
 
-ARTEX 借用独立输出预算、近期内容加滚动摘要及有界回滚，保留 norma v0.3.6 结构化消息与工具配对，而非 Grok 文字摘录。不将 OpenCode 式主要会话压缩事件写入 ARTEX 主要对话记录。ScopeWeaver 保留此设计；引用版本描述历史实作。
+ARTEX 借用独立输出预算、近期内容加滚动摘要及有界回滚，保留 norma v0.3.6 结构化消息与工具配对，而非 Grok 文字摘录。不将 OpenCode 式主要会话压缩事件写入 ARTEX 主要对话记录。ScanTool 保留此设计；引用版本描述历史实作。
 
 <a id="request-budget-and-execution"></a>
 
 ## 请求预算与运行
 
 - 消息使用 norma 内容区块 UTF-8 字节估算，加 4/3 裕度，再加系统指示、工具结构与消息封装开销。这是估算，不是精确模型 token 数。
-- 侧问输出默认最多 8192 token，绝不超过主配置输出上限。`SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS` 接受 256 至 32768 的服务器端上限，不变更默认模型或主任务参数。
+- 侧问输出默认最多 8192 token，绝不超过主配置输出上限。`SCANTOOL_BTW_MAX_OUTPUT_TOKENS` 接受 256 至 32768 的服务器端上限，不变更默认模型或主任务参数。
 - 输入预算为上下文视窗减输出上限及安全裕度。未知视窗采平台默认 200K。安全裕度为视窗 5%，限制在 128–8192 token。
 - 成功交换依递增序位加载，每批最多 20 次。最多保留 20 次原始交换，且不超过输入预算四分之一或 16K token。
 - 超额交换更新滚动摘要，保留历史来源与上下文时间。旧助理回答不是新的工具证据；冲突时以最新主要快照优先。
@@ -48,7 +48,7 @@ POST 先接受并返回请求，再于背景准备／压缩；期间不持有准
 
 ## 历史验证记录
 
-以下为 2026-09-11 修正所记录的上游结果，并非新的 ScopeWeaver 结果。
+以下为 2026-09-11 修正所记录的上游结果，并非新的 ScanTool 结果。
 
 - 19／20／21／50 次交换重放、保留超过 20 次交换前的结论、重启后摘要缓存重用：自动检查通过。
 - 极长中文回答／代码上下文、分块预算、工具配对、快照不变及新快照缓存失效：自动检查通过。
@@ -66,11 +66,11 @@ POST 先接受并返回请求，再于背景准备／压缩；期间不持有准
 
 ```sh
 go test -race ./sidequestion ./db ./server -run 'TestSide|TestCheckpoint|TestSnapshot|TestBuildRequest|TestService|TestMainSide|TestTaskArchive' -count=1
-go build ./cmd/scopeweaver
+go build ./cmd/scantool
 npx tsc --noEmit
 npm run build -- --webpack
 ```
 
 
 
-历史前端正式构建使用独立副本，避免覆写运行中预览的 `.next`。候选可执行文件为 `/private/tmp/artex-btw-budget-candidate`，复制至 `/private/tmp/artex-btw-preview/artex` 并启动；旧档在该处备份为 `artex.before-context-budget`。这些路径描述当时运行，并非随 ScopeWeaver 发行的文件。
+历史前端正式构建使用独立副本，避免覆写运行中预览的 `.next`。候选可执行文件为 `/private/tmp/artex-btw-budget-candidate`，复制至 `/private/tmp/artex-btw-preview/artex` 并启动；旧档在该处备份为 `artex.before-context-budget`。这些路径描述当时运行，并非随 ScanTool 发行的文件。

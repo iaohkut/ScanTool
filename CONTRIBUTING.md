@@ -1,4 +1,4 @@
-# Contributing to ScopeWeaver
+# Contributing to ScanTool
 
 English · [한국어](CONTRIBUTING.ko.md) · [简体中文](CONTRIBUTING.zh-Hans.md) · [繁體中文](CONTRIBUTING.zh-Hant.md) · [日本語](CONTRIBUTING.ja.md) · [Español](CONTRIBUTING.es.md)
 
@@ -21,7 +21,7 @@ and tests.
 - **Tests for changed behavior.** Add or update tests that would fail without your change. Do not
   disable, skip, or loosen existing checks to make them pass.
 - **Disposable databases only.** Tests that write to PostgreSQL must use a fresh database named
-  `scopeweaver_test_*` (or `scopeweaver_adapter_*` for the agent adapter E2E test).
+  `scantool_test_*` (or `scantool_adapter_*` for the agent adapter E2E test).
 - **Credit upstream work.** For ARTEX backports, add `Upstream-commit: mhtsec/ARTEX@<sha>` and a
   `Co-authored-by:` trailer for the original author, and update `docs/PROVENANCE.md` and
   `docs/ko/PROVENANCE.md`.
@@ -47,29 +47,29 @@ These match the CI jobs in [.github/workflows/ci.yml](.github/workflows/ci.yml):
 (cd third_party/norma && go test ./... -count=1)
 
 # backend database-backed suites (db, server, agent): against a throwaway database
-# that is created and dropped for you. They require SCOPEWEAVER_TEST_DSN and skip (never
+# that is created and dropped for you. They require SCANTOOL_TEST_DSN and skip (never
 # fall back to the live DSN) without it — see docs/VERIFICATION.md.
 make test-db
 
-# backend: every Go package (set SCOPEWEAVER_TEST_DSN to a disposable scopeweaver_test_* database)
-SCOPEWEAVER_TEST_DSN=postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable go test ./... -count=1
+# backend: every Go package (set SCANTOOL_TEST_DSN to a disposable scantool_test_* database)
+SCANTOOL_TEST_DSN=postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable go test ./... -count=1
 
 # frontend
 cd web && npm ci && npm test && npm run build:static
 
-# agent adapter (and its real-backend E2E test against a scopeweaver_adapter_* database)
+# agent adapter (and its real-backend E2E test against a scantool_adapter_* database)
 cd adapters/agent && npm ci && npm test && npm run check
-SCOPEWEAVER_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
+SCANTOOL_ADAPTER_E2E=1 go test ./server -run '^TestAgentAdapterE2E$' -count=1
 ```
 
 The `e2e` workflow also runs an essential browser smoke test against the real binary on every PR and
-after merge. To run it locally against a running server and a fresh `scopeweaver_test_*` database
+after merge. To run it locally against a running server and a fresh `scantool_test_*` database
 (requires `psql` and the embedded binary built from the same checkout):
 
 ```bash
 cd e2e && npm ci && npx playwright install chromium
-SCOPEWEAVER_URL=http://127.0.0.1:8787 SCOPEWEAVER_PG_DSN=postgres://.../scopeweaver_test_e2e \
-  SCOPEWEAVER_BINARY=/absolute/path/to/scopeweaver npm run smoke
+SCANTOOL_URL=http://127.0.0.1:8787 SCANTOOL_PG_DSN=postgres://.../scantool_test_e2e \
+  SCANTOOL_BINARY=/absolute/path/to/scantool npm run smoke
 ```
 
 After the existing smoke checks initialize the password, the dashboard regression starts its own

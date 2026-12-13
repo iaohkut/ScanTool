@@ -3,11 +3,14 @@ export { SUPPORTED_LANGUAGES } from "./messages.js";
 
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
 
+// SCANTOOL_* is the current prefix; the pre-rename SCOPEWEAVER_* names still work.
+const readEnv = (env, suffix) => env[`SCANTOOL_${suffix}`] || env[`SCOPEWEAVER_${suffix}`];
+
 export function configFromEnv(env = process.env) {
-  const requestedLanguage = env.SCOPEWEAVER_LANGUAGE || "en";
+  const requestedLanguage = readEnv(env, "LANGUAGE") || "en";
   const t = translator(SUPPORTED_LANGUAGES.includes(requestedLanguage) ? requestedLanguage : "en");
   let baseURL;
-  try { baseURL = new URL(env.SCOPEWEAVER_URL || "http://127.0.0.1:8787"); }
+  try { baseURL = new URL(readEnv(env, "URL") || "http://127.0.0.1:8787"); }
   catch { throw new TypeError(t("config.url_invalid")); }
   const loopback = ["localhost", "127.0.0.1", "[::1]"].includes(baseURL.hostname);
   if ((baseURL.protocol !== "https:" && !(baseURL.protocol === "http:" && loopback)) ||
@@ -16,20 +19,20 @@ export function configFromEnv(env = process.env) {
   }
   const language = requestedLanguage;
   if (!SUPPORTED_LANGUAGES.includes(language)) throw new Error(t("config.language", { languages: SUPPORTED_LANGUAGES.join(", ") }));
-  const timeoutMs = Number(env.SCOPEWEAVER_TIMEOUT_MS || 30000);
+  const timeoutMs = Number(readEnv(env, "TIMEOUT_MS") || 30000);
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 120000) {
     throw new Error(t("config.timeout"));
   }
-  const token = env.SCOPEWEAVER_TOKEN || "";
+  const token = readEnv(env, "TOKEN") || "";
   if (/[\r\n]/.test(token)) throw new Error(t("config.token"));
-  if (env.SCOPEWEAVER_ALLOW_WRITES && !["true", "false"].includes(env.SCOPEWEAVER_ALLOW_WRITES)) {
+  if (readEnv(env, "ALLOW_WRITES") && !["true", "false"].includes(readEnv(env, "ALLOW_WRITES"))) {
     throw new Error(t("config.writes"));
   }
-  return { baseURL, language, timeoutMs, token, password: env.SCOPEWEAVER_PASSWORD || "",
-    allowWrites: env.SCOPEWEAVER_ALLOW_WRITES === "true" };
+  return { baseURL, language, timeoutMs, token, password: readEnv(env, "PASSWORD") || "",
+    allowWrites: readEnv(env, "ALLOW_WRITES") === "true" };
 }
 
-export class ScopeWeaverClient {
+export class ScanToolClient {
   constructor(config = configFromEnv()) {
     this.config = config;
     this.t = translator(config.language);

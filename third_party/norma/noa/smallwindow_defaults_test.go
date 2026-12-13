@@ -1,4 +1,4 @@
-// Added by ScopeWeaver on 2026-10-25: small-window default floor regression tests.
+// Added by ScanTool on 2026-10-25: small-window default floor regression tests.
 package noa
 
 import "testing"

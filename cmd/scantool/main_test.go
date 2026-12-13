@@ -25,7 +25,7 @@ import (
 func TestMain(m *testing.M) {
 	// The serve-failure child runs while its parent holds the shared lock.
 	// Acquiring it again here would deadlock the parent waiting for that child.
-	if os.Getenv("SCOPEWEAVER_TEST_SERVE_FAILURE_CHILD") == "1" {
+	if os.Getenv("SCANTOOL_TEST_SERVE_FAILURE_CHILD") == "1" {
 		os.Exit(m.Run())
 	}
 	os.Exit(dbtest.Main(m))
@@ -48,7 +48,7 @@ func TestDatabaseSuiteOwnsSharedLock(t *testing.T) {
 	}
 	if acquired {
 		_, _ = c.ExecContext(t.Context(), "SELECT pg_advisory_unlock($1)", int64(7337741002))
-		t.Fatal("cmd/scopeweaver suite does not hold the shared database advisory lock")
+		t.Fatal("cmd/scantool suite does not hold the shared database advisory lock")
 	}
 }
 
@@ -118,14 +118,14 @@ func TestShutdownServerHTTPTimeoutStillDrains(t *testing.T) {
 }
 
 func TestMainServeFailureRunsShutdown(t *testing.T) {
-	if os.Getenv("SCOPEWEAVER_TEST_SERVE_FAILURE_CHILD") == "1" {
+	if os.Getenv("SCANTOOL_TEST_SERVE_FAILURE_CHILD") == "1" {
 		// The child starts with an empty config and validates the test DSN before
 		// making it the application's DSN, preserving dbtest's live-DB guard.
-		if err := os.Setenv("SCOPEWEAVER_PG_DSN", dbtest.DSN(t)); err != nil {
+		if err := os.Setenv("SCANTOOL_PG_DSN", dbtest.DSN(t)); err != nil {
 			t.Fatal(err)
 		}
-		flag.CommandLine = flag.NewFlagSet("scopeweaver", flag.ExitOnError)
-		os.Args = []string{"scopeweaver", "-addr", os.Getenv("SCOPEWEAVER_TEST_OCCUPIED_ADDR"), "-data", "data", "-proxy", ""}
+		flag.CommandLine = flag.NewFlagSet("scantool", flag.ExitOnError)
+		os.Args = []string{"scantool", "-addr", os.Getenv("SCANTOOL_TEST_OCCUPIED_ADDR"), "-data", "data", "-proxy", ""}
 		os.Exit(run())
 	}
 	dsn := dbtest.DSN(t)
@@ -145,12 +145,12 @@ func TestMainServeFailureRunsShutdown(t *testing.T) {
 	for _, entry := range os.Environ() {
 		key, _, _ := strings.Cut(entry, "=")
 		upper := strings.ToUpper(key)
-		if strings.HasPrefix(upper, "ARTEX_") || strings.HasPrefix(upper, "SCOPEWEAVER_") || strings.HasPrefix(upper, "PG") || strings.Contains(upper, "API_KEY") {
+		if strings.HasPrefix(upper, "ARTEX_") || strings.HasPrefix(upper, "SCANTOOL_") || strings.HasPrefix(upper, "PG") || strings.Contains(upper, "API_KEY") {
 			continue
 		}
 		cmd.Env = append(cmd.Env, entry)
 	}
-	cmd.Env = append(cmd.Env, "SCOPEWEAVER_TEST_DSN="+dsn, "SCOPEWEAVER_CONFIG="+filepath.Join(cmd.Dir, "config.json"), "SCOPEWEAVER_SELFUPDATE_SMOKE=1", "SCOPEWEAVER_TEST_SERVE_FAILURE_CHILD=1", "SCOPEWEAVER_TEST_OCCUPIED_ADDR="+listener.Addr().String())
+	cmd.Env = append(cmd.Env, "SCANTOOL_TEST_DSN="+dsn, "SCANTOOL_CONFIG="+filepath.Join(cmd.Dir, "config.json"), "SCANTOOL_SELFUPDATE_SMOKE=1", "SCANTOOL_TEST_SERVE_FAILURE_CHILD=1", "SCANTOOL_TEST_OCCUPIED_ADDR="+listener.Addr().String())
 	out, err := cmd.CombinedOutput()
 	var exit *exec.ExitError
 	if !errors.As(err, &exit) || exit.ExitCode() != 1 {

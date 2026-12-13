@@ -97,16 +97,18 @@ func verifyJWT(tokenStr string, key []byte) bool {
 }
 
 // extractToken reads the JWT from Authorization: Bearer header,
-// scopeweaver_token (or legacy artex_token) cookie, or ?token= query param (for SSE connections).
+// scantool_token (or legacy scopeweaver_token / artex_token) cookie, or ?token= query param (for SSE connections).
 func extractToken(r *http.Request) string {
 	if h := r.Header.Get("Authorization"); strings.HasPrefix(h, "Bearer ") {
 		return strings.TrimPrefix(h, "Bearer ")
 	}
-	if c, err := r.Cookie("scopeweaver_token"); err == nil && c.Value != "" {
+	if c, err := r.Cookie("scantool_token"); err == nil && c.Value != "" {
 		return c.Value
 	}
-	if c, err := r.Cookie("artex_token"); err == nil && c.Value != "" {
-		return c.Value
+	for _, legacy := range []string{"scopeweaver_token", "artex_token"} {
+		if c, err := r.Cookie(legacy); err == nil && c.Value != "" {
+			return c.Value
+		}
 	}
 	return r.URL.Query().Get("token")
 }

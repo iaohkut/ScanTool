@@ -34,7 +34,7 @@ func TestSchedulerCanceledBeforeRunDoesNotInitialize(t *testing.T) {
 // must leave its pool open; releasing the SQL permits concurrent close retries.
 func TestManagerCloseBoundsStalledSchedulerWithoutClosingDatabase(t *testing.T) {
 	dsn, _ := proofCreateStockSchema(t, dbtest.DSN(t))
-	t.Setenv("SCOPEWEAVER_PG_DSN", dsn)
+	t.Setenv("SCANTOOL_PG_DSN", dsn)
 	t.Setenv("ARTEX_PG_DSN", "")
 	t.Setenv("AGENT_CORE_DISABLE_INTERACTIVE_SHELL", "1")
 	m, err := NewManager(t.TempDir(), "")

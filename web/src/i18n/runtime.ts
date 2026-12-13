@@ -6,6 +6,7 @@ import { catalogs, type MessageKey } from "./catalog.ts";
 import {
   DEFAULT_LOCALE,
   intlLocale,
+  LEGACY_LOCALE_STORAGE_KEY,
   LOCALE_STORAGE_KEY,
   type Locale,
   localeCookie,
@@ -27,7 +28,9 @@ const listeners = new Set<Listener>();
 export function readStoredLocale(): Locale | null {
   if (typeof window === "undefined") return null;
   try {
-    const stored = normalizeLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY));
+    const stored = normalizeLocale(
+      window.localStorage.getItem(LOCALE_STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_LOCALE_STORAGE_KEY),
+    );
     if (stored) return stored;
   } catch {
     // Storage can be unavailable (privacy mode); fall through to the cookie.

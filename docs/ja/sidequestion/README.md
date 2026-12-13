@@ -1,7 +1,7 @@
 [English](../../../sidequestion/README.md) | [한국어](../../ko/sidequestion/README.md) | [简体中文](../../zh-Hans/sidequestion/README.md) | [繁體中文](../../zh-Hant/sidequestion/README.md) | [日本語](README.md) | [Español](../../es/sidequestion/README.md)
 
-<a id="scopeweaver-btw"></a>
-# ScopeWeaver `/btw`
+<a id="scantool-btw"></a>
+# ScanTool `/btw`
 
 
 通常のチャット、タスクの MainAgent、現在のタスクに属するワーカーで、独立した補足の質問を利用できます。メイン入力に `/btw question` と入力して送信し、空の `/btw` または補足の質問ボタンで履歴を開きます。デスクトップはサイズ変更できるサイドバー、モバイルは Drawer を使用します。
@@ -69,6 +69,6 @@ flowchart LR
 <a id="verification-and-references"></a>
 ## 検証と参照
 
-[VALIDATION.md](VALIDATION.md) は、上流の自動検査、実際のモデル使用、既知の制限を記録しています。過去の記録であり、新しい ScopeWeaver のテスト結果ではありません。
+[VALIDATION.md](VALIDATION.md) は、上流の自動検査、実際のモデル使用、既知の制限を記録しています。過去の記録であり、新しい ScanTool のテスト結果ではありません。
 
-独立した要求は[固定コミットの Grok CLI side-question.ts](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts)、実行の隔離は[固定コミットの OpenCode](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b)を参照しています。ARTEX はフロントエンドのログからテキストを再構成せず、norma の構造化メッセージを使いました。ScopeWeaver はその実装を保持しています。
+独立した要求は[固定コミットの Grok CLI side-question.ts](https://github.com/superagent-ai/grok-cli/blob/fb97af83f06dca873281d60168430f06c8de6324/src/utils/side-question.ts)、実行の隔離は[固定コミットの OpenCode](https://github.com/anomalyco/opencode/tree/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b)を参照しています。ARTEX はフロントエンドのログからテキストを再構成せず、norma の構造化メッセージを使いました。ScanTool はその実装を保持しています。

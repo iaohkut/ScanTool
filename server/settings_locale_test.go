@@ -11,7 +11,7 @@ import (
 )
 
 func TestShippedSettingsPersistenceAndValidation(t *testing.T) {
-	dbtest.DSN(t) // skip unless ARTEX_TEST_DSN points at a throwaway DB
+	dbtest.DSN(t) // skip unless SCANTOOL_TEST_DSN points at a throwaway DB
 	old := locale.ServerDefault()
 	defer locale.SetServerDefault(old)
 	m, err := NewManager(t.TempDir(), "")
@@ -64,7 +64,7 @@ func TestShippedSettingsPersistenceAndValidation(t *testing.T) {
 				}
 			}
 			locale.SetServerDefault(locale.En)
-			t.Setenv("SCOPEWEAVER_LANGUAGE", "ko")
+			t.Setenv("SCANTOOL_LANGUAGE", "ko")
 			if err := loadLanguage(m.pg); err != nil {
 				t.Fatal(err)
 			}

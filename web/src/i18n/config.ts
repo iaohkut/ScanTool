@@ -13,8 +13,11 @@ export const DEFAULT_LOCALE = definition.default as Locale;
 
 // Persistence contract shared with the backend (see status notes):
 // localStorage for the UI, a cookie so the server can negotiate too.
-export const LOCALE_STORAGE_KEY = "scopeweaver.locale";
-export const LOCALE_COOKIE = "scopeweaver_locale";
+export const LOCALE_STORAGE_KEY = "scantool.locale";
+export const LOCALE_COOKIE = "scantool_locale";
+// Names used before the ScanTool rename; read-only fallbacks so a saved preference survives.
+export const LEGACY_LOCALE_STORAGE_KEY = "scopeweaver.locale";
+export const LEGACY_LOCALE_COOKIE = "scopeweaver_locale";
 export const LOCALE_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
 // Query parameter used where headers cannot be set (EventSource, downloads).
@@ -77,6 +80,13 @@ export function readCookieLocale(cookie: string): Locale | null {
   for (const part of cookie.split(";")) {
     const [name, ...rest] = part.trim().split("=");
     if (name === LOCALE_COOKIE) {
+      try { return normalizeLocale(decodeURIComponent(rest.join("="))); }
+      catch { return null; }
+    }
+  }
+  for (const part of cookie.split(";")) {
+    const [name, ...rest] = part.trim().split("=");
+    if (name === LEGACY_LOCALE_COOKIE) {
       try { return normalizeLocale(decodeURIComponent(rest.join("="))); }
       catch { return null; }
     }

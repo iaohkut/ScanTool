@@ -25,7 +25,7 @@ async function attachDocument(page, input, name) {
 }
 
 async function captureSelectedLoading(page, name) {
-  const dir = process.env.SCOPEWEAVER_E2E_ARTIFACTS;
+  const dir = process.env.SCANTOOL_E2E_ARTIFACTS;
   if (!dir) return;
   await writeFile(`${dir}/${name}.html`, await page.content(), { mode: 0o600 });
   await page.screenshot({ path: `${dir}/${name}.png` });

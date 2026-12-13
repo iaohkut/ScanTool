@@ -1,5 +1,5 @@
 {
-  "name": "scopeweaver-e2e",
+  "name": "scantool-e2e",
   "private": true,
   "type": "module",
   "scripts": {

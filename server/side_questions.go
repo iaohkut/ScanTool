@@ -7,22 +7,22 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/cskwork/scopeweaver/internal/envcompat"
 	"log"
 	"net/http"
-	"os"
 	"strconv"
 	"strings"
 	"sync"
 	"time"
 
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/transcript"
 	"github.com/cskwork/scopeweaver/agent"
 	"github.com/cskwork/scopeweaver/chatstate"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/llmrec"
 	"github.com/cskwork/scopeweaver/locale"
 	"github.com/cskwork/scopeweaver/sidequestion"
-	"github.com/Autumn-27/norma/llm"
-	"github.com/Autumn-27/norma/transcript"
 )
 
 type sideRun struct {
@@ -56,10 +56,7 @@ func bindSideProvider(p llm.Provider, cfg agent.Config, id int64, name string) l
 
 func (s *Server) initSideQuestions() {
 	s.side = &sideQuestionState{contextPending: map[string]pendingChatContext{}, pending: map[string]sidequestion.Snapshot{}, latest: map[string]sidequestion.Snapshot{}, seen: map[string][2]int64{}, runs: map[string]sideRun{}, done: make(chan struct{})}
-	btwLimit := os.Getenv("SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS")
-	if btwLimit == "" {
-		btwLimit = os.Getenv("ARTEX_BTW_MAX_OUTPUT_TOKENS")
-	}
+	btwLimit := envcompat.Get("BTW_MAX_OUTPUT_TOKENS")
 	if n, err := strconv.Atoi(btwLimit); err == nil && n >= 256 && n <= 32768 {
 		s.side.outputTokens = n
 	}

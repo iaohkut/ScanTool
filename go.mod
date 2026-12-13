@@ -61,5 +61,5 @@ require (
 	modernc.org/memory v1.11.0 // indirect
 )
 
-// Keep the originating tool context across timeout settlement; see third_party/norma/README.scopeweaver.md.
+// Keep the originating tool context across timeout settlement; see third_party/norma/README.scantool.md.
 replace github.com/Autumn-27/norma => ./third_party/norma

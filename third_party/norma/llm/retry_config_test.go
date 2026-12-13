@@ -1,4 +1,4 @@
-// Modified by ScopeWeaver on 2026-10-25: initialize the retry fixture's HTTP
+// Modified by ScanTool on 2026-10-25: initialize the retry fixture's HTTP
 // client while preserving its configured-attempt assertions.
 package llm
 

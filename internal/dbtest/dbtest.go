@@ -6,9 +6,9 @@
 // application uses (config.PostgresDSN), so `go test ./db/... ./server/...`
 // mutated the live database and, on 2026-10-13, wrote ~250 fixture rows into
 // production. This package makes that impossible: DB-backed tests resolve their
-// DSN only from ARTEX_TEST_DSN, skip when it is unset (never falling back to the
-// app DSN), and fail fast if the configured DSN points at the same database the
-// application uses.
+// DSN only from SCANTOOL_TEST_DSN (or a legacy SCOPEWEAVER_/ARTEX_ name), skip
+// when it is unset (never falling back to the app DSN), and fail fast if the
+// configured DSN points at the same database the application uses.
 //
 // It imports only config, pgconn and the standard library — never db, server or
 // agent — so it is free of import cycles and, being a test-only import, never
@@ -19,6 +19,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"github.com/cskwork/scopeweaver/internal/envcompat"
 	"os"
 	"strings"
 	"testing"
@@ -33,15 +34,12 @@ import (
 // database for DB-backed tests to run. When unset (and LegacyEnvTestDSN is also
 // unset) those tests skip.
 const (
-	EnvTestDSN       = "SCOPEWEAVER_TEST_DSN"
+	EnvTestDSN       = "SCANTOOL_TEST_DSN"
 	LegacyEnvTestDSN = "ARTEX_TEST_DSN"
 )
 
 func lookupTestDSN() string {
-	if v := strings.TrimSpace(os.Getenv(EnvTestDSN)); v != "" {
-		return v
-	}
-	return strings.TrimSpace(os.Getenv(LegacyEnvTestDSN))
+	return envcompat.Get("TEST_DSN")
 }
 
 // advisoryLockKey is the process-wide PostgreSQL advisory lock the three
@@ -51,7 +49,7 @@ func lookupTestDSN() string {
 const advisoryLockKey = 7337741002
 
 // liveDSN is the application's resolved DSN, captured once at package
-// initialization — before any TestMain overrides SCOPEWEAVER_PG_DSN / ARTEX_PG_DSN
+// initialization — before any TestMain overrides the *_PG_DSN variables
 // to point at the test database. Capturing it here is what lets SameAsLive still
 // recognize the live database after Main has redirected the environment. Empty
 // when the app has no database configured (nothing to protect against).
@@ -85,12 +83,12 @@ func SameAsLive(dsn string) bool {
 		strings.EqualFold(test.Database, live.Database)
 }
 
-// disabledDSN is what Main exports as SCOPEWEAVER_PG_DSN / ARTEX_PG_DSN when
-// SCOPEWEAVER_TEST_DSN is unset. config.PostgresDSN prefers env vars over
+// disabledDSN is what Main exports as every accepted *_PG_DSN name when
+// SCANTOOL_TEST_DSN is unset. config.PostgresDSN prefers env vars over
 // config.json, so code under test that resolves the app DSN gets this instead
 // of the live database. It names a unix socket in a directory that does not
 // exist, so connecting fails at once without any network access.
-const disabledDSN = "postgres:///scopeweaver_dbtest_disabled?host=/nonexistent/scopeweaver-dbtest-disabled&sslmode=disable"
+const disabledDSN = "postgres:///scantool_dbtest_disabled?host=/nonexistent/scantool-dbtest-disabled&sslmode=disable"
 
 const skipMsg = "set " + EnvTestDSN + " to a throwaway database (see make test-db) — skipping DB-backed test"
 
@@ -107,7 +105,7 @@ type skipFataler interface {
 }
 
 // DSN returns the test database DSN for a single test, or skips/fails the test:
-//   - SCOPEWEAVER_TEST_DSN / ARTEX_TEST_DSN unset → t.Skip (never falls back to the app DSN).
+//   - SCANTOOL_TEST_DSN (and its legacy names) unset → t.Skip (never falls back to the app DSN).
 //   - test DSN points at the live database → t.Fatalf (the real guard:
 //     the env var alone is not enough, someone could point it at production).
 //   - otherwise → the configured test DSN.
@@ -132,20 +130,20 @@ func resolveDSN(t skipFataler) string {
 // Main is the shared TestMain body for the db, server and agent suites. Call it
 // as `os.Exit(dbtest.Main(m))`.
 //
-//   - SCOPEWEAVER_TEST_DSN (and legacy ARTEX_TEST_DSN) unset → run the suite
+//   - SCANTOOL_TEST_DSN (and its legacy names) unset → run the suite
 //     without touching any database at all (DB-backed tests skip themselves via
-//     DSN). Both SCOPEWEAVER_PG_DSN and ARTEX_PG_DSN are pointed at disabledDSN,
+//     DSN). Every accepted *_PG_DSN name is pointed at disabledDSN,
 //     so a test that forgets to call DSN and resolves the app DSN (db.DSN,
 //     server.NewManager) gets a connection error instead of the live database.
 //   - test DSN points at the live database → print the guard message and
 //     return non-zero without running anything.
 //   - otherwise → redirect every downstream resolver (db.DSN, server.NewManager,
-//     db's testDSN) at the test database by exporting SCOPEWEAVER_PG_DSN and
-//     ARTEX_PG_DSN, acquire the shared advisory lock on it, and run the suite.
+//     db's testDSN) at the test database by exporting every accepted
+//     *_PG_DSN name, acquire the shared advisory lock on it, and run the suite.
 func Main(m *testing.M) int {
 	dsn := lookupTestDSN()
 	if dsn == "" {
-		for _, key := range []string{"SCOPEWEAVER_PG_DSN", "ARTEX_PG_DSN"} {
+		for _, key := range envcompat.Names("PG_DSN") {
 			if err := os.Setenv(key, disabledDSN); err != nil {
 				fmt.Fprintf(os.Stderr, "dbtest: set %s: %v\n", key, err)
 				return 1
@@ -159,7 +157,7 @@ func Main(m *testing.M) int {
 	}
 	// Redirect db.DSN(), server.NewManager and db's testDSN at the test DB.
 	// liveDSN was captured at init, so this override does not defeat the guard.
-	for _, key := range []string{"SCOPEWEAVER_PG_DSN", "ARTEX_PG_DSN"} {
+	for _, key := range envcompat.Names("PG_DSN") {
 		if err := os.Setenv(key, dsn); err != nil {
 			fmt.Fprintf(os.Stderr, "dbtest: set %s: %v\n", key, err)
 			return 1

@@ -1,6 +1,6 @@
 <div align="center">
 
-# ScopeWeaver
+# ScanTool
 
 LLM 멀티 에이전트 기반 자율 침투 테스트 시스템 (Go 백엔드 + Next.js 프런트엔드)
 
@@ -10,7 +10,7 @@ LLM 멀티 에이전트 기반 자율 침투 테스트 시스템 (Go 백엔드 +
 
 ---
 
-> **사용 권한.** ScopeWeaver는 보안 테스트 도구입니다. 본인이 소유했거나 명시적으로 테스트를 허가받은 시스템에만 사용하세요. 자세한 제한은 [라이선스와 면책 조항](#라이선스와-면책-조항)을 확인하세요.
+> **사용 권한.** ScanTool는 보안 테스트 도구입니다. 본인이 소유했거나 명시적으로 테스트를 허가받은 시스템에만 사용하세요. 자세한 제한은 [라이선스와 면책 조항](#라이선스와-면책-조항)을 확인하세요.
 
 ---
 
@@ -22,10 +22,10 @@ LLM 멀티 에이전트 기반 자율 침투 테스트 시스템 (Go 백엔드 +
 `zh-TW`, `zh-HK`, `zh-MO`는 번체로 일치하며 명시된 Hant는 간체 지역과 결합해도 번체를
 유지합니다. 일본어와 스페인어 지역 태그는 `ja`와 `es`로 일치합니다. 지원하지 않는 언어는 다음 설정을
 사용합니다. [기여자 언어 안내](web/src/i18n/README.ko.md)를 참고하세요. 서버의 저장된 기본값은 시스템 설정의
-`language`이고 환경 대안은 `SCOPEWEAVER_LANGUAGE`입니다. 운영체제
+`language`이고 환경 대안은 `SCANTOOL_LANGUAGE`입니다. 운영체제
 `LANG`은 앱 언어를 선택하지 않습니다.
 
-요청은 `lang`, 지원하는 `Accept-Language`, `scopeweaver_locale` 쿠키, 서버 기본값 순으로
+요청은 `lang`, 지원하는 `Accept-Language`, `scantool_locale` 쿠키, 서버 기본값 순으로
 언어를 선택합니다. HTTP로 생성한 새 작업은 대기열과 재시작 후에도 언어를 유지하고, 저장된
 언어가 없는 이전 작업은 서버 기본값을 사용합니다. 내장 에이전트 지침과 출력 안내는 실행 언어를
 따르며 사용자 편집 템플릿과 저장된 증거는 보존합니다. 보고서/CSV/ZIP 표시는 내보내기 요청의
@@ -40,7 +40,7 @@ LLM 멀티 에이전트 기반 자율 침투 테스트 시스템 (Go 백엔드 +
 
 [검증 상태와 알려진 한계](docs/ko/VERIFICATION.md).
 
-아래 화면은 포함된 가상 데모 데이터를 사용하는 ScopeWeaver 한국어 인터페이스입니다.
+아래 화면은 포함된 가상 데모 데이터를 사용하는 ScanTool 한국어 인터페이스입니다.
 실제 대상을 스캔한 결과가 아닙니다. [영어 화면](README.md#screenshots)과
 [모바일 화면](screenshots/ko/mobile.png)도 확인할 수 있습니다.
 
@@ -57,7 +57,7 @@ LLM 멀티 에이전트 기반 자율 침투 테스트 시스템 (Go 백엔드 +
 회사/작업 범위는 선언한 테스트 범위입니다. 프롬프트 지침과 자산 기록·커버리지 필터이며
 네트워크 경계가 아닙니다. WebFetch, Bash 등 범위 밖 도구 호출을 막으려면 **가로채기 규칙**을
 설정해야 합니다. 기본 제공 파괴적 명령 규칙 외에는 기본 설정된 규칙이 없습니다. 실제 네트워크
-경계를 만들려면 방화벽이나 우회할 수 없도록 적용한 프록시 등 ScopeWeaver 외부의 송신 제어가 필요합니다.
+경계를 만들려면 방화벽이나 우회할 수 없도록 적용한 프록시 등 ScanTool 외부의 송신 제어가 필요합니다.
 
 자산 허용/차단 규칙은 기록(`insert_assets`, `add_intent`, 에이전트 범위 쓰기)을 제한하며
 네트워크 호출은 막지 않습니다. 작업 규칙은 **작업 → 개요**, 전역 차단 규칙은
@@ -94,7 +94,7 @@ LLM 멀티 에이전트 기반 자율 침투 테스트 시스템 (Go 백엔드 +
 
 ## 설치
 
-PostgreSQL 데이터베이스 하나에는 ScopeWeaver 서버 프로세스를 하나만 실행하세요.
+PostgreSQL 데이터베이스 하나에는 ScanTool 서버 프로세스를 하나만 실행하세요.
 데이터 디렉터리도 다른 서버와 공유하면 안 됩니다. 교체 서버를 시작하기 전에 기존 서버를
 종료하세요. 같은 DB나 데이터 디렉터리를 동시에 사용하는 복제본은 지원하지 않습니다.
 시작 시 복구 절차는 완료되지 않은 채팅을 중단 상태로 처리하고, 게시되지 않은 대화 기록 파일을
@@ -104,13 +104,13 @@ PostgreSQL 데이터베이스 하나에는 ScopeWeaver 서버 프로세스를 �
 
 **LLM → 새로 만들기**에 GLM-5.3용 Z.ai 일반 API 템플릿과 별도로 표시한 Coding Plan 참고 설정이
 있습니다. API 키는 직접 입력하며, 템플릿을 선택하는 것만으로 저장·활성화하거나 제공자에 연결하지
-않습니다. Coding Plan은 공식 지원 도구에서만 사용할 수 있으며 ScopeWeaver는 목록에 없습니다.
+않습니다. Coding Plan은 공식 지원 도구에서만 사용할 수 있으며 ScanTool는 목록에 없습니다.
 [제공자 설정과 지원 범위](docs/ko/llm-providers.md)를 확인하세요.
 클라우드 토큰 사용량은 [토큰 사용량 줄이기](docs/ko/llm-providers.md#토큰-사용량-줄이기)를 참고하세요.
 
 선택형 **OpenCode SDK 브리지** 프로필은 고정된 `native` CLI·클라이언트 **2.3.0**(기본값)와
 `legacy` SDK·CLI **1.19.4**, 별도 브리지 토큰, `providerID/modelID`를 지원합니다.
-호스트 도구와 승인은 ScopeWeaver의 Norma 런타임이 관리합니다. 레거시는 안전한 JSON 구조를 보존하며
+호스트 도구와 승인은 ScanTool의 Norma 런타임이 관리합니다. 레거시는 안전한 JSON 구조를 보존하며
 무해한 공백·이스케이프는 정규화될 수 있습니다. 원본 바이트는 보장하지 않으며 안전하지 않은 정수는 거부합니다.
 두 런타임 모두 Windows는 지원하지 않습니다. 이전 실제 런타임 테스트 범위는 macOS arm64이며
 Linux의 호스팅된 CI 결과는 아직 없습니다. 하위 제공자가 클라우드일 수 있어 로컬 전용 LLM 모드에서는 거부됩니다.
@@ -130,8 +130,8 @@ SDK 프로필이 남아 있으면 이전 바이너리는 시작할 수 없습니
 ### 방법 1: 원클릭 설치 스크립트 (권장)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git
-cd scopeweaver
+git clone https://github.com/cskwork/scopeweaver.git scantool
+cd scantool
 ./install.sh
 ```
 
@@ -146,17 +146,17 @@ cd scopeweaver
 실행되면 **http://localhost:8787**을 엽니다 (첫 방문은 관리자 비밀번호를 설정하는 `/setup`으로
 연결됩니다).
 
-> 스크립트 안내는 기본이 영어입니다. `SCOPEWEAVER_LANGUAGE`에
+> 스크립트 안내는 기본이 영어입니다. `SCANTOOL_LANGUAGE`에
 > `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja`, `es` 중 하나를 설정하세요. 예:
-> `SCOPEWEAVER_LANGUAGE=ko ./install.sh`. `y/n` 같은 응답과 명령·플래그 이름은 그대로 사용합니다.
+> `SCANTOOL_LANGUAGE=ko ./install.sh`. `y/n` 같은 응답과 명령·플래그 이름은 그대로 사용합니다.
 
 ### 방법 2: Docker Compose (수동)
 
 ```bash
-git clone https://github.com/cskwork/scopeweaver.git
-cd scopeweaver
+git clone https://github.com/cskwork/scopeweaver.git scantool
+cd scantool
 cp .env.example .env          # POSTGRES_PASSWORD, 선택적으로 ANTHROPIC_API_KEY 입력
-docker compose up -d --build  # scopeweaver 이미지를 로컬에서 빌드 + postgres
+docker compose up -d --build  # scantool 이미지를 로컬에서 빌드 + postgres
 # → http://localhost:8787
 ```
 
@@ -174,8 +174,8 @@ JSON-RPC 요청을 받습니다. 설정 시 URL은 `/sse`로, 헤더는 `Authori
 ### 방법 3: 사전 빌드 바이너리 내려받기 (Releases)
 
 > [Releases](https://github.com/cskwork/scopeweaver/releases)에서 플랫폼 아카이브를 내려받으세요.
-> 각 플랫폼의 아카이브는 `scopeweaver-<version>-<os>-<arch>.zip`이며, 풀면
-> `scopeweaver` + `start.sh`(Windows는 `start.bat`) + `skills/` + `config.example.json`이
+> 각 플랫폼의 아카이브는 `scantool-<version>-<os>-<arch>.zip`이며, 풀면
+> `scantool` + `start.sh`(Windows는 `start.bat`) + `skills/` + `config.example.json`이
 > 나옵니다.
 
 아카이브에는 `adapters/agent/`도 포함됩니다. [에이전트 설정 안내](docs/ko/agent-adapter.md)를 참고하세요.
@@ -185,11 +185,11 @@ cp config.example.json config.json   # 데이터베이스 연결 정보 입력
 ./start.sh                            # → http://localhost:8787
 ```
 
-> `./scopeweaver`를 직접 실행하지 말고 `start.sh` / `start.bat`로 시작하세요. 이것은 감시
+> `./scantool`를 직접 실행하지 말고 `start.sh` / `start.bat`로 시작하세요. 이것은 감시
 > 스크립트로, 프로그램이 종료되면 종료 코드를 보고 다시 띄울지 결정합니다.
 > [앱 내 원클릭 업데이트](#방법-1-앱-내-원클릭-업데이트-권장)도 이것에 의존해 새 빌드로 교체합니다.
-> `./scopeweaver`를 직접 실행하면 업데이트 후 다시 띄워지지 않습니다.
-> 백그라운드 상주 실행: `nohup ./start.sh >scopeweaver.log 2>&1 &`.
+> `./scantool`를 직접 실행하면 업데이트 후 다시 띄워지지 않습니다.
+> 백그라운드 상주 실행: `nohup ./start.sh >scantool.log 2>&1 &`.
 
 **Windows(PowerShell): PostgreSQL을 먼저 준비하세요.** ZIP에는 PostgreSQL이 포함되어 있지 않습니다.
 `connection refused` 뒤에 `start.bat`가 계속 재시작한다면 백엔드가 설정된 데이터베이스에 연결하지 못해
@@ -213,12 +213,12 @@ cp config.example.json config.json   # 데이터베이스 연결 정보 입력
    ```powershell
    if (!(Test-Path .\config.json)) { Copy-Item .\config.example.json .\config.json }
    ```
-   시작 로그의 `[config] Configuration file:` 줄이 실제 사용 중인 파일을 보여 줍니다. `SCOPEWEAVER_CONFIG`가 다른 파일을 선택할 수 있고, `SCOPEWEAVER_PG_DSN` 또는 `database.dsn`이 필드보다
+   시작 로그의 `[config] Configuration file:` 줄이 실제 사용 중인 파일을 보여 줍니다. `SCANTOOL_CONFIG`가 다른 파일을 선택할 수 있고, `SCANTOOL_PG_DSN` 또는 `database.dsn`이 필드보다
    우선합니다. 예제의 `database.password`는 비어 있습니다. 서버가 비밀번호 인증을 요구하면 방금 확인한
    비밀번호를 넣으세요(또는 `PGPASSWORD`/pgpass처럼 이미 동작하는 방식을 유지). 비밀번호, 전체 DSN, 설정
    파일은 공유하지 마세요.
-6. `skill_dir`에 `/opt/scopeweaver/skills` 같은 Unix 경로를 복사했다면 `""`로 비우거나 필드를 제거해
-   옆의 `skills\` 폴더를 쓰게 하세요. 의도한 사용자 지정 경로는 유지하세요. `SCOPEWEAVER_SKILL_DIR`이 설정보다
+6. `skill_dir`에 `/opt/scantool/skills` 같은 Unix 경로를 복사했다면 `""`로 비우거나 필드를 제거해
+   옆의 `skills\` 폴더를 쓰게 하세요. 의도한 사용자 지정 경로는 유지하세요. `SCANTOOL_SKILL_DIR`이 설정보다
    우선하므로, `[config] Skill directory:` 로그 줄이 여전히 잘못된 경로라면 이 환경 변수를 확인하세요.
 7. `.\start.bat`를 실행하세요. 시작 과정에서 설정된 데이터베이스가 없으면 만들 수 있고 스키마를
    초기화하므로 `dbname`이 정확해야 합니다. 관련 없는 데이터베이스나 운영 데이터베이스를 가리키지 마세요.
@@ -237,7 +237,7 @@ cd web && npm ci && npm run build:static && cd ..
 mkdir -p server/webui/dist
 cp -R web/out/. server/webui/dist/
 # 3) 빌드 (embedui 태그가 프런트엔드를 내장)
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
+CGO_ENABLED=0 go build -tags embedui -o scantool ./cmd/scantool
 ./start.sh
 ```
 
@@ -252,15 +252,15 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 
 ```bash
 ./build.sh --release
-# 산출물: dist/scopeweaver-0.3.3-*.zip
+# 산출물: dist/scantool-0.3.3-*.zip
 ```
 
 UPX로 압축한 자가 압축 해제 바이너리는 일부 Linux 커널·가상화·보안 정책과 충돌할 수 있어 기본으로
-꺼져 있습니다. 대상을 바꾸려면 `SCOPEWEAVER_TARGETS`를 쓰고, 대상이
+꺼져 있습니다. 대상을 바꾸려면 `SCANTOOL_TARGETS`를 쓰고, 대상이
 호환됨을 확인했을 때만 `--upx`를 명시적으로 넘기세요.
 
 ```bash
-SCOPEWEAVER_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
+SCANTOOL_TARGETS=linux/amd64,windows/amd64 ./build.sh --release
 ./build.sh --target linux/amd64 --upx
 ```
 
@@ -294,7 +294,7 @@ SSE가 다른 출처를 사용할 때만 빌드 시 `NEXT_PUBLIC_SSE_BASE`를 �
 
 > 업데이트는 프로그램만 교체하고 데이터는 그대로 둡니다. Postgres 볼륨 `pgdata`, `./data`(jwt.key
 > / SQLite / …), `./skills`는 모두 보존됩니다. **데이터베이스 마이그레이션은 스스로 실행됩니다** —
-> `scopeweaver`는 시작할 때마다 `schema.sql`을 멱등하게 다시 실행하므로(`ADD COLUMN` /
+> `scantool`는 시작할 때마다 `schema.sql`을 멱등하게 다시 실행하므로(`ADD COLUMN` /
 > `CREATE INDEX IF NOT EXISTS` 포함) "재시작이 곧 마이그레이션"입니다. 그래도 업그레이드 전에는
 > `./data`와 데이터베이스를 백업하는 것이 좋습니다.
 
@@ -304,14 +304,14 @@ SSE가 다른 출처를 사용할 때만 빌드 시 `NEXT_PUBLIC_SSE_BASE`를 �
 서버에 로그인하지 않고도 새 버전을 확인하고 설치할 수 있습니다.
 
 "업데이트"를 누르면: 플랫폼에 맞는 릴리스를 내려받고 → 릴리스의 `SHA256SUMS`와 대조하고 → `-h`로
-새 바이너리를 스모크 테스트하고 → `scopeweaver.new`로 준비한 뒤 → 프로그램이 종료되고
+새 바이너리를 스모크 테스트하고 → `scantool.new`로 준비한 뒤 → 프로그램이 종료되고
 `start.sh` / `start.bat`가 다시 띄워 교체를 마칩니다. 페이지는 새 버전이 뜰 때까지 기다렸다가
 새로고침합니다.
 
 - **실패해도 망가진 프로그램이 남지 않습니다**: 검증이나 스모크 테스트가 실패하면 준비한 파일을
   버리고 현재 버전을 계속 실행합니다. 교체된 새 버전이 연속 3회 시작에 실패하면 자동으로
-  `scopeweaver.old`로 롤백합니다(실패한 것은 조사용으로 `scopeweaver.failed`에 남습니다).
-- **언제든 되돌릴 수 있습니다**: 이전 버전은 `scopeweaver.old`로 보관되고, 카드에 "이전 버전으로
+  `scantool.old`로 롤백합니다(실패한 것은 조사용으로 `scantool.failed`에 남습니다).
+- **언제든 되돌릴 수 있습니다**: 이전 버전은 `scantool.old`로 보관되고, 카드에 "이전 버전으로
   롤백" 버튼이 있습니다. 단, 데이터베이스 스키마는 롤백되지 않습니다.
 - **업데이트는 실행 중인 작업을 중단시킵니다** — 업데이트는 재시작이므로 한가할 때 하세요.
 - **개발 빌드는 업데이트하지 않습니다**: 버전이 `dev`이거나 `git describe`에 접미사가 붙은
@@ -319,46 +319,46 @@ SSE가 다른 출처를 사용할 때만 빌드 시 `NEXT_PUBLIC_SSE_BASE`를 �
 - **Docker에서는 프로그램만 바뀌고 이미지는 안 바뀝니다**: 이미지 안의 playwright / nmap 등
   도구 체인은 함께 업그레이드되지 않으며, `docker compose up -d`로 컨테이너를 재생성하면 이미지에
   담긴 버전으로 되돌아갑니다. 이미지까지 올리려면
-  `docker compose pull scopeweaver && docker compose up -d scopeweaver`를 쓰세요(공개 이미지가
-  생긴 뒤에. 그 전에는 `docker compose up -d --build scopeweaver`).
+  `docker compose pull scantool && docker compose up -d scantool`를 쓰세요(공개 이미지가
+  생긴 뒤에. 그 전에는 `docker compose up -d --build scantool`).
 - GitHub 접근에 프록시가 필요하면 같은 페이지에서 **전역 프록시**를 설정하면 업데이트 경로가 그것을
   탑니다. 업데이트는 GitHub 도메인에서만 내려받으며 HTTPS를 강제합니다.
 
 ### 방법 2: 원클릭 업데이트 스크립트
 
 ```bash
-cd scopeweaver
+cd scantool
 ./update.sh
 ```
 
 스크립트는 먼저 선택적으로 `git pull`을 실행한 뒤 **① Docker 업데이트** 또는 **② 로컬 빌드
 업데이트**(install.sh에 대응) 중 하나를 고르게 합니다.
 
-- **① Docker**: `docker compose build scopeweaver`로 현재 소스를 빌드한 뒤
-  `docker compose up -d scopeweaver`로 서비스를 다시 생성합니다.
-- **② 로컬**: 프런트엔드 정적 산출물을 다시 빌드 → `./scopeweaver`를 다시 컴파일(적용하려면
+- **① Docker**: `docker compose build scantool`로 현재 소스를 빌드한 뒤
+  `docker compose up -d scantool`로 서비스를 다시 생성합니다.
+- **② 로컬**: 프런트엔드 정적 산출물을 다시 빌드 → `./scantool`를 다시 컴파일(적용하려면
   프로세스를 재시작).
 
 ### 방법 3: Docker Compose (수동)
 
 ```bash
-cd scopeweaver
+cd scantool
 git pull                       # compose / 스크립트 업데이트 (선택)
 # 소스 버전 고정: 검토한 태그 또는 커밋으로 전환한 뒤 빌드하세요.
-docker compose up -d --build scopeweaver   # 소스에서 다시 빌드하고 재시작 → 스키마 자동 마이그레이션
+docker compose up -d --build scantool   # 소스에서 다시 빌드하고 재시작 → 스키마 자동 마이그레이션
 docker image prune -f          # 오래된 이미지 정리 (선택)
 ```
 
 > 공개 이미지가 생기고 compose에 해당 이미지를 명시한 경우 빌드 단계를
-> `docker compose pull scopeweaver && docker compose up -d scopeweaver`로 바꾸세요.
+> `docker compose pull scantool && docker compose up -d scantool`로 바꾸세요.
 
 ### 방법 4: 사전 빌드 바이너리 (Releases)
 
-새 `scopeweaver-<version>-<os>-<arch>.zip`을 내려받아 옛 프로세스를 멈추고,
-`scopeweaver`와 `skills/`를 덮어쓴 뒤(`config.json`과 `data/`는 유지) 재시작합니다.
+새 `scantool-<version>-<os>-<arch>.zip`을 내려받아 옛 프로세스를 멈추고,
+`scantool`와 `skills/`를 덮어쓴 뒤(`config.json`과 `data/`는 유지) 재시작합니다.
 
 ```bash
-cp -r <풀어낸_디렉터리>/skills ./ && cp <풀어낸_디렉터리>/scopeweaver ./
+cp -r <풀어낸_디렉터리>/skills ./ && cp <풀어낸_디렉터리>/scantool ./
 ./start.sh
 ```
 
@@ -368,11 +368,33 @@ cp -r <풀어낸_디렉터리>/skills ./ && cp <풀어낸_디렉터리>/scopewea
 git pull
 cd web && npm ci && npm run build:static && cd ..
 cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
+CGO_ENABLED=0 go build -tags embedui -o scantool ./cmd/scantool
 # ./start.sh 재시작
 ```
 
 ---
+
+### ScopeWeaver에서 업그레이드
+
+ScopeWeaver의 이름이 ScanTool로 바뀌었습니다. 기존 설치는 아래 예외를 제외하고 계속 동작합니다.
+
+- **환경 변수**: `SCANTOOL_*`가 우선이며, 이전 `SCOPEWEAVER_*`와 업스트림 `ARTEX_*` 이름도 계속
+  읽습니다(`SCANTOOL_` > `SCOPEWEAVER_` > `ARTEX_`). `.env`, `config.json`, 데이터베이스, `./data`는
+  바꿀 필요가 없으며 기본 데이터베이스와 역할은 `artex`로 유지됩니다.
+- **세션과 설정**: 이전 `scopeweaver_token`, `scopeweaver_locale` 쿠키와 브라우저 저장소 키도 계속
+  읽으므로 로그인 상태와 저장된 언어가 이어집니다. 브라우저에 저장한 목록 정렬/필터 설정은 한 번 초기화됩니다.
+- **프로그램 파일**: 실행 파일은 `scantool`(`scantool.exe`), 업데이트 파일은 `scantool.new`,
+  `scantool.old`, `scantool.failed`입니다. 이전 `scopeweaver` 바이너리를 `start.sh`/`start.bat`와
+  함께 교체하세요. 이름 변경 이전 설치는 이름이 바뀐 첫 릴리스로 앱 내 업데이트를 할 수 없으므로
+  압축 파일을 한 번 직접 내려받으세요.
+- **Docker Compose**: 서비스 이름이 `scantool`로 바뀌었습니다. 이전 `scopeweaver` 컨테이너가 8787 포트를
+  놓도록 `docker compose up -d --build --remove-orphans`를 실행하고, 기존 `pgdata` 볼륨을 재사용하도록
+  같은 프로젝트 디렉터리를 유지하세요(또는 `COMPOSE_PROJECT_NAME` 지정). `install.sh`가 만든
+  PostgreSQL 컨테이너는 `scopeweaver-pg` 이름과 볼륨을 그대로 유지합니다.
+- **에이전트 어댑터**: MCP 서버와 도구 이름이 `scantool_*`(예: `scantool_list_tasks`)로 바뀌었습니다.
+  서버를 다시 등록하고(`claude mcp add scantool …`) 이전 도구 이름을 쓰는 프롬프트를 고치세요.
+- **변경 없음**: GitHub 저장소와 컨테이너 이미지 URL(`cskwork/scopeweaver`), Go 모듈 경로, GitHub Pages
+  주소는 저장소의 현재 이름을 그대로 사용합니다.
 
 ## 설정
 
@@ -381,9 +403,9 @@ CGO_ENABLED=0 go build -tags embedui -o scopeweaver ./cmd/scopeweaver
 Claude Code, Codex와 Pi는 [에이전트 어댑터](docs/ko/agent-adapter.md)를 통해 작업을 생성하고
 진행 상태·커버리지·발견 사항을 읽을 수 있습니다. Claude Code와 Codex는 로컬 stdio MCP를,
 Pi는 전용 확장을 사용합니다. 기본값은 읽기 전용이며, 작업 생성과 일시정지·재개는 설정에서
-명시적으로 활성화합니다. 기존 인증 API를 사용하고 ScopeWeaver 내부 에이전트와 모델 설정을 유지합니다.
+명시적으로 활성화합니다. 기존 인증 API를 사용하고 ScanTool 내부 에이전트와 모델 설정을 유지합니다.
 
-**데이터베이스** (`config.json`, 또는 환경 변수 `SCOPEWEAVER_PG_DSN`으로 덮어쓰기):
+**데이터베이스** (`config.json`, 또는 환경 변수 `SCANTOOL_PG_DSN`으로 덮어쓰기):
 
 ```json
 {
@@ -396,15 +418,15 @@ Pi는 전용 확장을 사용합니다. 기본값은 읽기 전용이며, 작업
 ```
 
 **LLM**: `export ANTHROPIC_API_KEY=sk-...`(또는 `OPENAI_API_KEY`), 또는 UI의 "LLM 설정"
-페이지에서 입력합니다. 선택: `SCOPEWEAVER_LLM_PROVIDER` / `SCOPEWEAVER_LLM_MODEL` / `SCOPEWEAVER_LLM_BASE_URL` /
-`SCOPEWEAVER_LLM_PROXY`. Ollama는
+페이지에서 입력합니다. 선택: `SCANTOOL_LLM_PROVIDER` / `SCANTOOL_LLM_MODEL` / `SCANTOOL_LLM_BASE_URL` /
+`SCANTOOL_LLM_PROXY`. Ollama는
 `CONTEXT_WINDOW_K`, `MAX_CONCURRENT`, `KEEP_ALIVE`, `MAX_TOKENS` 접미사도 받습니다
 ([전체 목록](docs/ko/llm-providers.md#환경-변수와-설정-파일)).
 
 **동시성**: 작업당 work 에이전트 수는 "시스템 설정"에서 지정합니다 (기본 3).
 
 **자주 쓰는 플래그**: `./start.sh -addr :8787 -proxy :8788` (`-addr`는 프런트엔드+API, `-proxy`는
-트래픽 녹화 프록시). 시작 스크립트는 플래그를 `scopeweaver`로 그대로 전달합니다.
+트래픽 녹화 프록시). 시작 스크립트는 플래그를 `scantool`로 그대로 전달합니다.
 
 ---
 
@@ -443,7 +465,7 @@ LLM을 쓰며, 바인딩이 없으면 전역 활성 설정을 씁니다. 재검�
 ./dev.sh    # 백엔드(:8787) + 트래픽 프록시(:8788) + 프런트엔드 next dev(:5173) → http://localhost:5173
 ```
 
-- 백엔드: `go run ./cmd/scopeweaver` (`-tags embedui` 없이 실행하면 프런트엔드는 내장되지 않음)
+- 백엔드: `go run ./cmd/scantool` (`-tags embedui` 없이 실행하면 프런트엔드는 내장되지 않음)
 - 프런트엔드: `cd web && npm run dev` (`/api`는 백엔드로 리버스 프록시, 핫 리로드 포함)
 - 테스트: `go test ./...`
 - Mock 미리보기(백엔드 없이): `cd web && NEXT_PUBLIC_MOCK=1 npm run dev`
@@ -452,7 +474,7 @@ LLM을 쓰며, 바인딩이 없으면 전역 활성 설정을 씁니다. 재검�
 
 ## 아키텍처
 
-ScopeWeaver는 **LLM 멀티 에이전트 기반 자율 침투 시스템**입니다. 단일 Go
+ScanTool는 **LLM 멀티 에이전트 기반 자율 침투 시스템**입니다. 단일 Go
 백엔드(Next.js 프런트엔드 내장) + PostgreSQL로 구성되며, 에이전트 능력은
 [`norma`](https://github.com/Autumn-27/norma) SDK(`agentcore` / `tool` / `permission` /
 `harness` / `memory` / `transcript`)에서 옵니다. 핵심은 **이중 그래프 아키텍처**이고, 그 둘레에
@@ -678,7 +700,7 @@ AGPL-3.0 라이선스입니다([Autumn-27/ARTEX](https://github.com/Autumn-27/AR
 > 제한"과 "면책 조항"은 저자가 사용자에게 추가로 요구하는 약정이자 엄중한 선언입니다. 반드시
 > 준수하세요.
 
-**ScopeWeaver는 개인 학습, 코드 연구, 로컬 기술 검증에만 쓰도록 만들어졌으며, 어떤 온라인 시스템이나
+**ScanTool는 개인 학습, 코드 연구, 로컬 기술 검증에만 쓰도록 만들어졌으며, 어떤 온라인 시스템이나
 웹사이트에도 실제 테스트를 가하는 데 써서는 안 됩니다.**
 
 ### 허용 범위

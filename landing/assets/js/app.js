@@ -1,4 +1,4 @@
-/* ScopeWeaver landing — modern progressive enhancement.
+/* ScanTool landing — modern progressive enhancement.
    No dependencies, no network calls, zero unsafe DOM sinks. Everything degrades
    to readable semantic HTML when JavaScript is off. Localised feedback strings
    follow <html lang>. */

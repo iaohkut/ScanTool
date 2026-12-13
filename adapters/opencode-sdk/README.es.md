@@ -2,7 +2,7 @@
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [Español](README.es.md)
 
-Puente opcional limitado a loopback para **CLI/cliente/SDK nativo de OpenCode 2.3.0** y la pareja **SDK/CLI heredada 1.19.4**, probada por separado. ScopeWeaver conserva la conversación, ejecución de herramientas, aprobaciones, controles de alcance, reintentos y compactación. El puente transmite un solo paso del modelo y captura solicitudes de herramientas; no ejecuta herramientas de ScopeWeaver ni herramientas internas de OpenCode. Los proveedores API y OpenCode Go existentes funcionan sin este puente.
+Puente opcional limitado a loopback para **CLI/cliente/SDK nativo de OpenCode 2.3.0** y la pareja **SDK/CLI heredada 1.19.4**, probada por separado. ScanTool conserva la conversación, ejecución de herramientas, aprobaciones, controles de alcance, reintentos y compactación. El puente transmite un solo paso del modelo y captura solicitudes de herramientas; no ejecuta herramientas de ScanTool ni herramientas internas de OpenCode. Los proveedores API y OpenCode Go existentes funcionan sin este puente.
 
 ## Inicio
 
@@ -11,27 +11,27 @@ El entorno de CI probado es **Bun 1.3.14**. No se han verificado versiones poste
 ```sh
 cd adapters/opencode-sdk
 bun install --frozen-lockfile --ignore-scripts
-export SCOPEWEAVER_OPENCODE_TOKEN="$(openssl rand -hex 32)"
+export SCANTOOL_OPENCODE_TOKEN="$(openssl rand -hex 32)"
 bun run start
 ```
 
 El token del puente debe contener al menos **32 caracteres no blancos**. El servidor CLI nativo privado usa una contraseña independiente generada por llamada (`OPENCODE_PASSWORD`) y autenticación HTTP Basic. No es el token del puente ni una clave del proveedor.
 
-En el perfil de proveedor de ScopeWeaver, elige `opencode-sdk`, configura `http://127.0.0.1:4097` e introduce ese **token del puente**. Es distinto de una clave API de nube. No reutilices un token de OpenCode Go/Console. Carga los modelos y selecciona el `providerID/modelID` exacto.
+En el perfil de proveedor de ScanTool, elige `opencode-sdk`, configura `http://127.0.0.1:4097` e introduce ese **token del puente**. Es distinto de una clave API de nube. No reutilices un token de OpenCode Go/Console. Carga los modelos y selecciona el `providerID/modelID` exacto.
 
 El entorno predeterminado, sin iniciar sesión, usa un catálogo aislado y el descubrimiento público. Solo realiza solicitudes GET al catálogo: **nunca inferencia**. Muestra únicamente modelos OpenCode de precio cero presentes en la lista pública y reconocidos por la versión fijada. Los fallos del catálogo producen un error explícito. Figurar en la lista no acredita elegibilidad, cuota disponible ni éxito de inferencia. Los modelos gratuitos pueden cambiar o desaparecer; no hay sustitución predeterminada por modelos de pago ni por otras credenciales.
 
-**Verificación anterior del 25 de octubre de 2026 (KST):** `opencode/deepseek-v4.1-flash-free` completó una conversación real de ScopeWeaver mediante el puente de producción CLI/cliente nativo 2.1.4. Tres inferencias reales cubrieron la prueba de conexión de la interfaz, una solicitud de herramienta del anfitrión revisada y aprobada antes de afectar al archivo y la respuesta final visible `FREE_OK`. El modelo procedía del catálogo predeterminado de precio cero. No se usaron claves API, importaciones de cuentas, simulaciones de modelos/respuestas, identidades falsificadas ni modelos de pago alternativos. Las herramientas nativas siguieron bloqueadas y ScopeWeaver ejecutó la acción del anfitrión. Es evidencia previa de esa fecha, no una repetición realizada ahora.
+**Verificación anterior del 25 de octubre de 2026 (KST):** `opencode/deepseek-v4.1-flash-free` completó una conversación real de ScanTool mediante el puente de producción CLI/cliente nativo 2.1.4. Tres inferencias reales cubrieron la prueba de conexión de la interfaz, una solicitud de herramienta del anfitrión revisada y aprobada antes de afectar al archivo y la respuesta final visible `FREE_OK`. El modelo procedía del catálogo predeterminado de precio cero. No se usaron claves API, importaciones de cuentas, simulaciones de modelos/respuestas, identidades falsificadas ni modelos de pago alternativos. Las herramientas nativas siguieron bloqueadas y ScanTool ejecutó la acción del anfitrión. Es evidencia previa de esa fecha, no una repetición realizada ahora.
 
 La inferencia nativa usa el CLI auténtico fijado y las API oficiales del cliente; el descubrimiento sin inferencia usa el SDK integrado. La ruta anterior del SDK integrado dedicada a capturar herramientas recibió HTTP 403 `FreeTierError`. El acceso gratuito alojado de la versión heredada sigue sin verificarse. Los modelos y la elegibilidad pueden cambiar; la prueba fechada no establece una cuota numérica ni disponibilidad futura. Un rechazo estructurado se devuelve como `free_tier_restricted`, sin elegir un modelo de pago.
 
-`SCOPEWEAVER_OPENCODE_PORT` modifica el puerto predeterminado 4097. `SCOPEWEAVER_OPENCODE_HOST` debe ser `127.0.0.1`. Se rechazan solicitudes de navegador con `Origin` y URL que no sean de loopback. Todas las rutas requieren el token: protégelo como una contraseña.
+`SCANTOOL_OPENCODE_PORT` modifica el puerto predeterminado 4097. `SCANTOOL_OPENCODE_HOST` debe ser `127.0.0.1`. Se rechazan solicitudes de navegador con `Origin` y URL que no sean de loopback. Todas las rutas requieren el token: protégelo como una contraseña.
 
-`SCOPEWEAVER_OPENCODE_TIMEOUT_MS` limita la llamada completa entre **0 y 86,400,000 ms**. El valor predeterminado **0** deja la duración bajo el control de cancelación del anfitrión; no hay un límite oculto de dos minutos. La cancelación y el cierre tienen un plazo independiente de **1.5 segundos** para terminar por la fuerza. La consulta del catálogo público tiene **10 segundos**. Los límites son **16 MiB** por solicitud, **2,000,000 caracteres** por JSON de argumentos, **8,000,000 caracteres** para la suma de texto/razonamiento/argumentos del modelo nativo y **20,000,000 bytes** de salida del trabajador. Superarlos causa un error explícito, sin truncar datos.
+`SCANTOOL_OPENCODE_TIMEOUT_MS` limita la llamada completa entre **0 y 86,400,000 ms**. El valor predeterminado **0** deja la duración bajo el control de cancelación del anfitrión; no hay un límite oculto de dos minutos. La cancelación y el cierre tienen un plazo independiente de **1.5 segundos** para terminar por la fuerza. La consulta del catálogo público tiene **10 segundos**. Los límites son **16 MiB** por solicitud, **2,000,000 caracteres** por JSON de argumentos, **8,000,000 caracteres** para la suma de texto/razonamiento/argumentos del modelo nativo y **20,000,000 bytes** de salida del trabajador. Superarlos causa un error explícito, sin truncar datos.
 
 ## Configuración dedicada del proveedor
 
-Para un modelo explícito compatible con OpenAI o una prueba local, indica en `SCOPEWEAVER_OPENCODE_PROVIDER_CONFIG` un archivo JSON administrado por el operador del puente. Guárdalo fuera del checkout o con el nombre ignorado por Git `provider-config.local.json`:
+Para un modelo explícito compatible con OpenAI o una prueba local, indica en `SCANTOOL_OPENCODE_PROVIDER_CONFIG` un archivo JSON administrado por el operador del puente. Guárdalo fuera del checkout o con el nombre ignorado por Git `provider-config.local.json`:
 
 ```json
 {
@@ -62,7 +62,7 @@ Selecciona `local/my-model`. El archivo sustituye el descubrimiento predetermina
 
 Cada llamada usa un trabajador Bun separado, un entorno limitado a una lista permitida y rutas temporales propias de home/configuración/datos. El modo nativo controla un servidor privado del CLI oficial, una ejecución real `run`, su base de datos temporal y un transporte de salida loopback autenticado de un solo uso. El cliente oficial gestiona descubrimiento, eventos de sesión e interrupción. No se heredan credenciales de nube, archivos de autenticación del usuario, proxies ni precargas. Se usan directamente los binarios opcionales de plataforma fijados; `--ignore-scripts` sigue siendo válido y no hace falta instalación global. **No omitas las dependencias opcionales**.
 
-Se conservan las definiciones y las implementaciones originales de las herramientas nativas de OpenCode. Todos sus permisos son ASK y no se usa `--auto`. Un hook público `execute.before` rechaza de manera independiente, antes de ejecutarse, cualquier herramienta ajena al anfitrión, incluida la generada `execute`. Una solicitud nativa hace fallar la llamada del puente y no llega a ScopeWeaver. Solo las funciones registradas de captura del anfitrión pueden esperar y convertirse en solicitudes de herramientas del anfitrión; se eliminan los demás agentes. Los alias sin colisiones `sw_tool_N` evitan reemplazar herramientas nativas. Las descripciones conservan el nombre y texto originales, y las respuestas restauran el nombre del anfitrión.
+Se conservan las definiciones y las implementaciones originales de las herramientas nativas de OpenCode. Todos sus permisos son ASK y no se usa `--auto`. Un hook público `execute.before` rechaza de manera independiente, antes de ejecutarse, cualquier herramienta ajena al anfitrión, incluida la generada `execute`. Una solicitud nativa hace fallar la llamada del puente y no llega a ScanTool. Solo las funciones registradas de captura del anfitrión pueden esperar y convertirse en solicitudes de herramientas del anfitrión; se eliminan los demás agentes. Los alias sin colisiones `sw_tool_N` evitan reemplazar herramientas nativas. Las descripciones conservan el nombre y texto originales, y las respuestas restauran el nombre del anfitrión.
 
 Los segmentos system del anfitrión se unen con dos saltos de línea y se pasan sin cambios mediante la configuración pública del agente personalizado. También se conserva el contexto generado por OpenCode sobre modelo, entorno y herramientas. La política final informa de que solo se permiten funciones marcadas `Host tool:`. El hook público context mantiene roles, ID/resultados de herramientas y límites/configuración por llamada. No se garantiza que system contenga solo los segmentos del anfitrión. Se transmiten campos thinking/effort específicos del modelo; las opciones no admitidas fallan explícitamente. Un límite de salida declarado menor reduce el máximo solicitado. Entrada, salida y caché se contabilizan por separado.
 
@@ -70,16 +70,16 @@ Se bloquea una segunda solicitud al modelo. El transporte privado reenvía la so
 
 La configuración pública del CLI no permite desactivar por completo la búsqueda de configuración de sistema/MDM. El modo nativo rechaza el inicio con `configuration_error` si existe `/Library/Application Support/opencode` o `ai.opencode.managed.plist` bajo `/Library/Managed Preferences` global/del usuario en macOS, o `/etc/opencode` en Linux. También rechaza rutas inaccesibles y enlaces simbólicos rotos. No lee ni modifica esas fuentes.
 
-El modo nativo conserva el JSON original de argumentos, incluidos enteros de 64 bits, en respuestas completas, flujos e historial de herramientas del anfitrión. La proyección analizada por JavaScript nunca se ejecuta. Rechaza números inseguros fuera de los argumentos originales autoritativos, contenido no admitido, herramientas nativas desconocidas, ID duplicados y respuestas malformadas. Los esquemas admiten definiciones en línea, JSON Pointer local `$ref`/`$defs` y uniones; rechazan referencias remotas, `$id`, `$dynamicRef` y referencias sin resolver. La inicialización aún carga código propio de proveedores/catálogo: es una frontera de la aplicación, **no un aislamiento del sistema operativo**. Un puente loopback puede usar un modelo remoto y no cumple la política de inferencia solo local de ScopeWeaver.
+El modo nativo conserva el JSON original de argumentos, incluidos enteros de 64 bits, en respuestas completas, flujos e historial de herramientas del anfitrión. La proyección analizada por JavaScript nunca se ejecuta. Rechaza números inseguros fuera de los argumentos originales autoritativos, contenido no admitido, herramientas nativas desconocidas, ID duplicados y respuestas malformadas. Los esquemas admiten definiciones en línea, JSON Pointer local `$ref`/`$defs` y uniones; rechazan referencias remotas, `$id`, `$dynamicRef` y referencias sin resolver. La inicialización aún carga código propio de proveedores/catálogo: es una frontera de la aplicación, **no un aislamiento del sistema operativo**. Un puente loopback puede usar un modelo remoto y no cumple la política de inferencia solo local de ScanTool.
 
 ## Versiones y límites del modo heredado
 
-| `SCOPEWEAVER_OPENCODE_RUNTIME` | Pareja fijada | Capacidad `runtime` |
+| `SCANTOOL_OPENCODE_RUNTIME` | Pareja fijada | Capacidad `runtime` |
 | --- | --- | --- |
 | `native` (predeterminado) | CLI oficial, `@opencode/client` y SDK **2.3.0** | `native` |
 | `legacy` | `@opencode-ai/sdk/v2` y CLI **1.19.4** | `legacy` |
 
-Define `SCOPEWEAVER_OPENCODE_RUNTIME=legacy` antes de iniciar para usar la API antigua. La verificación local previa de ambos entornos reales cubrió **macOS arm64**. CI está configurada para pruebas reales en Linux, pero su resultado alojado sigue pendiente. Otras versiones SDK se rechazan antes de inferir; no se garantiza compatibilidad universal entre versiones y plataformas.
+Define `SCANTOOL_OPENCODE_RUNTIME=legacy` antes de iniciar para usar la API antigua. La verificación local previa de ambos entornos reales cubrió **macOS arm64**. CI está configurada para pruebas reales en Linux, pero su resultado alojado sigue pendiente. Otras versiones SDK se rechazan antes de inferir; no se garantiza compatibilidad universal entre versiones y plataformas.
 
 El modo heredado usa directamente el binario oficial opcional correspondiente. Por eso admite `--ignore-scripts`: no llama a un envoltorio sin inicializar ni a una instalación global de `opencode`. No omitas las dependencias opcionales. Su CLI y el servidor MCP loopback de captura terminan con el grupo POSIX del trabajador. Windows no dispone de esa limpieza. Cada llamada usa una copia privada del paquete del complemento y de su archivo de bloqueo, sin enlaces escribibles a dependencias compartidas.
 
@@ -87,7 +87,7 @@ El modo heredado admite JSON/historial estructuralmente válido y representable 
 
 ## Protocolo y comprobaciones
 
-Protocolo **`scopeweaver-opencode-sdk`, versión 1**, con rutas autenticadas: `GET /v1/capabilities`, `GET /v1/models`, `POST /v1/complete`, `POST /v1/stream` y `DELETE /v1/requests/{request_id}`. El flujo NDJSON transmite deltas reales de texto/razonamiento, solicitudes capturadas y uso final; en caso de éxito hay exactamente un `message_stop`. Los errores usan códigos acotados y mensajes con datos del proveedor ocultos. Solo un agotamiento estructurado explícito de facturación/cuota se clasifica como `quota_exhausted` (HTTP 402 al completar); límites genéricos de frecuencia, autenticación y 5xx no se reclasifican. Un exceso estructurado de contexto devuelve `context_length_exceeded` (HTTP 400), manteniendo la señal de compactación del anfitrión; no basta un 400 genérico ni palabras en el mensaje. `FreeTierError` estructurado produce `free_tier_restricted` (HTTP 403), separado de cuota y prohibiciones genéricas. El puente no elige un modelo alternativo; el anfitrión decide según su política configurada.
+Protocolo **`scantool-opencode-sdk`, versión 1**, con rutas autenticadas: `GET /v1/capabilities`, `GET /v1/models`, `POST /v1/complete`, `POST /v1/stream` y `DELETE /v1/requests/{request_id}`. El flujo NDJSON transmite deltas reales de texto/razonamiento, solicitudes capturadas y uso final; en caso de éxito hay exactamente un `message_stop`. Los errores usan códigos acotados y mensajes con datos del proveedor ocultos. Solo un agotamiento estructurado explícito de facturación/cuota se clasifica como `quota_exhausted` (HTTP 402 al completar); límites genéricos de frecuencia, autenticación y 5xx no se reclasifican. Un exceso estructurado de contexto devuelve `context_length_exceeded` (HTTP 400), manteniendo la señal de compactación del anfitrión; no basta un 400 genérico ni palabras en el mensaje. `FreeTierError` estructurado produce `free_tier_restricted` (HTTP 403), separado de cuota y prohibiciones genéricas. El puente no elige un modelo alternativo; el anfitrión decide según su política configurada.
 
 Ejemplo de solicitud completa; el endpoint de flujo acepta el mismo cuerpo:
 
@@ -115,7 +115,7 @@ bun test --timeout 30000
 
 Las pruebas usan la pareja real fijada de CLI/cliente/SDK con modelos SSE locales. Verifican descubrimiento sin inferencia, historial/configuración, captura segura, flujo/uso, argumentos numéricos originales, llamadas nativas hostiles, aislamiento concurrente y cancelación. No prueban la elegibilidad real de modelos gratuitos alojados.
 
-## Perfiles de ScopeWeaver y límite de degradación
+## Perfiles de ScanTool y límite de degradación
 
 Un token vacío conserva el guardado solo para el mismo endpoint SDK. Al cambiar URL o formato no se reutiliza; `localhost`, `127.0.0.1` y `::1` son ámbitos distintos de credenciales. La plantilla SDK borra claves de nube sin guardar, proxy y cabecera de sesión personalizada, deja el modelo vacío y no descubre, infiere, guarda ni activa. Usa **Cargar modelos** de forma explícita; **Probar conexión** solo hace inferencia al pulsarlo.
 

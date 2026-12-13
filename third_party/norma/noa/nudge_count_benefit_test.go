@@ -1,4 +1,4 @@
-// Added by ScopeWeaver on 2026-10-25: verify worthwhile count-triggered tier consolidation.
+// Added by ScanTool on 2026-10-25: verify worthwhile count-triggered tier consolidation.
 package noa
 
 import (

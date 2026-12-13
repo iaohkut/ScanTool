@@ -150,7 +150,7 @@ return tsx.GoalMet, tsx.Reason, err
 ```
 第一行旧代码等待整个会话；第二行才对外提供目标结果。新增的一行在捕获开始前安装下一次请求的边界。它让目前响应、实际工具结果、延迟用量及对话记录完成，再提供不含内容、上游用量为零的本地 `end_turn`，并跳过证明后不必要的 `Compactor.Pre`。它保留所选压缩器、可选 `ContextView`、正常证明前／恢复行为，以及既有供应商／工具包装器。原始 `ToolUseID` 及成功／失败响应资格判定，防止延迟处理程序将旧失败证明归属于后续成功响应。最新证明来源通过 compare-and-swap 保留；较旧或未知来源不能抹掉较新的有效证明。失败记录在产出错误前执行，即使其消费者立即停止亦然。
 
-具体实验数据行：在**独立 CLI R11 候选版**中（并非原始正式环境事件），finding 节点 `5` 于 **2026-10-17 18:36:24+09:00** 证明目标 `2`。未变动的 420 秒测试框架在 84 秒后的 **18:37:48+09:00** 暂停时，模型输出仍活跃。该次运行恰有一个 GET、一个 intent 与一个 finding。回执为 `scopeweaver-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt`；它说明了完成等待，不能说明底层供应商延迟原因。反例：部分／被拒证明必须正常继续；失败证明响应保留其真实错误／恢复路径，不能赋予本地完成资格。
+具体实验数据行：在**独立 CLI R11 候选版**中（并非原始正式环境事件），finding 节点 `5` 于 **2026-10-17 18:36:24+09:00** 证明目标 `2`。未变动的 420 秒测试框架在 84 秒后的 **18:37:48+09:00** 暂停时，模型输出仍活跃。该次运行恰有一个 GET、一个 intent 与一个 finding。回执为 `scantool-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt`；它说明了完成等待，不能说明底层供应商延迟原因。反例：部分／被拒证明必须正常继续；失败证明响应保留其真实错误／恢复路径，不能赋予本地完成资格。
 
 原始源代码证明使用受控供应商与可抛弃 PostgreSQL，不使用付费推理：
 
@@ -185,7 +185,7 @@ S18 现在复用 S7 在所提供可抛弃数据库内的自有 schema 辅助函�
 | 已保存的公开工具情境 | S11：全部 10 个主智能体／规划器回调案例通过；S12：历史谱系、来源及无关／间接父节点拒绝通过；S3：无效 kind／空白 summary 拒绝、部分错误及省略／空值／null 来源关联通过 |
 | `go build ./...`、`go vet ./...`、差异空白检查 | 通过 |
 
-`TestStockMetadataRuntimePostgres` 与 `TestEngineTerminalProofPersistsAuthenticReceipt` 要求显式提供选择 `scopeweaver_test_*` 的可抛弃 `SCOPEWEAVER_TEST_DSN`。拥有数据库的测试角色可以具有 **NOCREATEDB**，与 `make test-db` 一致。每份测试数据创建自己的 `stock_*` schema，并将所有池化连接的 `search_path` 仅设置为该 schema，保留所选数据库与其他连接选项。测试在使用 `CASCADE` 仅删除自己的 schema 前关闭存储区；清理错误会报告，但删除 schema 本身无法侦测空闲泄漏连接。`TestStockFixtureIsolationAndCleanup` 检查多个池化连接、父表不可见／保留及 schema 删除。可用 `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2` 重现隔离。正式数据库权限与 schema 不变。这项测试数据修复取代了先前对子数据库／CREATE DATABASE 的要求。
+`TestStockMetadataRuntimePostgres` 与 `TestEngineTerminalProofPersistsAuthenticReceipt` 要求显式提供选择 `scantool_test_*` 的可抛弃 `SCANTOOL_TEST_DSN`。拥有数据库的测试角色可以具有 **NOCREATEDB**，与 `make test-db` 一致。每份测试数据创建自己的 `stock_*` schema，并将所有池化连接的 `search_path` 仅设置为该 schema，保留所选数据库与其他连接选项。测试在使用 `CASCADE` 仅删除自己的 schema 前关闭存储区；清理错误会报告，但删除 schema 本身无法侦测空闲泄漏连接。`TestStockFixtureIsolationAndCleanup` 检查多个池化连接、父表不可见／保留及 schema 删除。可用 `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2` 重现隔离。正式数据库权限与 schema 不变。这项测试数据修复取代了先前对子数据库／CREATE DATABASE 的要求。
 
 首次 S3 测试框架尝试在建立 hint 时使用无效状态 `open` 而失败；在通过的重跑前，测试数据修正为既有 `active` 状态，没有产品／断言变更。最终 S7 设置在其他测试填入父数据库后也通过了两次。这些检查确立合约与兼容行为，不能说明先前真实 Flash 重复／超时的原因。此分支完整 `go test ./...`、前端／浏览器检查及确切候选版全部七项必要 CI 工作仍待完成；不宣称已合并或发行。
 
@@ -202,7 +202,7 @@ S18 现在复用 S7 在所提供可抛弃数据库内的自有 schema 辅助函�
 
 真实 PostgreSQL 关闭检查通过 11 个测试／子测试，含关闭重开持久化与注入最终写入失败。主进程通过 4 项，涵盖正常结束 0、重启 75、有界失败及真实连接埠占用服务失败的清理。聚焦代理／启动／语言区域回归通过。完整 Windows 后端为 1,975 通过、2 失败、15 略过；一项为未改变的符号链接权限限制，另一项揭露目录预期数，因新增两诊断由 1,980 改为 1,982，未移除完整性检查。修正目录另行验证；其余平台结果须由 Linux／托管检查创建。
 
-前端 65 测试与静态导出通过，既有 POSIX npm 脚本使用 Git Bash。适配器 7 测试与语法检查通过。聚焦后端静态分析通过。未使用用户数据库、真实线上目标或通知；各写入测试均创建并删除独立 `scopeweaver_test_*`。不宣称合并或发行。
+前端 65 测试与静态导出通过，既有 POSIX npm 脚本使用 Git Bash。适配器 7 测试与语法检查通过。聚焦后端静态分析通过。未使用用户数据库、真实线上目标或通知；各写入测试均创建并删除独立 `scantool_test_*`。不宣称合并或发行。
 
 <a id="chat-controls-and-context-2026-10-16"></a>
 
@@ -286,7 +286,7 @@ S18 现在复用 S7 在所提供可抛弃数据库内的自有 schema 辅助函�
 | 前端单元与本地化（`npm --prefix web test`） | 45 通过、0 失败 |
 | 正式静态导出（`npm --prefix web run build:static`） | TypeScript 与全部 31 页通过 |
 | 浏览器与已验证后端真实主机模型探索 | 未存新配置、同机 Ollama、空代理／密钥通过 |
-| 内嵌可执行文件与全新 `scopeweaver_test_default_final` 完整扩展浏览器 smoke | 43 通过、0 失败（31 smoke + 12 仪表板）；涵盖 EN／KO 三模板安装默认、直接格式选择、云端兼容、仅元数据选择、失败／空探索、手改／拒绝延迟响应、重开草稿／既有配置，以及既有配置、登录、本地化、SSE、仪表板回归 |
+| 内嵌可执行文件与全新 `scantool_test_default_final` 完整扩展浏览器 smoke | 43 通过、0 失败（31 smoke + 12 仪表板）；涵盖 EN／KO 三模板安装默认、直接格式选择、云端兼容、仅元数据选择、失败／空探索、手改／拒绝延迟响应、重开草稿／既有配置，以及既有配置、登录、本地化、SSE、仪表板回归 |
 
 主机 `/api/tags` 传回 `qwen2.5-coder:7b`、`qwen3:4b`、`embeddinggemma:latest`。浏览器选 **`qwen2.5-coder:7b`**，第一个声明 `tools` 的已安装模型。元数据为 `completion`、`tools`、`insert`、7.6B、Q4_K_M；`qwen3:4b` 亦声明 `tools`，`embeddinggemma:latest` 仅 `embedding`。
 
@@ -308,7 +308,7 @@ S18 现在复用 S7 在所提供可抛弃数据库内的自有 schema 辅助函�
 | TypeScript／正式静态导出 | 通过，最终 health UI 后重建 |
 | `npm audit` | 0 漏洞 |
 | 构建 | 最终 health UI 后重建 `CGO_ENABLED=0` 内嵌可执行文件；Windows amd64 `CGO_ENABLED=0` 交叉构建通过，未运行原生 Windows |
-| 真实内嵌可执行文件与全新 `scopeweaver_test_ollama_final_health` 的 `npm run smoke` | 37 通过、0 失败（25 smoke + 12 仪表板）。含 EN／KO 三 Ollama 模板无隐含请求、免密钥保存／启用、本地免密钥兼容 health 与缺密钥公开云端对比、云端格式／可编辑 GLM、模型元数据／工具警告、缺模型精确 pull 命令、工具／上下文／加载／速度诊断、默认关闭本地政策，以及既有三语配置、登录、语言、草稿、SSE、审批用量回归 |
+| 真实内嵌可执行文件与全新 `scantool_test_ollama_final_health` 的 `npm run smoke` | 37 通过、0 失败（25 smoke + 12 仪表板）。含 EN／KO 三 Ollama 模板无隐含请求、免密钥保存／启用、本地免密钥兼容 health 与缺密钥公开云端对比、云端格式／可编辑 GLM、模型元数据／工具警告、缺模型精确 pull 命令、工具／上下文／加载／速度诊断、默认关闭本地政策，以及既有三语配置、登录、语言、草稿、SSE、审批用量回归 |
 | Compose 凭证 | 真实 `network_mode: none` 容器经环境与 `FromEnv`，11 案例通过 |
 | 安装与封装 | 8 安装数据共通过，含英／韩选择；英／韩各 5 封存档通过 |
 | 发行声明（Python 3.12） | 6 测试通过 |
@@ -320,7 +320,7 @@ S18 现在复用 S7 在所提供可抛弃数据库内的自有 schema 辅助函�
 
 主机 Ollama 0.32.15、`qwen3:4b`，经原生流式 API：
 
-- SDK 层级流式检查的合成工具数据中，模型呼叫 `record_fact`，ScopeWeaver 在本地运行并重放结果，回合完成；这不是平台数据库的 `record_fact`。
+- SDK 层级流式检查的合成工具数据中，模型呼叫 `record_fact`，ScanTool 在本地运行并重放结果，回合完成；这不是平台数据库的 `record_fact`。
 - 要求 32K，`/api/ps` 回报分配 32,768。
 - 精确用量：流式回合输入 186／输出 750；完成回合输入 826／输出 193。
 - 真实 API 免密钥保存／启用通过。诊断 `tool_call_verified`、`context_verified` 皆 true，上下文 32,768、加载 2.225375 ms、29.231 token/s、延迟 18,958 ms。**仅一次热运行，非冷启基准或硬体泛化。**
@@ -333,7 +333,7 @@ S18 现在复用 S7 在所提供可抛弃数据库内的自有 schema 辅助函�
 
 工具诊断通过仅证明传输路径，不代表模型可完成任务。
 
-- `qwen2.5-coder:7b` 声明 `tools`，却将工具形状 JSON 写入 `assistant.content`，不是传输 `tool_calls`，因此无 Bash／事实工具运行；ScopeWeaver 正确保留纯文字。
+- `qwen2.5-coder:7b` 声明 `tools`，却将工具形状 JSON 写入 `assistant.content`，不是传输 `tool_calls`，因此无 Bash／事实工具运行；ScanTool 正确保留纯文字。
 - `qwen3:4b` 作主要代理时，长提示下反复思考并以文字写出预期标记。作任务 Worker 确实运行上述 Bash，但 360 秒时任务暂停，未 `record_fact` 或自主完成；一次成功工具呼叫不代表自主完成。
 
 **不对任何本地模型宣称端对端自主完成或安全评估品质，7B 级模型亦未验证可作完整智能体。** [硬体分级](llm-providers.md#hardware-tiers) 为估算，非基准测试。
@@ -348,11 +348,11 @@ S18 现在复用 S7 在所提供可抛弃数据库内的自有 schema 辅助函�
 
 ## 运行数据库测试
 
-`db`、`server`、`agent` 包需要 PostgreSQL，连接字串**只**从 `SCOPEWEAVER_TEST_DSN` 取得，绝不回退应用程序的 `SCOPEWEAVER_PG_DSN`／`config.json`。此设计防止 `go test` 修改运行中应用的即时／正式数据库。
+`db`、`server`、`agent` 包需要 PostgreSQL，连接字串**只**从 `SCANTOOL_TEST_DSN` 取得，绝不回退应用程序的 `SCANTOOL_PG_DSN`／`config.json`。此设计防止 `go test` 修改运行中应用的即时／正式数据库。
 
-- **未设 `SCOPEWEAVER_TEST_DSN`**：全部数据库测试略过，不接触数据库。
-- **`SCOPEWEAVER_TEST_DSN` 设为可抛弃数据库**：包对该库运行。
-- **解析至与应用相同数据库**（同主机、连接埠、库名）：任何测试连接前即快速失败，错误 `refusing to run tests against the live database; point SCOPEWEAVER_TEST_DSN at a throwaway DB`。
+- **未设 `SCANTOOL_TEST_DSN`**：全部数据库测试略过，不接触数据库。
+- **`SCANTOOL_TEST_DSN` 设为可抛弃数据库**：包对该库运行。
+- **解析至与应用相同数据库**（同主机、连接埠、库名）：任何测试连接前即快速失败，错误 `refusing to run tests against the live database; point SCANTOOL_TEST_DSN at a throwaway DB`。
 
 最简单的运行方式：
 
@@ -364,14 +364,14 @@ make test-db
 
 
 
-`make test-db`（通过 `scripts/test-db.sh`）创建由 `sw_user_test` 角色拥有的可抛弃 `scopeweaver_test_<pid>`，将 `SCOPEWEAVER_TEST_DSN` 指向该数据库，再由 `SCOPEWEAVER_TEST_DSN` 指定测试连接，运行 `go test ./db/ ./server/ ./agent/ -count=1`，并在结束时删除数据库，即使测试失败亦同。可覆写 `TEST_DB_ROLE`、`TEST_DB_HOST`、`TEST_DB_NAME` 配合本地 PostgreSQL。库名必须以 `scopeweaver_test_` 开头，适配器 E2E 可用 `scopeweaver_adapter_`。
+`make test-db`（通过 `scripts/test-db.sh`）创建由 `sw_user_test` 角色拥有的可抛弃 `scantool_test_<pid>`，将 `SCANTOOL_TEST_DSN` 指向该数据库，再由 `SCANTOOL_TEST_DSN` 指定测试连接，运行 `go test ./db/ ./server/ ./agent/ -count=1`，并在结束时删除数据库，即使测试失败亦同。可覆写 `TEST_DB_ROLE`、`TEST_DB_HOST`、`TEST_DB_NAME` 配合本地 PostgreSQL。库名必须以 `scantool_test_` 开头，适配器 E2E 可用 `scantool_adapter_`。
 
-若要针对自行管理数据库运行部分测试，导出 `SCOPEWEAVER_TEST_DSN` 并直接呼叫 `go test`：
+若要针对自行管理数据库运行部分测试，导出 `SCANTOOL_TEST_DSN` 并直接呼叫 `go test`：
 
 
 
 ```bash
-export SCOPEWEAVER_TEST_DSN='postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable'
+export SCANTOOL_TEST_DSN='postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable'
 go test ./server/ -run TestSomething -count=1
 ```
 
@@ -410,7 +410,7 @@ Go 数量含父测试与子测试。13 原生略过为十个 Unix 自更新数�
 
 ## 历史验证 — 2026-10-03
 
-**2026-10-03** 记录的英／韩 ScopeWeaver 验证，基于上游 ARTEX `160fe13`，使用可抛弃 PostgreSQL 与本地数据。此为源代码交付，当时未发布二进位或容器映像。
+**2026-10-03** 记录的英／韩 ScanTool 验证，基于上游 ARTEX `160fe13`，使用可抛弃 PostgreSQL 与本地数据。此为源代码交付，当时未发布二进位或容器映像。
 
 | 检查 | 结果 |
 | --- | --- |
@@ -436,9 +436,9 @@ Go 数量含父测试与子测试。各包用独立数据库，初始化与一�
 
 ### 当时继承问题
 
-`TestGraphOverviewExpandsAssociatedCompanyScope` 在 ScopeWeaver 与未改上游皆因 `task scope missing: <nil>` 失败。测试预期图概览含详细范围，但上游 `06a43f3` 刻意精简。`75a706d` 改为 `TestGraphOverviewKeepsAssociatedCompanyScopeCompact`，检查精简概览并直接验证保存的公司范围。此后完整后端 CI 已通过。
+`TestGraphOverviewExpandsAssociatedCompanyScope` 在 ScanTool 与未改上游皆因 `task scope missing: <nil>` 失败。测试预期图概览含详细范围，但上游 `06a43f3` 刻意精简。`75a706d` 改为 `TestGraphOverviewKeepsAssociatedCompanyScopeCompact`，检查精简概览并直接验证保存的公司范围。此后完整后端 CI 已通过。
 
-上游验证曾在 `TestTaskMetadataPatchReturnsRenameAndPin` 出现间歇暂存目录清理失败；最终 ScopeWeaver server 运行通过，未以无关生命周期变更隐藏。
+上游验证曾在 `TestTaskMetadataPatchReturnsRenameAndPin` 出现间歇暂存目录清理失败；最终 ScanTool server 运行通过，未以无关生命周期变更隐藏。
 
 上游 mock 预览无通知元数据 mock，因此通知页报错。**真实后端的通知页与新增通道表单在两语皆通过**，验证未传送通知。
 
@@ -449,11 +449,11 @@ v0.1.0 记录 **14 个 npm audit 问题：1 严重、9 高、4 中**。框架／
 ### 历史范围与限制
 
 - 选择性 `TestLiveContextReview` 需私人外部供应商配置，未运行。无付费模型、外部目标扫描或真实通知。
-- GLM 测试仅证明本地契约，不代表帐号存取／供应商可用。Coding Plan 仅支持官方工具，ScopeWeaver 未列入，见[供应商配置](llm-providers.md)。
+- GLM 测试仅证明本地契约，不代表帐号存取／供应商可用。Coding Plan 仅支持官方工具，ScanTool 未列入，见[供应商配置](llm-providers.md)。
 - 未验证 Docker 映像／Windows 批次运行；封装数据不代表真实 Windows 测试。
 - 配置进入已验证路由，但一次等待 window load 逾时；之后以真实 API 确认初始化与新密码。
 - 用户文字、保存证据、编辑提示词、传输识别码、旧剖析标记、Unicode 数据与上游原画面均保留。英／韩应用不翻译任意用户数据或第三方工具输出。
-- `sidequestion/` 历史验证描述上游工作，不是新的 ScopeWeaver 运行。
+- `sidequestion/` 历史验证描述上游工作，不是新的 ScanTool 运行。
 
 目前远程检查见 [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml)。
 

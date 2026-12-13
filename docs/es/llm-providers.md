@@ -2,7 +2,7 @@
 
 [English](../llm-providers.md) · [한국어](../ko/llm-providers.md) · [简体中文](../zh-Hans/llm-providers.md) · [繁體中文](../zh-Hant/llm-providers.md) · [日本語](../ja/llm-providers.md) · Español
 
-ScopeWeaver admite **Anthropic**, **OpenAI Chat Completions**, **OpenAI Responses**, **Ollama** nativo y el **puente OpenCode SDK** opcional. Los cuatro formatos anteriores conservan URL base, proxy, cabecera de sesión, reintentos, frecuencia y concurrencia; los proveedores de nube, pasarelas y servidores OpenAI compatibles siguen funcionando. SDK usa credenciales independientes y los límites descritos abajo; no sustituye API/OpenCode Go.
+ScanTool admite **Anthropic**, **OpenAI Chat Completions**, **OpenAI Responses**, **Ollama** nativo y el **puente OpenCode SDK** opcional. Los cuatro formatos anteriores conservan URL base, proxy, cabecera de sesión, reintentos, frecuencia y concurrencia; los proveedores de nube, pasarelas y servidores OpenAI compatibles siguen funcionando. SDK usa credenciales independientes y los límites descritos abajo; no sustituye API/OpenCode Go.
 
 La plantilla SDK tampoco hace solicitudes; el descubrimiento requiere pulsar **Cargar modelos** explícitamente.
 
@@ -14,7 +14,7 @@ Una plantilla rellena el **formulario de un perfil nuevo** sin guardar credencia
 
 Vista previa de plantilla sin clave API introducida; no es una conexión real al proveedor.
 
-Abre **LLM → Nuevo → Plantilla de configuración**. Elige **API general (recomendada)** para facturación API o **Coding Plan (referencia)** solo tras obtener autorización de Z.ai para ScopeWeaver.
+Abre **LLM → Nuevo → Plantilla de configuración**. Elige **API general (recomendada)** para facturación API o **Coding Plan (referencia)** solo tras obtener autorización de Z.ai para ScanTool.
 
 | Campo | API general | Referencia Coding Plan |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Los endpoints y la facturación son distintos: el uso de la API general es indep
 
 GLM-5.3 acepta texto, tiene ventana de contexto de 1M de tokens y requiere razonamiento activado. Los esfuerzos admitidos son `low`, `high` y `max`; esta plantilla usa `low`, que [midió](#efecto-medido-aproximación-glm) mucho menos de la mitad de tokens de `max` en una tarea pequeña con el mismo hallazgo. Auméntalo para tareas difíciles. El campo de modelo sigue editable; revisa razonamiento y contexto al elegir otro. Consulta la [guía oficial GLM-5.3](https://docs.z.ai/guides/llm/glm-5.3).
 
-**Límite de compatibilidad Coding Plan:** Z.ai limita Coding Plan a herramientas oficialmente compatibles. ScopeWeaver no figura; una plantilla de endpoint no establece permiso ni compatibilidad. Obtén autorización de Z.ai antes de usarlo aquí. Consulta [integración de herramientas](https://docs.z.ai/devpack/tool/others) y [política de uso](https://docs.z.ai/devpack/usage-policy). ScopeWeaver no suplanta herramientas compatibles ni cambia endpoints de facturación automáticamente.
+**Límite de compatibilidad Coding Plan:** Z.ai limita Coding Plan a herramientas oficialmente compatibles. ScanTool no figura; una plantilla de endpoint no establece permiso ni compatibilidad. Obtén autorización de Z.ai antes de usarlo aquí. Consulta [integración de herramientas](https://docs.z.ai/devpack/tool/others) y [política de uso](https://docs.z.ai/devpack/usage-policy). ScanTool no suplanta herramientas compatibles ni cambia endpoints de facturación automáticamente.
 
 Introduce nombre de perfil y tu clave API. Aplicar cualquiera de las plantillas conserva nombre, clave, proxy, cabecera de sesión y preferencias ajenas ya introducidas. Guarda cuando esté listo; un perfil nuevo se activa por separado. Los controles existentes **Probar conexión** y **Cargar modelos** hacen solicitudes reales solo al pulsarlos; este cambio no realiza pruebas reales de proveedor.
 
@@ -40,9 +40,9 @@ Verificado con documentación oficial el **2026-10-03**. La disponibilidad, dere
 
 ## Puente OpenCode SDK
 
-`opencode-sdk` es un formato de perfil opcional e independiente, no la API HTTP interna de OpenCode. El entorno Norma de ScopeWeaver conserva conversación, herramientas, aprobaciones, alcance, reintentos y compactación. El puente solo transmite un paso del modelo y captura solicitudes de herramientas del anfitrión.
+`opencode-sdk` es un formato de perfil opcional e independiente, no la API HTTP interna de OpenCode. El entorno Norma de ScanTool conserva conversación, herramientas, aprobaciones, alcance, reintentos y compactación. El puente solo transmite un paso del modelo y captura solicitudes de herramientas del anfitrión.
 
-| `SCOPEWEAVER_OPENCODE_RUNTIME` | Entorno fijado | Límites de argumentos e historial |
+| `SCANTOOL_OPENCODE_RUNTIME` | Entorno fijado | Límites de argumentos e historial |
 | --- | --- | --- |
 | `native` (predeterminado) | CLI, cliente y SDK oficiales **2.3.0** | Conserva JSON original de argumentos, incluidos enteros de 64 bits, en respuestas e historial. Rechaza números inseguros fuera de los argumentos originales autoritativos. |
 | `legacy` | SDK y CLI **1.19.4** | JSON estructuralmente válido y representable con seguridad; enteros de valor absoluto no superior a **9,007,199,254,740,991**. Puede normalizar espacios y escapes HTML/Unicode equivalentes, sin conservar bytes originales. Rechaza enteros inseguros e historial opaco/firmado de razonamiento. Usa `native` para fidelidad de argumentos originales. |
@@ -51,25 +51,25 @@ El modo nativo usa el CLI auténtico fijado con `serve --stdio` y `run --server 
 
 Los proveedores personalizados heredados usan un mapeo explícito compatible con OpenAI. **Ninguno de los dos entornos admite Windows**, porque no está implementada la limpieza necesaria del árbol POSIX. La verificación local del entorno cubre **macOS arm64**. CI ejecuta pruebas con el entorno real en **Linux x64**; no se afirma que otras plataformas estén verificadas. Las versiones SDK no probadas requieren verificación independiente.
 
-Sigue el [inicio del adaptador](../../adapters/opencode-sdk/README.es.md) con **Bun 1.3.14**. El puente tiene configuración propia y no importa credenciales guardadas de OpenCode ni de nube. Define un `SCOPEWEAVER_OPENCODE_TOKEN` independiente de al menos **32 caracteres no blancos** y úsalo en **LLM → Nuevo → Plantilla de configuración → Puente OpenCode SDK**. No pegues una clave API de OpenCode Go/Console.
+Sigue el [inicio del adaptador](../../adapters/opencode-sdk/README.es.md) con **Bun 1.3.14**. El puente tiene configuración propia y no importa credenciales guardadas de OpenCode ni de nube. Define un `SCANTOOL_OPENCODE_TOKEN` independiente de al menos **32 caracteres no blancos** y úsalo en **LLM → Nuevo → Plantilla de configuración → Puente OpenCode SDK**. No pegues una clave API de OpenCode Go/Console.
 
 ```sh
 cd adapters/opencode-sdk
 bun install --frozen-lockfile --ignore-scripts
-export SCOPEWEAVER_OPENCODE_TOKEN="$(openssl rand -hex 32)"
+export SCANTOOL_OPENCODE_TOKEN="$(openssl rand -hex 32)"
 bun run start
 ```
 
-Conserva el token para el campo **Token del puente**. El entorno predeterminado es `native`; define `SCOPEWEAVER_OPENCODE_RUNTIME=legacy` antes del inicio para elegir el antiguo. Escucha en `127.0.0.1:4097`. Para proveedores explícitos, usa un JSON dedicado mediante `SCOPEWEAVER_OPENCODE_PROVIDER_CONFIG`, siguiendo el esquema del adaptador, no un archivo de autenticación del usuario. Conserva las dependencias opcionales de plataforma.
+Conserva el token para el campo **Token del puente**. El entorno predeterminado es `native`; define `SCANTOOL_OPENCODE_RUNTIME=legacy` antes del inicio para elegir el antiguo. Escucha en `127.0.0.1:4097`. Para proveedores explícitos, usa un JSON dedicado mediante `SCANTOOL_OPENCODE_PROVIDER_CONFIG`, siguiendo el esquema del adaptador, no un archivo de autenticación del usuario. Conserva las dependencias opcionales de plataforma.
 
-`SCOPEWEAVER_OPENCODE_TIMEOUT_MS` admite **0–86,400,000 ms**, con **0** predeterminado bajo control de cancelación del anfitrión. La solicitud tiene un máximo de **16 MiB** y el exceso falla explícitamente. Los demás límites de salida y limpieza están en la guía del adaptador.
+`SCANTOOL_OPENCODE_TIMEOUT_MS` admite **0–86,400,000 ms**, con **0** predeterminado bajo control de cancelación del anfitrión. La solicitud tiene un máximo de **16 MiB** y el exceso falla explícitamente. Los demás límites de salida y limpieza están en la guía del adaptador.
 
 | Campo | Valor |
 | --- | --- |
 | Formato | `opencode-sdk` |
 | URL del puente | `http://127.0.0.1:4097` |
 | Modelo | `providerID/modelID`, mediante **Cargar modelos** o entrada explícita |
-| Token del puente | `SCOPEWEAVER_OPENCODE_TOKEN`, no una clave API de nube |
+| Token del puente | `SCANTOOL_OPENCODE_TOKEN`, no una clave API de nube |
 | Streaming | Activado, con el entorno fijado seleccionado |
 | Razonamiento / esfuerzo | Omitidos por la plantilla; usa solo valores admitidos por el modelo |
 | Límite de salida | `0` usa el valor existente de la ruta del anfitrión; el puente aplica el límite declarado menor del modelo |
@@ -81,7 +81,7 @@ La plantilla borra claves de nube sin guardar, deja el modelo vacío y **no desc
 
 Al editar, un token vacío conserva el guardado solo en el mismo endpoint SDK. Cambiar URL borra el token introducido; cambiar endpoint o formato con token vacío no reutiliza credenciales. `localhost`, `127.0.0.1` y `::1` son ámbitos distintos. ID y límites de salida proceden de metadatos actuales. El razonamiento depende del proveedor/modelo y falla explícitamente si no es compatible.
 
-**Red y cuentas:** el puente loopback debe compartir el espacio de nombres de red con ScopeWeaver; localhost dentro de un contenedor es el propio contenedor. El destino puede ser nube, por lo que el modo **LLM solo local** rechaza SDK. El puente no admite proxies; configura la conectividad del proveedor en el puente. Un ID gratuito no demuestra derechos de suscripción, continuidad ni uso ilimitado; revisa términos y límites. No selecciona alternativas de pago ni importa cuentas. La política de failover configurada por el anfitrión es independiente. Los perfiles API/OpenCode Go existentes siguen separados.
+**Red y cuentas:** el puente loopback debe compartir el espacio de nombres de red con ScanTool; localhost dentro de un contenedor es el propio contenedor. El destino puede ser nube, por lo que el modo **LLM solo local** rechaza SDK. El puente no admite proxies; configura la conectividad del proveedor en el puente. Un ID gratuito no demuestra derechos de suscripción, continuidad ni uso ilimitado; revisa términos y límites. No selecciona alternativas de pago ni importa cuentas. La política de failover configurada por el anfitrión es independiente. Los perfiles API/OpenCode Go existentes siguen separados.
 
 **Preparar una degradación:** la restricción de formato `CHECK` de la base de datos añade `opencode-sdk`. Un binario anterior no arranca mientras queden perfiles SDK. Respalda la base y usa la versión actual para convertirlos a un formato antiguo admitido o eliminarlos antes de degradar. La verificación previa usó bases desechables, sin migrar producción.
 
@@ -100,19 +100,19 @@ Abre **LLM → Nuevo → Plantilla de configuración** y elige **OpenCode Go · 
 | Límite de salida | `16384`, enviado como `max_tokens` |
 | Cabecera de sesión | `x-opencode-session` (obligatoria en la pasarela; la plantilla la rellena) |
 
-La pasarela es compatible con OpenAI: la definición de proveedor de opencode 1.18.5 (`opencode-go`) usa `@ai-sdk/openai-compatible` en `https://opencode.ai/zen/go/v1` con la clave de entorno `OPENCODE_API_KEY` (comprobado el 2026-10-20). Los modelos GLM aceptan esfuerzo `low`, `high` y `max`; esta plantilla rellena deliberadamente `max` a petición del operador, por lo que se espera el mayor uso de tokens de razonamiento. **Cargar modelos** lee la lista de la pasarela; el campo sigue editable para otros ID como `qwen3.7-plus`. Cada solicitud debe llevar `x-opencode-session` (sin ella responde `400 MissingSessionID`); la plantilla rellena la **Cabecera de sesión** del perfil con ese nombre y ScopeWeaver envía sus propios ID de sesión como valor.
+La pasarela es compatible con OpenAI: la definición de proveedor de opencode 1.18.5 (`opencode-go`) usa `@ai-sdk/openai-compatible` en `https://opencode.ai/zen/go/v1` con la clave de entorno `OPENCODE_API_KEY` (comprobado el 2026-10-20). Los modelos GLM aceptan esfuerzo `low`, `high` y `max`; esta plantilla rellena deliberadamente `max` a petición del operador, por lo que se espera el mayor uso de tokens de razonamiento. **Cargar modelos** lee la lista de la pasarela; el campo sigue editable para otros ID como `qwen3.7-plus`. Cada solicitud debe llevar `x-opencode-session` (sin ella responde `400 MissingSessionID`); la plantilla rellena la **Cabecera de sesión** del perfil con ese nombre y ScanTool envía sus propios ID de sesión como valor.
 
-**Credenciales y condiciones:** la clave pertenece a tu suscripción opencode; opencode la guarda en su archivo de autenticación, que ScopeWeaver nunca lee. Pega la clave en el perfil o establece `OPENCODE_API_KEY`. Se rige por las condiciones de suscripción de opencode: confirma que se permite usarla desde otra herramienta antes de guardar. Como con Z.ai Coding Plan, una plantilla aquí no establece permiso.
+**Credenciales y condiciones:** la clave pertenece a tu suscripción opencode; opencode la guarda en su archivo de autenticación, que ScanTool nunca lee. Pega la clave en el perfil o establece `OPENCODE_API_KEY`. Se rige por las condiciones de suscripción de opencode: confirma que se permite usarla desde otra herramienta antes de guardar. Como con Z.ai Coding Plan, una plantilla aquí no establece permiso.
 
 Configuración de entorno:
 
 ```bash
-SCOPEWEAVER_LLM_PROVIDER=opencode-go
-SCOPEWEAVER_LLM_MODEL=glm-5.3-flash
-# Key: OPENCODE_API_KEY is used when no generic key is set; SCOPEWEAVER_LLM_API_KEY overrides.
+SCANTOOL_LLM_PROVIDER=opencode-go
+SCANTOOL_LLM_MODEL=glm-5.3-flash
+# Key: OPENCODE_API_KEY is used when no generic key is set; SCANTOOL_LLM_API_KEY overrides.
 ```
 
-`SCOPEWEAVER_LLM_PROVIDER=opencode-go` se resuelve al formato de protocolo OpenAI Chat Completions; la URL base y el modelo no definidos usan los valores de la tabla anterior.
+`SCANTOOL_LLM_PROVIDER=opencode-go` se resuelve al formato de protocolo OpenAI Chat Completions; la URL base y el modelo no definidos usan los valores de la tabla anterior.
 
 ## Cheaper Inference (pasarela compatible con OpenAI)
 
@@ -162,7 +162,7 @@ Abre **LLM → Nuevo → Plantilla de configuración** y elige una entrada *(eco
 Estas reglas solo se aplican a ID de modelo `claude-…-5-5` (o instantánea fechada `claude-…-5-5-YYYYMMDD`) en el host oficial (`https://api.anthropic.com` o URL base vacía).
 
 - Pensamiento vacío (**Omitir**) ahora envía `thinking: {type: adaptive, display: summarized}`. La nueva opción **Adaptativo** envía lo mismo; **Activado** (`enabled`) también recibe `display: summarized`.
-- En bucles de herramientas, los bloques de pensamiento se repiten con sus llamadas, incluidos texto vacío y `redacted_thinking`. ScopeWeaver los conserva en memoria para las 128 llamadas más recientes (máximo 4 MiB) por proveedor; los bloques con texto resumido también se guardan en el historial, pero los vacíos o redactados no sobreviven a un reinicio durante el bucle.
+- En bucles de herramientas, los bloques de pensamiento se repiten con sus llamadas, incluidos texto vacío y `redacted_thinking`. ScanTool los conserva en memoria para las 128 llamadas más recientes (máximo 4 MiB) por proveedor; los bloques con texto resumido también se guardan en el historial, pero los vacíos o redactados no sobreviven a un reinicio durante el bucle.
 - Las llamadas de resumen y juez ya no envían `temperature`. También omiten su pensamiento `disabled` para Sonnet, Opus y Haiku con esfuerzo `xhigh` o `max`, que lo rechazan; se aplica en su lugar el pensamiento del perfil.
 - Un perfil en **Desactivado** (`disabled`) sigue enviando `disabled` en turnos de agente; Sonnet y Opus 5.5 necesitan **Omitir** o **Adaptativo**.
 - Los endpoints Anthropic compatibles de terceros (DeepSeek, Kimi, Z.ai) y otros ID de modelo no cambian: el pensamiento vacío se sigue omitiendo.
@@ -179,7 +179,7 @@ Una tarea pequeña (tres rutas en objetivo local con un secreto sin autenticaci�
 
 - Económico frente a referencia: 54% menos tokens de entrada + salida y 65% menos créditos en la mediana; cada ejecución económica fue menor que la referencia más barata. La llamada mayor usó 13,287 tokens de entrada y 3,829 de salida, sin alcanzar ventana 200K ni límite de salida: el ahorro aquí viene del esfuerzo `low`. El límite y ventana acotan tareas mayores y no se midieron. Dispersión mayor/menor: 1.25× referencia, 1.10× económico.
 - Reparto por función: créditos de referencia: trabajador 29.6%, planificador 29.3%, redactor 29.1%, preparación de objetivos 12.0%; económicos: redactor 38.8%, planificador 34.1%, trabajador 20.2%, preparación 6.9%. No hubo compresión ni llamadas de resumen de sesión; juez y búsqueda web desactivados.
-- Proporción de entrada en caché: 85.2% referencia, 92.3% económico. Razonamiento: la salida, que lo incluye, supuso 39.3% de créditos de referencia y 23.4% de económicos; ScopeWeaver aún no registraba tokens de razonamiento por separado en esas ejecuciones.
+- Proporción de entrada en caché: 85.2% referencia, 92.3% económico. Razonamiento: la salida, que lo incluye, supuso 39.3% de créditos de referencia y 23.4% de económicos; ScanTool aún no registraba tokens de razonamiento por separado en esas ejecuciones.
 
 GLM-5.3 siempre piensa; estas ejecuciones no miden el efecto de desactivar pensamiento.
 
@@ -217,7 +217,7 @@ Un puente `codex exec` ejecutó la plantilla OpenAI (gpt-6-luna, Responses) en u
 
 **Caché de instrucciones:**
 
-- Claude: ScopeWeaver ahora marca siempre las instrucciones de sistema y esquemas previos de herramientas como almacenables en caché en sesiones de planificador, trabajador, agente principal y chat (incluido redactor). Toda otra solicitud de formato Anthropic con instrucciones de sistema sin límite marcado ahora marca todo el texto: preparación de objetivos, resúmenes de conversaciones/grafos, preparación de preguntas paralelas y juez. Si el texto es menor que el mínimo del modelo no se almacena aun con marcador. El primer uso de cada texto distinto escribe caché a 1.25× el precio de entrada; las llamadas posteriores dentro de su vigencia leen al precio de caché. Las instrucciones de trabajador varían por intención, por lo que cada intención escribe una vez. La posición de marcadores se verifica con pruebas; **el ahorro real no está verificado** (sin clave Claude).
+- Claude: ScanTool ahora marca siempre las instrucciones de sistema y esquemas previos de herramientas como almacenables en caché en sesiones de planificador, trabajador, agente principal y chat (incluido redactor). Toda otra solicitud de formato Anthropic con instrucciones de sistema sin límite marcado ahora marca todo el texto: preparación de objetivos, resúmenes de conversaciones/grafos, preparación de preguntas paralelas y juez. Si el texto es menor que el mínimo del modelo no se almacena aun con marcador. El primer uso de cada texto distinto escribe caché a 1.25× el precio de entrada; las llamadas posteriores dentro de su vigencia leen al precio de caché. Las instrucciones de trabajador varían por intención, por lo que cada intención escribe una vez. La posición de marcadores se verifica con pruebas; **el ahorro real no está verificado** (sin clave Claude).
 - DeepSeek, Kimi y Z.ai almacenan prefijos automáticamente. DeepSeek y Kimi documentan que sus endpoints compatibles con Anthropic ignoran marcadores de bloque. OpenAI, Qwen y OpenRouter (DeepSeek Flash) también almacenan prefijos coincidentes automáticamente.
 - Las pruebas confirman que turnos consecutivos de herramientas en una sesión conservan instrucciones de sistema y esquemas iguales y solo añaden historial en los tres formatos de nube. La compresión, cierre y herramientas diferidas recién desbloqueadas cambian el prefijo. Una plantilla editada con `{{.Now}}` cambia las instrucciones en cada ejecución.
 
@@ -235,10 +235,10 @@ Un puente `codex exec` ejecutó la plantilla OpenAI (gpt-6-luna, Responses) en u
 - Planificador: sesión nueva en cada activación (inicio, intención completada, hallazgo nuevo, latido inactivo), con varios turnos cada una.
 - El desglose de objetivos se ejecuta antes de planificar, hasta 8 turnos.
 - **Redactor de informes:** agente personalizado inicializado con desencadenante activo por cada llamada `report_finding`. Cada hallazgo inicia su conversación, hasta 5 en paralelo.
-- **Búsqueda web DeepSeek:** cada búsqueda es una llamada independiente con la clave del perfil activo (salida máxima 1024, hasta 3 búsquedas por llamada). Las búsquedas de agentes y prueba de búsqueda en ajustes ahora se registran en `llm_usage` con función `web_search`, nombre y modelo del perfil activo; no aparecen en grabaciones LLM. DeepSeek no documenta el formato de uso de esas respuestas, por lo que ScopeWeaver lee campos de estilo Anthropic. **Una respuesta sin trama de uso se registra con 0 tokens: se cuenta la llamada, sus tokens son desconocidos.** Comprueba los tokens facturados en la consola DeepSeek.
+- **Búsqueda web DeepSeek:** cada búsqueda es una llamada independiente con la clave del perfil activo (salida máxima 1024, hasta 3 búsquedas por llamada). Las búsquedas de agentes y prueba de búsqueda en ajustes ahora se registran en `llm_usage` con función `web_search`, nombre y modelo del perfil activo; no aparecen en grabaciones LLM. DeepSeek no documenta el formato de uso de esas respuestas, por lo que ScanTool lee campos de estilo Anthropic. **Una respuesta sin trama de uso se registra con 0 tokens: se cuenta la llamada, sus tokens son desconocidos.** Comprueba los tokens facturados en la consola DeepSeek.
 - Juez de aprobación (desactivado por defecto): una llamada por acción sin regla coincidente. Preguntas paralelas: solo a petición, hasta 12 llamadas de resumen antes de responder.
 - **Probar conexión** realiza una llamada real (salida máxima 8192) que no se registra.
-- Error contable corregido: las transmisiones de formato Anthropic (Claude y endpoints compatibles) sobrecontaban salida en `llm_usage`. Una transmisión de prueba con acumulados 10 y 20 se registraba como 30 en vez de 20. Solo se inflaban cifras de ScopeWeaver, no facturación del proveedor.
+- Error contable corregido: las transmisiones de formato Anthropic (Claude y endpoints compatibles) sobrecontaban salida en `llm_usage`. Una transmisión de prueba con acumulados 10 y 20 se registraba como 30 en vez de 20. Solo se inflaban cifras de ScanTool, no facturación del proveedor.
 - Corregido: los totales internos de sesión y transcripción también sobrecontaban salida transmitida (la misma transmisión de 10 y 20 contaba 30). Ahora cuentan 20. No son `llm_usage`; el exceso solo podía adelantar la compresión.
 - Corregido: las preguntas paralelas en perfiles OpenAI Responses se marcaban interrumpidas porque la transmisión no tenía evento de parada. Ahora `response.completed` termina normalmente; `response.incomplete` sigue marcando interrupción.
 
@@ -274,9 +274,9 @@ Las lecturas de caché se cuentan desde `prompt_tokens_details.cached_tokens`, `
 
 ## Ollama nativo (inferencia local)
 
-ScopeWeaver comunica con Ollama mediante su API nativa `/api/chat`. El endpoint compatible con OpenAI no permite fijar contexto ([compatibilidad OpenAI de Ollama](https://docs.ollama.com/api/openai-compatibility)), por lo que un perfil dirigido a `/v1` no garantiza `num_ctx`. El formato nativo lo envía en cada solicitud. Las URL base terminadas en `/v1`, `/api` o `/api/chat` se normalizan a la raíz del servidor.
+ScanTool comunica con Ollama mediante su API nativa `/api/chat`. El endpoint compatible con OpenAI no permite fijar contexto ([compatibilidad OpenAI de Ollama](https://docs.ollama.com/api/openai-compatibility)), por lo que un perfil dirigido a `/v1` no garantiza `num_ctx`. El formato nativo lo envía en cada solicitud. Las URL base terminadas en `/v1`, `/api` o `/api/chat` se normalizan a la raíz del servidor.
 
-El contexto predeterminado documentado de Ollama difiere entre páginas: las [FAQ](https://docs.ollama.com/faq) indican 4,096 tokens y la [página de contexto](https://docs.ollama.com/context-length) describe un valor según VRAM (unos 4K por debajo de 24 GiB, 32K para 24–48 GiB y 256K por encima). ScopeWeaver no depende por ello del valor del servidor.
+El contexto predeterminado documentado de Ollama difiere entre páginas: las [FAQ](https://docs.ollama.com/faq) indican 4,096 tokens y la [página de contexto](https://docs.ollama.com/context-length) describe un valor según VRAM (unos 4K por debajo de 24 GiB, 32K para 24–48 GiB y 256K por encima). ScanTool no depende por ello del valor del servidor.
 
 ### Plantillas
 
@@ -298,7 +298,7 @@ Elegir una plantilla Ollama lee `/api/tags` y metadatos del endpoint y elige un 
 
 **Comportamiento de clave API:** las plantillas Ollama y cambiar al formato Ollama borran una clave sin guardar antes de detectar. Conservan nombre del perfil, proxy, cabecera de sesión y otras preferencias, pero **borran cualquier clave API sin guardar** para no enviar credenciales de nube a un endpoint local. GLM sigue conservando la clave introducida. Deja la clave vacía para Ollama local; introduce token solo si lo requiere un proxy inverso delante de Ollama (se envía como `Authorization: Bearer`). Los perfiles sin clave se pueden probar, guardar, activar y usar en conmutación; la tarjeta muestra **No se necesita clave** en lugar del aviso de clave ausente. Al editar un perfil nativo guardado, una clave vacía conserva el token; cambiar un perfil de nube a Ollama con el campo vacío elimina la clave anterior.
 
-**Claves de otros formatos:** Anthropic y OpenAI requieren clave salvo URL base explícitamente local, cuyo host solo resuelve a loopback o direcciones privadas. Así, un servidor compatible local sin clave como vLLM o LM Studio funciona con clave vacía. ScopeWeaver envía entonces un marcador interno no secreto para que el SDK no herede `OPENAI_API_KEY` ni `ANTHROPIC_API_KEY` del entorno. Se rechaza un endpoint no local sin clave (*llm: API key required for non-local compatible endpoint*).
+**Claves de otros formatos:** Anthropic y OpenAI requieren clave salvo URL base explícitamente local, cuyo host solo resuelve a loopback o direcciones privadas. Así, un servidor compatible local sin clave como vLLM o LM Studio funciona con clave vacía. ScanTool envía entonces un marcador interno no secreto para que el SDK no herede `OPENAI_API_KEY` ni `ANTHROPIC_API_KEY` del entorno. Se rechaza un endpoint no local sin clave (*llm: API key required for non-local compatible endpoint*).
 
 ### Controles de contexto, salida y permanencia en memoria
 
@@ -315,7 +315,7 @@ Aumenta concurrencia solo si el servidor establece `OLLAMA_NUM_PARALLEL` por enc
 
 ### Protecciones durante la ejecución
 
-- **Precarga:** antes de la primera inferencia nativa, ScopeWeaver llama a `/api/show`, rechaza modelos sin `tools` y carga el modelo con una solicitud `/api/chat` vacía usando `num_ctx` y `keep_alive` del perfil. La precarga ocupa el mismo hueco de concurrencia.
+- **Precarga:** antes de la primera inferencia nativa, ScanTool llama a `/api/show`, rechaza modelos sin `tools` y carga el modelo con una solicitud `/api/chat` vacía usando `num_ctx` y `keep_alive` del perfil. La precarga ocupa el mismo hueco de concurrencia.
 - **Compresión:** con Ollama nativo y ventana de 64K o menor, se activa al 72% y conserva pares completos de llamada/resultado. Si se activa noa experimental, esta protección tiene prioridad: se omite noa y se emite un aviso. A 32K o menos, la parte de cada salida dada al modelo se limita a 16,384 **bytes** (16 KiB, medidos como `len(s)` del SDK, no caracteres Unicode); por encima de 32K hasta 64K, el límite es 32,768 bytes (32 KiB). La salida completa se conserva en un archivo auxiliar referenciado por el resultado. Los formatos de nube conservan compresión y noa existentes.
 - **Juez de aprobación:** prevalece un perfil de juez seleccionado explícitamente. Si no, se prefiere el perfil nativo real del agente/ejecución de origen (incluido vínculo, grupo o conmutación); origen de nube o ausente usa el activo. Para juez nativo, tiempo predeterminado **90 s** y fallo predeterminado **preguntar**. Prevalecen ajustes guardados; la aprobación de usuario sigue caducando a los 300 segundos con denegación por defecto. La salida nativa se restringe a esquema JSON decision/comment y se valida. El formulario no puede guardar hasta cargar correctamente su configuración del servidor.
 
@@ -328,13 +328,13 @@ Los formatos existentes siguen disponibles para estos servidores: elige **OpenAI
 
 ### Cargar modelos y Probar conexión
 
-**Cargar modelos** lee `/api/tags` y `/api/show`. Cada entrada muestra parámetros, cuantización e indicadores `tools` / `thinking` / `vision`. Si omite `tools`, muestra: *«Advertencia: este modelo no declara llamadas nativas a herramientas. Los agentes de ScopeWeaver las requieren para actualizar los grafos de activos y exploración»*. Los metadatos fallidos se muestran desconocidos, no ausentes.
+**Cargar modelos** lee `/api/tags` y `/api/show`. Cada entrada muestra parámetros, cuantización e indicadores `tools` / `thinking` / `vision`. Si omite `tools`, muestra: *«Advertencia: este modelo no declara llamadas nativas a herramientas. Los agentes de ScanTool las requieren para actualizar los grafos de activos y exploración»*. Los metadatos fallidos se muestran desconocidos, no ausentes.
 
-**Probar conexión** comprueba el modelo con `/api/show`, ejecuta una prueba de llamada a herramienta de un turno con `num_ctx`, `keep_alive` y `num_predict`, y lee `/api/ps`. Muestra si el contexto asignado cubre la petición, si volvió una llamada, tiempo de carga en frío en milisegundos y velocidad en tokens/s. Un modelo ausente muestra el comando exacto para el servidor, por ejemplo `ollama pull qwen2.5-coder:32b`. ScopeWeaver no descarga modelos ni crea Modelfiles.
+**Probar conexión** comprueba el modelo con `/api/show`, ejecuta una prueba de llamada a herramienta de un turno con `num_ctx`, `keep_alive` y `num_predict`, y lee `/api/ps`. Muestra si el contexto asignado cubre la petición, si volvió una llamada, tiempo de carga en frío en milisegundos y velocidad en tokens/s. Un modelo ausente muestra el comando exacto para el servidor, por ejemplo `ollama pull qwen2.5-coder:32b`. ScanTool no descarga modelos ni crea Modelfiles.
 
 ### Enrutamiento de host y contenedor
 
-| Ejecución de ScopeWeaver | Ejecución de Ollama | URL base |
+| Ejecución de ScanTool | Ejecución de Ollama | URL base |
 | --- | --- | --- |
 | En el host | En el mismo host | `http://127.0.0.1:11434` |
 | En Docker Compose | En el host | `http://host.docker.internal:11434` |
@@ -346,31 +346,31 @@ Dentro de un contenedor, `127.0.0.1` es el propio contenedor. Compose asigna `ho
 
 ### Política de red (`local_llm_only`)
 
-Desactivada por defecto; los proveedores de nube siguen disponibles. Actívala en **Configuración del sistema → Red LLM exclusivamente local** o con `SCOPEWEAVER_LOCAL_LLM_ONLY=true`. Al activarla:
+Desactivada por defecto; los proveedores de nube siguen disponibles. Actívala en **Configuración del sistema → Red LLM exclusivamente local** o con `SCANTOOL_LOCAL_LLM_ONLY=true`. Al activarla:
 
 - HTTP de LLM (inferencia, listas, pruebas de conexión, precarga y juez) permite **loopback y CIDR de confianza explícitos** (`local_llm_allowed_cidrs`). IPv4 privado, IPv6 ULA, LAN y Docker ya no son de confianza implícita. Añade solo direcciones de servidores de inferencia que controles, preferiblemente `/32` para IPv4 o `/128` para IPv6.
 - Las direcciones de enlace local, multidifusión y sin especificar siempre se rechazan, incluso en un CIDR de confianza. Se comprueban todas las direcciones resueltas de nombres DNS al abrir conexión; todas deben estar permitidas. Se rechazan todas las redirecciones y proxies de perfiles LLM.
 - **Se bloquean búsqueda web de agentes (todos los motores), pruebas de conexión de búsqueda, comprobaciones y descargas de actualizaciones.** La pantalla distingue esta política intencionada de un fallo de red. Siguen disponibles estado local, progreso y reversión; no se devuelve información remota almacenada para eludir la política.
 - Los cambios se aplican sin reiniciar, incluso a sesiones existentes. Una descarga admitida antes de activar el modo se detiene en la siguiente operación de red/lectura de cuerpo protegida y elimina la preparación parcial; el tráfico ya enviado no puede recuperarse.
-- Los CIDR de `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS` (o `ARTEX_LOCAL_LLM_ALLOWED_CIDRS` conservado) también se aplican, no se copian a la lista guardada ni se editan en la interfaz. Un `true` en entorno establece un mínimo que la interfaz no puede desactivar.
+- Los CIDR de `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS` (o `ARTEX_LOCAL_LLM_ALLOWED_CIDRS` conservado) también se aplican, no se copian a la lista guardada ni se editan en la interfaz. Un `true` en entorno establece un mínimo que la interfaz no puede desactivar.
 - El tráfico y herramientas de objetivos y el proxy global conservan conexión. Es una política de aplicación, no garantía criptográfica ni desconexión de todo el host.
 
-**Migración de perfiles estrictos LAN/Docker existentes:** `http://127.0.0.1:11434` en el mismo equipo no necesita CIDR. Un endpoint LAN como `http://192.168.1.20:11434` necesita `192.168.1.20/32`; una dirección IPv6 como `fd00::20` necesita `fd00::20/128`. Para Docker resuelve el nombre **desde el contenedor ScopeWeaver**, porque host y contenedor pueden ver direcciones diferentes:
+**Migración de perfiles estrictos LAN/Docker existentes:** `http://127.0.0.1:11434` en el mismo equipo no necesita CIDR. Un endpoint LAN como `http://192.168.1.20:11434` necesita `192.168.1.20/32`; una dirección IPv6 como `fd00::20` necesita `fd00::20/128`. Para Docker resuelve el nombre **desde el contenedor ScanTool**, porque host y contenedor pueden ver direcciones diferentes:
 
 ```bash
 # Existing Compose service; read its actual name resolution and network addresses.
-docker compose exec scopeweaver getent ahosts host.docker.internal
-docker compose exec scopeweaver getent ahosts ollama
+docker compose exec scantool getent ahosts host.docker.internal
+docker compose exec scantool getent ahosts ollama
 docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}} {{.GlobalIPv6Address}}{{end}}' "$(docker compose ps -q ollama)"
 ```
 
-Si la imagen no tiene `getent`, inspecciona la asignación host-gateway con `docker compose exec scopeweaver cat /etc/hosts` y la dirección del contenedor Ollama con `docker inspect`. Usa la IP de inferencia realmente alcanzada por ScopeWeaver, no un ejemplo copiado ni toda una subred Docker. Añádela a **CIDR de confianza adicionales** o a la lista de entorno, por ejemplo `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`. Ni `host.docker.internal` ni `ollama` conceden confianza implícita. Comprueba tras recrear el servicio o cambiar su dirección; actualiza la lista restringida antes de reintentar **Cargar modelos** o **Probar conexión**.
+Si la imagen no tiene `getent`, inspecciona la asignación host-gateway con `docker compose exec scantool cat /etc/hosts` y la dirección del contenedor Ollama con `docker inspect`. Usa la IP de inferencia realmente alcanzada por ScanTool, no un ejemplo copiado ni toda una subred Docker. Añádela a **CIDR de confianza adicionales** o a la lista de entorno, por ejemplo `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32`. Ni `host.docker.internal` ni `ollama` conceden confianza implícita. Comprueba tras recrear el servicio o cambiar su dirección; actualiza la lista restringida antes de reintentar **Cargar modelos** o **Probar conexión**.
 
-ScopeWeaver no puede ver qué hace después un servidor Ollama. **Ollama puede reenviar solicitudes a sus modelos de nube**; Compose incluido establece `OLLAMA_NO_CLOUD=1`, pero Ollama del host o remoto debe desactivar la nube aparte (`OLLAMA_NO_CLOUD=1` o `disable_ollama_cloud` en `~/.ollama/server.json`, según las [FAQ](https://docs.ollama.com/faq)).
+ScanTool no puede ver qué hace después un servidor Ollama. **Ollama puede reenviar solicitudes a sus modelos de nube**; Compose incluido establece `OLLAMA_NO_CLOUD=1`, pero Ollama del host o remoto debe desactivar la nube aparte (`OLLAMA_NO_CLOUD=1` o `disable_ollama_cloud` en `~/.ollama/server.json`, según las [FAQ](https://docs.ollama.com/faq)).
 
 ### Entorno y configuración
 
-`SCOPEWEAVER_LLM_*` prevalece sobre `ARTEX_LLM_*`; una variable moderna explícitamente vacía también sustituye a la antigua. Ambas prevalecen sobre el bloque `llm` de `config.json` (ruta desde `SCOPEWEAVER_CONFIG` o `ARTEX_CONFIG`).
+`SCANTOOL_LLM_*` prevalece sobre `ARTEX_LLM_*`; una variable moderna explícitamente vacía también sustituye a la antigua. Ambas prevalecen sobre el bloque `llm` de `config.json` (ruta desde `SCANTOOL_CONFIG` o `ARTEX_CONFIG`).
 
 | Sufijo | Significado |
 | --- | --- |
@@ -380,24 +380,24 @@ ScopeWeaver no puede ver qué hace después un servidor Ollama. **Ollama puede r
 | `CONTEXT_WINDOW_K`, `MAX_TOKENS`, `KEEP_ALIVE`, `MAX_CONCURRENT` | Controles descritos arriba |
 | `THINKING_TYPE`, `REASONING_EFFORT`, `STREAM` | Opciones existentes de razonamiento y transmisión |
 
-Variables de política: `SCOPEWEAVER_LOCAL_LLM_ONLY` / `ARTEX_LOCAL_LLM_ONLY` y `SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS` / `ARTEX_LOCAL_LLM_ALLOWED_CIDRS` separados por comas.
+Variables de política: `SCANTOOL_LOCAL_LLM_ONLY` / `ARTEX_LOCAL_LLM_ONLY` y `SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS` / `ARTEX_LOCAL_LLM_ALLOWED_CIDRS` separados por comas.
 
-Al iniciar, Anthropic y OpenAI usan `ANTHROPIC_API_KEY` u `OPENAI_API_KEY` si no hay clave genérica configurada, también en pasarelas locales autenticadas. `opencode-go` usa `OPENCODE_API_KEY`, nunca `OPENAI_API_KEY`, y se infiere si solo está definida `OPENCODE_API_KEY`. Para iniciar deliberadamente un perfil local sin clave estando definidas esas claves, establece explícitamente `SCOPEWEAVER_LLM_API_KEY=` (o `ARTEX_LLM_API_KEY=`). Sustituye credenciales del archivo y evita recurrir a la clave del proveedor. Ollama nativo solo recurre a `OLLAMA_API_KEY`, nunca a claves Anthropic, OpenAI ni OpenCode.
+Al iniciar, Anthropic y OpenAI usan `ANTHROPIC_API_KEY` u `OPENAI_API_KEY` si no hay clave genérica configurada, también en pasarelas locales autenticadas. `opencode-go` usa `OPENCODE_API_KEY`, nunca `OPENAI_API_KEY`, y se infiere si solo está definida `OPENCODE_API_KEY`. Para iniciar deliberadamente un perfil local sin clave estando definidas esas claves, establece explícitamente `SCANTOOL_LLM_API_KEY=` (o `ARTEX_LLM_API_KEY=`). Sustituye credenciales del archivo y evita recurrir a la clave del proveedor. Ollama nativo solo recurre a `OLLAMA_API_KEY`, nunca a claves Anthropic, OpenAI ni OpenCode.
 
 Guardar un perfil nuevo de interfaz con clave vacía no importa credenciales del entorno. **Probar conexión** con clave vacía puede reutilizar la guardada si se proporciona ID de perfil. Sin ID, una prueba local Anthropic/OpenAI reutiliza la activa solo si coinciden formato, URL base normalizada y proxy, también en borradores nuevos. Otro endpoint local, formato o proxy no hereda la activa; Ollama nativo nunca hereda clave de nube activa. Las pruebas no locales existentes conservan su alternativa de clave activa.
 
 ```bash
-# .env for ScopeWeaver in Docker with Ollama on the host
+# .env for ScanTool in Docker with Ollama on the host
 # Replace your-installed-tool-model with a tool-capable tag shown by Load models.
-SCOPEWEAVER_LLM_PROVIDER=ollama
-SCOPEWEAVER_LLM_BASE_URL=http://host.docker.internal:11434
-SCOPEWEAVER_LLM_MODEL=your-installed-tool-model
-SCOPEWEAVER_LLM_CONTEXT_WINDOW_K=32
-SCOPEWEAVER_LLM_MAX_CONCURRENT=1
-SCOPEWEAVER_LLM_KEEP_ALIVE=30m
-SCOPEWEAVER_LLM_MAX_TOKENS=4096
-SCOPEWEAVER_LOCAL_LLM_ONLY=false   # add the actual host /32 or /128 before enabling strict mode
-# SCOPEWEAVER_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # replace with the resolved inference IP
+SCANTOOL_LLM_PROVIDER=ollama
+SCANTOOL_LLM_BASE_URL=http://host.docker.internal:11434
+SCANTOOL_LLM_MODEL=your-installed-tool-model
+SCANTOOL_LLM_CONTEXT_WINDOW_K=32
+SCANTOOL_LLM_MAX_CONCURRENT=1
+SCANTOOL_LLM_KEEP_ALIVE=30m
+SCANTOOL_LLM_MAX_TOKENS=4096
+SCANTOOL_LOCAL_LLM_ONLY=false   # add the actual host /32 or /128 before enabling strict mode
+# SCANTOOL_LOCAL_LLM_ALLOWED_CIDRS=192.168.1.20/32  # replace with the resolved inference IP
 ```
 
 ```json
@@ -431,7 +431,7 @@ Las plantillas eligen modelos instalados en el servidor seleccionado y usan cont
 
 ### Modelos candidatos
 
-Solo se listan modelos cuya página de [biblioteca Ollama](https://ollama.com/library) indica capacidad `tools` (comprobado el 2026-10-15). Los tamaños descargados usan cuantización predeterminada. **La orientación de memoria es estimada**: pesos más caché KV que crece con contexto y solicitudes paralelas. ScopeWeaver no ha medido estos modelos/hardware y la calidad de llamadas varía.
+Solo se listan modelos cuya página de [biblioteca Ollama](https://ollama.com/library) indica capacidad `tools` (comprobado el 2026-10-15). Los tamaños descargados usan cuantización predeterminada. **La orientación de memoria es estimada**: pesos más caché KV que crece con contexto y solicitudes paralelas. ScanTool no ha medido estos modelos/hardware y la calidad de llamadas varía.
 
 | Modelo | Descarga | Notas |
 | --- | --- | --- |
@@ -445,6 +445,6 @@ Solo se listan modelos cuya página de [biblioteca Ollama](https://ollama.com/li
 
 **Limitación observada (2026-10-15):** declarar `tools` no garantiza llamadas en el protocolo. En pruebas de rama, `qwen2.5-coder:7b` escribió JSON de herramientas como texto plano y no ejecutó herramientas; `qwen3:4b` pasó el diagnóstico pero no completó tareas autónomas largas. Considera los modelos pequeños sin validar como agente principal; consulta [Verificación](VERIFICATION.md#la-fiabilidad-de-tareas-autónomas-no-está-validada).
 
-Las restricciones del [README](../../README.es.md) siguen vigentes: ejecuta ScopeWeaver solo en un entorno aislado local, elijas el proveedor que elijas.
+Las restricciones del [README](../../README.es.md) siguen vigentes: ejecuta ScanTool solo en un entorno aislado local, elijas el proveedor que elijas.
 
 [Guía en coreano](../ko/llm-providers.md)

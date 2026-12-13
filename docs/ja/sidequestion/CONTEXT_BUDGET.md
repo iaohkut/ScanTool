@@ -16,13 +16,13 @@
 - [OpenCode のセッション圧縮](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/compaction.ts): 要求全体を推定し、出力・バッファーを予約し、最近の内容と更新式の要約を組み合わせ、ツールなしで要約を要求します。この実装の既定値は、最近のコンテキスト 8000 トークン、要約出力 4096 トークンです。
 - [OpenCode の超過からの復旧](https://github.com/anomalyco/opencode/blob/b3f1a96c6dd7adeb28b36dd11add1998fc84d67b/packages/core/src/session/runner/llm.ts): アシスタントの出力開始前のみ復旧を試み、復旧した呼び出しは同じ復旧経路に再進入しません。
 
-ARTEX は、出力予算の分離、最近の内容と更新式の要約、回数を制限した復旧を取り入れました。Grok のテキスト抜粋ではなく、norma v0.3.6 の構造化メッセージとツールの対を保持しました。OpenCode 方式のメインセッション圧縮イベントは、ARTEX のメイン会話記録には書き込みませんでした。ScopeWeaver はこの設計を保持します。参照バージョンは過去の実装を示します。
+ARTEX は、出力予算の分離、最近の内容と更新式の要約、回数を制限した復旧を取り入れました。Grok のテキスト抜粋ではなく、norma v0.3.6 の構造化メッセージとツールの対を保持しました。OpenCode 方式のメインセッション圧縮イベントは、ARTEX のメイン会話記録には書き込みませんでした。ScanTool はこの設計を保持します。参照バージョンは過去の実装を示します。
 
 <a id="request-budget-and-execution"></a>
 ## 要求の予算と実行
 
 - メッセージには、norma のコンテンツブロックの UTF-8 バイト推定に 4/3 の余裕を加え、システム指示、ツールスキーマ、メッセージラッパーの負荷を含めます。正確なモデルのトークン数ではなく、推定です。
-- 補足の出力は既定で最大 8192 トークンとし、メイン設定の出力上限を超えません。`SCOPEWEAVER_BTW_MAX_OUTPUT_TOKENS` は、サーバー側の上限を 256～32768 で受け付けます。既定モデルやメインタスクのパラメーターは変更しません。
+- 補足の出力は既定で最大 8192 トークンとし、メイン設定の出力上限を超えません。`SCANTOOL_BTW_MAX_OUTPUT_TOKENS` は、サーバー側の上限を 256～32768 で受け付けます。既定モデルやメインタスクのパラメーターは変更しません。
 - 入力予算は、コンテキストウィンドウから出力上限と安全余裕を引いた値です。不明なウィンドウには、プラットフォームの既定値 200K を使います。安全余裕はウィンドウの 5% で、128～8192 トークンに制限します。
 - 成功したやり取りは、序数の昇順で最大 20 件ずつ読み込みます。元のやり取りを最大 20 件保持し、入力予算の 4 分の 1 または 16K トークンを超えません。
 - 超過したやり取りは、履歴の出典とコンテキスト時刻を伴う更新式の要約に反映します。古いアシスタントの回答は新しいツールの証拠ではなく、矛盾する場合は最新のメインスナップショットを優先します。
@@ -43,7 +43,7 @@ POST はバックグラウンドの準備・圧縮前に要求を受理して返
 <a id="historical-verification-record"></a>
 ## 過去の検証記録
 
-以下は 2026-09-11 の修正時に記録した上流の結果で、新しい ScopeWeaver の結果ではありません。
+以下は 2026-09-11 の修正時に記録した上流の結果で、新しい ScanTool の結果ではありません。
 
 - 19/20/21/50 件の再生、20 件より古い結論の保持、再起動後の要約キャッシュの再利用: 自動検査に合格。
 - 非常に長い中国語の回答・コードのコンテキスト、分割予算、ツールの対、未変更のスナップショット、新しいスナップショットでのキャッシュ無効化: 自動検査に合格。
@@ -59,9 +59,9 @@ POST はバックグラウンドの準備・圧縮前に要求を受理して返
 
 ```sh
 go test -race ./sidequestion ./db ./server -run 'TestSide|TestCheckpoint|TestSnapshot|TestBuildRequest|TestService|TestMainSide|TestTaskArchive' -count=1
-go build ./cmd/scopeweaver
+go build ./cmd/scantool
 npx tsc --noEmit
 npm run build -- --webpack
 ```
 
-過去のフロントエンド本番ビルドは、実行中プレビューの `.next` を上書きしないよう、別のコピーを使用しました。候補は `/private/tmp/artex-btw-budget-candidate` で、`/private/tmp/artex-btw-preview/artex` にコピーして起動しました。以前のバイナリは同じ場所に `artex.before-context-budget` として退避しました。これらはその実行時のパスで、ScopeWeaver の配布ファイルではありません。
+過去のフロントエンド本番ビルドは、実行中プレビューの `.next` を上書きしないよう、別のコピーを使用しました。候補は `/private/tmp/artex-btw-budget-candidate` で、`/private/tmp/artex-btw-preview/artex` にコピーして起動しました。以前のバイナリは同じ場所に `artex.before-context-budget` として退避しました。これらはその実行時のパスで、ScanTool の配布ファイルではありません。

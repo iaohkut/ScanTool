@@ -1,4 +1,4 @@
-// Modified by ScopeWeaver on 2026-10-25: assert overflow learning, monotonic
+// Modified by ScanTool on 2026-10-25: assert overflow learning, monotonic
 // ceilings and refusal through real retry views instead of skipping.
 // Also verify output errors bypass recovery through the actual harness call chain.
 package noaadapter
@@ -122,7 +122,7 @@ func historyBytes(t *testing.T, msgs []llm.Message) string {
 // actual number and the mechanical valve is armed so the next view is built to
 // fit."
 //
-// ScopeWeaver: upstream left ParseOverflowWindow and overflowState.learn without
+// ScanTool: upstream left ParseOverflowWindow and overflowState.learn without
 // callers, so arm() fell back to the CONFIGURED limit the provider had just
 // rejected (upstream v0.4.3 armed 190000 here, not 121600). IsOverflow now
 // learns from errors that unmistakably state the context window. The previous
@@ -376,7 +376,7 @@ func TestParseOverflowWindowCoversItsPatterns(t *testing.T) {
 // the harness a smaller request, and if the request is not smaller the retry
 // hits the same 413 and the loop spins.
 //
-// ScopeWeaver: the previous version used a one-message view that Reactive
+// ScanTool: the previous version used a one-message view that Reactive
 // accepts (nothing was sent yet), so it permitted either outcome. This one sends
 // a real request of medium messages the valve cannot cut, learns a smaller
 // window, and requires an explicit refusal.

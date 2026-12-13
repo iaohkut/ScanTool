@@ -33,8 +33,8 @@ Modified files: harness/streaming.go, harness/tools.go, harness/rawinput_test.go
 llm/retry_config_test.go, noa/config.go, noa/nudge.go, noaadapter/compactor.go,
 noaadapter/overflow.go, noaadapter/overflow_test.go, noaadapter/tiering_test.go.
 Added files: harness/streaming_context_test.go, noa/smallwindow_defaults_test.go,
-noa/nudge_count_benefit_test.go, README.scopeweaver.md.
-The original license is reproduced below. See third_party/norma/README.scopeweaver.md
+noa/nudge_count_benefit_test.go, README.scantool.md.
+The original license is reproduced below. See third_party/norma/README.scantool.md
 and docs/PROVENANCE.md for source and modification details.
 
                                  Apache License

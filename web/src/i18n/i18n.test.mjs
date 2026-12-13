@@ -31,7 +31,7 @@ import path from "node:path";
 import test from "node:test";
 
 function browser(stored = null, cookie = "") {
-  const values = new Map(stored ? [["scopeweaver.locale", stored]] : []);
+  const values = new Map(stored ? [["scantool.locale", stored]] : []);
   globalThis.window = {
     localStorage: { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) },
   };
@@ -44,17 +44,33 @@ function reset() {
   __resetLocaleForTests();
 }
 
+test("a language saved before the ScanTool rename is still honored, and the new name wins", () => {
+  reset();
+  assert.equal(readCookieLocale("scopeweaver_locale=ja"), "ja");
+  assert.equal(readCookieLocale("scopeweaver_locale=ja; scantool_locale=ko"), "ko");
+  browser("unsupported", "scopeweaver_locale=es");
+  initializeLocale();
+  assert.equal(getLocale(), "es");
+  reset();
+  const values = browser(null, "");
+  values.set("scopeweaver.locale", "ko");
+  initializeLocale();
+  assert.equal(getLocale(), "ko");
+  assert.equal(window.localStorage.getItem("scantool.locale"), "ko");
+  reset();
+});
+
 test("English is the default; unsupported and malformed preferences safely fall back", () => {
   reset();
   assert.equal(getLocale(), "en");
   assert.equal(normalizeLocale("ko-KR"), "ko");
   assert.equal(normalizeLocale("zh-CN"), "zh-Hans");
-  assert.equal(readCookieLocale("scopeweaver_locale=%E0%A4%A"), null);
-  browser("unsupported", "scopeweaver_locale=ko");
+  assert.equal(readCookieLocale("scantool_locale=%E0%A4%A"), null);
+  browser("unsupported", "scantool_locale=ko");
   initializeLocale();
   assert.equal(getLocale(), "ko");
   reset();
-  browser("unsupported", "scopeweaver_locale=%bad");
+  browser("unsupported", "scantool_locale=%bad");
   initializeLocale();
   assert.equal(getLocale(), "en");
   reset();
@@ -72,10 +88,10 @@ test("persisted Korean starts with the English hydration snapshot and initialize
   assert.equal(getLocale(), "ko");
   assert.equal(translate("common.save"), "저장");
   assert.equal(calls, 1);
-  assert.match(document.cookie, /scopeweaver_locale=ko; Path=\//);
+  assert.match(document.cookie, /scantool_locale=ko; Path=\//);
   assert.equal(document.documentElement.lang, "ko");
   setLocale("en");
-  assert.equal(window.localStorage.getItem("scopeweaver.locale"), "en");
+  assert.equal(window.localStorage.getItem("scantool.locale"), "en");
   assert.equal(calls, 2);
   unsubscribe();
   reset();
@@ -134,7 +150,7 @@ test("SDK bridge guidance preserves runtime, credential and model boundaries in 
     for (const version of ["2.3.0", "1.19.4", "Windows"]) {
       assert.ok(catalog["providers.sdkHelp"].includes(version), `${locale}: runtime boundary ${version}`);
     }
-    assert.ok(catalog["providers.sdkTokenHelp"].includes("SCOPEWEAVER_OPENCODE_TOKEN"), `${locale}: separate bridge credential`);
+    assert.ok(catalog["providers.sdkTokenHelp"].includes("SCANTOOL_OPENCODE_TOKEN"), `${locale}: separate bridge credential`);
     assert.ok(catalog["providers.sdkModelHelp"].includes("providerID/modelID"), `${locale}: explicit native model ID`);
   }
 });
@@ -360,10 +376,10 @@ test("Chinese preference preserves English hydration, persistence and cookie pri
   initializeLocale();
   assert.equal(translate("common.save"), "保存");
   assert.equal(document.documentElement.lang, "zh-Hans");
-  assert.equal(window.localStorage.getItem("scopeweaver.locale"), "zh-Hans");
-  assert.match(document.cookie, /scopeweaver_locale=zh-Hans/);
+  assert.equal(window.localStorage.getItem("scantool.locale"), "zh-Hans");
+  assert.match(document.cookie, /scantool_locale=zh-Hans/);
   reset();
-  browser(null, "scopeweaver_locale=zh-SG");
+  browser(null, "scantool_locale=zh-SG");
   window.localStorage.getItem = () => {
     throw new Error("privacy mode");
   };
@@ -488,10 +504,10 @@ test("all six languages restore preferences and carry the first API/SSE locale w
       assert.equal(await response.text(), raw);
       setLocale("en");
       setLocale(locale);
-      assert.equal(window.localStorage.getItem("scopeweaver.locale"), locale);
+      assert.equal(window.localStorage.getItem("scantool.locale"), locale);
       assert.equal(readCookieLocale(document.cookie), locale);
       reset();
-      browser(null, `scopeweaver_locale=${locale}`);
+      browser(null, `scantool_locale=${locale}`);
       initializeLocale();
       assert.equal(getLocale(), locale, `${locale}: cookie fallback`);
     }

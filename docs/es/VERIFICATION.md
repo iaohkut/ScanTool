@@ -140,7 +140,7 @@ return tsx.GoalMet, tsx.Reason, err
 ```
 La primera línea anterior espera toda la sesión; la segunda expone el resultado del objetivo solo después. La línea añadida instala el límite de la siguiente solicitud antes de iniciar la captura. Deja terminar la respuesta actual, el resultado real de herramienta, el uso tardío y la transcripción; después proporciona un `end_turn` local sin contenido y con uso cero del proveedor, y omite el `Compactor.Pre` innecesario posterior a la prueba. Conserva el compresor seleccionado, `ContextView` opcional, comportamiento normal previo a la prueba/de recuperación y envoltorios existentes de proveedores/herramientas. El `ToolUseID` original y la validación de respuestas satisfactorias/fallidas impiden que un manejador retrasado atribuya una prueba antigua fallida a una respuesta posterior satisfactoria. Se conserva el origen de prueba más reciente mediante compare-and-swap; un origen anterior o desconocido no puede borrar una prueba válida más reciente. El registro de fallos se ejecuta antes de entregar un error, incluso si su consumidor se detiene inmediatamente.
 
-Caso concreto de laboratorio: en el **candidato R11 de la CLI independiente**, no en un incidente original de producción, el nodo de hallazgo `5` probó el objetivo `2` a las **2026-10-17 18:36:24+09:00**. La salida del modelo seguía activa cuando el arnés inalterado de 420 segundos pausó a las **18:37:48+09:00**, 84 segundos después. Esa ejecución tuvo exactamente un GET, un intent y un hallazgo. El comprobante es `scopeweaver-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt`; demuestra la espera de finalización, no la causa subyacente de latencia del proveedor. Contraejemplo: una prueba parcial/rechazada debe continuar normalmente; una respuesta de prueba fallida conserva su ruta real de error/recuperación y no puede habilitar la finalización local.
+Caso concreto de laboratorio: en el **candidato R11 de la CLI independiente**, no en un incidente original de producción, el nodo de hallazgo `5` probó el objetivo `2` a las **2026-10-17 18:36:24+09:00**. La salida del modelo seguía activa cuando el arnés inalterado de 420 segundos pausó a las **18:37:48+09:00**, 84 segundos después. Esa ejecución tuvo exactamente un GET, un intent y un hallazgo. El comprobante es `scantool-cli/dist/pi-glm-flash-fix-20261017/r11-flash-high-digest.txt`; demuestra la espera de finalización, no la causa subyacente de latencia del proveedor. Contraejemplo: una prueba parcial/rechazada debe continuar normalmente; una respuesta de prueba fallida conserva su ruta real de error/recuperación y no puede habilitar la finalización local.
 
 La verificación del código original usa proveedores controlados y PostgreSQL desechable, sin inferencia de pago:
 
@@ -174,7 +174,7 @@ La verificación con pruebas primero compiló y produjo **8 fallos de aserción 
 | Escenarios guardados de herramientas públicas | S11: pasaron los 10 casos de callback del agente principal/planificador; S12: pasaron genealogía histórica, procedencia de fuentes y rechazo de padres no relacionados/indirectos; S3: pasaron rechazo de kind inválido/summary en blanco, errores parciales y vinculación de origen omitida/vacía/null |
 | `go build ./...`, `go vet ./...`, espacios del diff | Pasaron |
 
-`TestStockMetadataRuntimePostgres` y `TestEngineTerminalProofPersistsAuthenticReceipt` exigen un `SCOPEWEAVER_TEST_DSN` desechable explícito que seleccione `scopeweaver_test_*`. El rol de prueba propietario de la base puede tener **NOCREATEDB**, igual que en `make test-db`. Cada caso crea su propio esquema `stock_*` y fija el `search_path` de cada conexión del pool exclusivamente a ese esquema, conservando la base seleccionada y las demás opciones de conexión. Las pruebas cierran los almacenes antes de eliminar solo su esquema propio con `CASCADE`; se notifican errores de limpieza, pero eliminar el esquema no detecta por sí mismo conexiones inactivas filtradas. `TestStockFixtureIsolationAndCleanup` comprueba varias conexiones del pool, invisibilidad/preservación de tablas padre y eliminación de esquema. Reproduce el aislamiento con `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2`. Los privilegios y el esquema de la BD de producción no cambian. Esta reparación de los casos sustituye el requisito anterior de base hija/CREATE DATABASE.
+`TestStockMetadataRuntimePostgres` y `TestEngineTerminalProofPersistsAuthenticReceipt` exigen un `SCANTOOL_TEST_DSN` desechable explícito que seleccione `scantool_test_*`. El rol de prueba propietario de la base puede tener **NOCREATEDB**, igual que en `make test-db`. Cada caso crea su propio esquema `stock_*` y fija el `search_path` de cada conexión del pool exclusivamente a ese esquema, conservando la base seleccionada y las demás opciones de conexión. Las pruebas cierran los almacenes antes de eliminar solo su esquema propio con `CASCADE`; se notifican errores de limpieza, pero eliminar el esquema no detecta por sí mismo conexiones inactivas filtradas. `TestStockFixtureIsolationAndCleanup` comprueba varias conexiones del pool, invisibilidad/preservación de tablas padre y eliminación de esquema. Reproduce el aislamiento con `go test ./server -run '^Test(WireTools|StockMetadataRuntimePostgres|StockFixtureIsolationAndCleanup|EngineTerminalProofPersistsAuthenticReceipt)$' -count=2`. Los privilegios y el esquema de la BD de producción no cambian. Esta reparación de los casos sustituye el requisito anterior de base hija/CREATE DATABASE.
 
 El primer intento del arnés S3 falló al preparar una pista con estado inválido `open`; se corrigió el caso al estado existente `active`, sin cambiar producto ni aserciones, antes de la repetición satisfactoria. La preparación final de S7 también pasó dos veces después de que otras pruebas poblaran la base padre. Estas comprobaciones establecen el comportamiento del contrato y la compatibilidad, no la causa del duplicado/timeout anterior de Flash en vivo. Siguen pendientes en esta rama `go test ./...` completo, las comprobaciones de frontend/navegador y los siete trabajos CI obligatorios del candidato exacto; no se afirma integración ni lanzamiento.
 
@@ -189,7 +189,7 @@ Rama candidata `fix/cli-discovered-runtime-bugs`, basada en el commit `dev` `3f0
 
 Las comprobaciones reales de apagado PostgreSQL pasaron 11 pruebas/subpruebas, incluidas persistencia tras cerrar/reabrir y fallos finales de escritura inyectados. Las del proceso principal pasaron 4 pruebas, cubriendo salida normal 0, reinicio 75, fallos limitados y limpieza ante fallo real de servicio por puerto ocupado. Pasaron regresiones específicas de proxy/inicio/idiomas. La ejecución completa del backend en Windows tuvo 1,975 aprobadas, 2 fallidas y 15 omitidas: un fallo era una limitación de privilegios sin cambios al crear enlaces simbólicos; el otro reveló el recuento esperado del catálogo, actualizado de 1,980 a 1,982 por los dos diagnósticos nuevos sin quitar comprobaciones de integridad. El catálogo corregido se verifica por separado. Las comprobaciones Linux/alojadas deben establecer los resultados restantes.
 
-Frontend: 65 pruebas aprobadas y exportación estática correcta con Git Bash para el script npm de estilo POSIX existente. Adaptador de agentes: 7 pruebas y comprobaciones de sintaxis aprobadas. Análisis estático específico del backend correcto. No se usaron BD de usuario, objetivos reales en línea ni entregas de notificaciones; cada ejecución que escribía en BD creó y eliminó una `scopeweaver_test_*` independiente. No se afirma integración ni publicación de versión.
+Frontend: 65 pruebas aprobadas y exportación estática correcta con Git Bash para el script npm de estilo POSIX existente. Adaptador de agentes: 7 pruebas y comprobaciones de sintaxis aprobadas. Análisis estático específico del backend correcto. No se usaron BD de usuario, objetivos reales en línea ni entregas de notificaciones; cada ejecución que escribía en BD creó y eliminó una `scantool_test_*` independiente. No se afirma integración ni publicación de versión.
 
 ## Controles de chat y contexto (2026-10-16)
 
@@ -265,7 +265,7 @@ Verificación local de selección Ollama predeterminada de perfiles nuevos en `f
 | Pruebas unitarias y localización frontend (`npm --prefix web test`) | 45 aprobadas, 0 fallos |
 | Exportación estática de producción (`npm --prefix web run build:static`) | Correcta, incluido TypeScript y las 31 páginas |
 | Descubrimiento real de modelos del host mediante navegador y backend autenticado | Correcto en perfil nuevo sin guardar, Ollama en mismo equipo, proxy y clave API vacíos |
-| Prueba básica completa ampliada en binario integrado y BD nueva `scopeweaver_test_default_final` | 43 aprobadas, 0 fallos (31 básicas + 12 de panel). Cubre valores instalados EN/KO en las tres plantillas, formato directo, compatibilidad de nube, selección solo de metadatos, detección fallida/vacía, edición manual/rechazo de respuestas tardías, reapertura de borradores/perfiles existentes y regresiones de configuración, acceso, localización, SSE y panel |
+| Prueba básica completa ampliada en binario integrado y BD nueva `scantool_test_default_final` | 43 aprobadas, 0 fallos (31 básicas + 12 de panel). Cubre valores instalados EN/KO en las tres plantillas, formato directo, compatibilidad de nube, selección solo de metadatos, detección fallida/vacía, edición manual/rechazo de respuestas tardías, reapertura de borradores/perfiles existentes y regresiones de configuración, acceso, localización, SSE y panel |
 
 `/api/tags` del host real devolvió `qwen2.5-coder:7b`, `qwen3:4b` y `embeddinggemma:latest`. El navegador seleccionó **`qwen2.5-coder:7b`**, primer modelo instalado devuelto que declara `tools`. Sus metadatos indicaron `completion`, `tools`, `insert`, 7.6B parámetros y cuantización Q4_K_M. `qwen3:4b` también declaró `tools`; `embeddinggemma:latest` solo `embedding`.
 
@@ -285,7 +285,7 @@ Comprobaciones locales de `feat/ollama-native-flexible-providers`, registradas a
 | TypeScript y exportación estática de producción | Correctos, recompilados tras cambios finales de interfaz de estado |
 | Auditoría de dependencias frontend (`npm audit`) | 0 vulnerabilidades |
 | Compilaciones | Binario integrado `CGO_ENABLED=0` recompilado tras cambios finales de estado; compilación cruzada Windows amd64 `CGO_ENABLED=0` correcta (ejecución Windows nativa no realizada) |
-| Prueba básica de navegador (`npm run smoke`) con binario integrado real y BD nueva `scopeweaver_test_ollama_final_health` | 37 aprobadas, 0 fallos (25 básicas + 12 de panel). Cubre tres plantillas Ollama EN/KO sin solicitudes implícitas, guardar/activar sin clave, estado de compatible local sin clave frente a nube pública sin clave, formatos de nube y GLM editable, metadatos/avisos de herramientas por modelo, comando exacto de descarga de modelo ausente, diagnósticos de herramienta/contexto/carga/velocidad y política exclusivamente local desactivada por defecto, además de regresiones EN/KO/zh-Hans de configuración, acceso, idioma, borradores, SSE y uso de aprobación |
+| Prueba básica de navegador (`npm run smoke`) con binario integrado real y BD nueva `scantool_test_ollama_final_health` | 37 aprobadas, 0 fallos (25 básicas + 12 de panel). Cubre tres plantillas Ollama EN/KO sin solicitudes implícitas, guardar/activar sin clave, estado de compatible local sin clave frente a nube pública sin clave, formatos de nube y GLM editable, metadatos/avisos de herramientas por modelo, comando exacto de descarga de modelo ausente, diagnósticos de herramienta/contexto/carga/velocidad y política exclusivamente local desactivada por defecto, además de regresiones EN/KO/zh-Hans de configuración, acceso, idioma, borradores, SSE y uso de aprobación |
 | Credenciales Compose | 11 casos aprobados en contenedores reales `network_mode: none`, mediante entorno del contenedor y `FromEnv` |
 | Instalador y empaquetado | 8 casos de instalador aprobados en total, incluida selección inglesa/coreana; 5 archivos aprobados en cada idioma |
 | Avisos de versión (Python 3.12) | 6 pruebas aprobadas |
@@ -295,7 +295,7 @@ Comprobaciones locales de `feat/ollama-native-flexible-providers`, registradas a
 
 Ollama 0.32.15 del host con `qwen3:4b`, mediante API nativa en transmisión:
 
-- En una comprobación de transmisión del SDK con una herramienta sintética, el modelo llamó a `record_fact`; ScopeWeaver la ejecutó localmente, repitió el resultado y el turno terminó. No era un `record_fact` de la BD de plataforma.
+- En una comprobación de transmisión del SDK con una herramienta sintética, el modelo llamó a `record_fact`; ScanTool la ejecutó localmente, repitió el resultado y el turno terminó. No era un `record_fact` de la BD de plataforma.
 - Se solicitaron 32K de contexto; `/api/ps` indicó 32,768 asignados.
 - Uso exacto de esa comprobación: turno en transmisión 186 tokens de entrada / 750 de salida; turno final 826 de entrada / 193 de salida.
 - Guardar/activar sin clave mediante API real fue correcto. Los diagnósticos indicaron `tool_call_verified` y `context_verified` true, contexto 32,768, carga 2.225375 ms, 29.231 tokens/s y latencia 18,958 ms. **Fue una ejecución en caliente, no una comparación de arranque en frío ni generalización de hardware.**
@@ -306,7 +306,7 @@ Ollama 0.32.15 del host con `qwen3:4b`, mediante API nativa en transmisión:
 
 Un diagnóstico de llamadas a herramientas correcto demuestra la ruta de protocolo, no que el modelo complete tareas.
 
-- `qwen2.5-coder:7b` declara `tools`, pero escribió JSON con forma de herramienta en `assistant.content` en vez de `tool_calls` del protocolo, por lo que no se ejecutó Bash ni herramientas de hechos. ScopeWeaver lo conservó correctamente como texto.
+- `qwen2.5-coder:7b` declara `tools`, pero escribió JSON con forma de herramienta en `assistant.content` en vez de `tool_calls` del protocolo, por lo que no se ejecutó Bash ni herramientas de hechos. ScanTool lo conservó correctamente como texto.
 - `qwen3:4b` como agente principal, ante instrucciones largas, deliberó y escribió el marcador esperado como texto. Como trabajador sí ejecutó Bash (arriba), pero la tarea se pausó a los 360 s sin `record_fact` ni finalización autónoma; una llamada correcta no demuestra finalización autónoma.
 
 **No se afirma finalización autónoma de extremo a extremo ni calidad de evaluación de seguridad para ningún modelo local, y los modelos de clase 7B no están validados como agente completo.** Los [niveles de hardware](llm-providers.md#niveles-de-hardware) son estimaciones, no comparaciones medidas.
@@ -318,17 +318,17 @@ Sin llamadas de nube de pago, escaneos externos, notificaciones reales, publicac
 ## Ejecutar pruebas con base de datos
 
 Las suites `db`, `server` y `agent` necesitan PostgreSQL. Resuelven su
-cadena de conexión **solo** desde la variable de entorno `SCOPEWEAVER_TEST_DSN` y
-nunca usan como alternativa el DSN de la aplicación (`SCOPEWEAVER_PG_DSN` /
+cadena de conexión **solo** desde la variable de entorno `SCANTOOL_TEST_DSN` y
+nunca usan como alternativa el DSN de la aplicación (`SCANTOOL_PG_DSN` /
 `config.json`). Es intencionado: evita que `go test` modifique la base de datos
 activa/de producción de la aplicación.
 
-- **Sin `SCOPEWEAVER_TEST_DSN`** → se omiten todas las pruebas con BD. No se toca ninguna base
+- **Sin `SCANTOOL_TEST_DSN`** → se omiten todas las pruebas con BD. No se toca ninguna base
   de datos.
-- **`SCOPEWEAVER_TEST_DSN` con BD desechable** → las suites se ejecutan contra ella.
-- **`SCOPEWEAVER_TEST_DSN` resuelve a la misma BD que la aplicación** (mismo host,
+- **`SCANTOOL_TEST_DSN` con BD desechable** → las suites se ejecutan contra ella.
+- **`SCANTOOL_TEST_DSN` resuelve a la misma BD que la aplicación** (mismo host,
   puerto y nombre) → la ejecución falla inmediatamente con
-  `refusing to run tests against the live database; point SCOPEWEAVER_TEST_DSN at a
+  `refusing to run tests against the live database; point SCANTOOL_TEST_DSN at a
   throwaway DB`, antes de que se conecte ninguna prueba.
 
 La forma más sencilla de ejecutarlas es:
@@ -338,18 +338,18 @@ make test-db
 ```
 
 `make test-db` (mediante `scripts/test-db.sh`) crea una BD desechable llamada
-`scopeweaver_test_<pid>` propiedad del rol `sw_user_test`, dirige
-`SCOPEWEAVER_TEST_DSN` a ella, ejecuta `go test ./db/ ./server/ ./agent/ -count=1` y
+`scantool_test_<pid>` propiedad del rol `sw_user_test`, dirige
+`SCANTOOL_TEST_DSN` a ella, ejecuta `go test ./db/ ./server/ ./agent/ -count=1` y
 elimina la BD al salir, incluso si fallan las pruebas. Sustituye `TEST_DB_ROLE`,
 `TEST_DB_HOST` o `TEST_DB_NAME` según tu PostgreSQL local. El nombre de BD
-debe empezar por `scopeweaver_test_` (o `scopeweaver_adapter_` para la
+debe empezar por `scantool_test_` (o `scantool_adapter_` para la
 prueba E2E del adaptador de agentes).
 
-Para ejecutar un subconjunto contra una BD gestionada por ti, exporta `SCOPEWEAVER_TEST_DSN`
+Para ejecutar un subconjunto contra una BD gestionada por ti, exporta `SCANTOOL_TEST_DSN`
 y llama directamente a `go test`:
 
 ```bash
-export SCOPEWEAVER_TEST_DSN='postgres://sw_user_test@/scopeweaver_test_1?host=/tmp&sslmode=disable'
+export SCANTOOL_TEST_DSN='postgres://sw_user_test@/scantool_test_1?host=/tmp&sslmode=disable'
 go test ./server/ -run TestSomething -count=1
 ```
 
@@ -382,7 +382,7 @@ Se conservan las rutas existentes de intérprete Python. Si una instalación ant
 
 ## Verificación histórica — 2026-10-03
 
-Validación registrada el **2026-10-03** para la edición inglés/coreano de ScopeWeaver, basada en el commit ARTEX original `160fe13`. Las pruebas usan BD PostgreSQL desechables y casos locales. Es entrega de código fuente; no se han publicado binarios ni imágenes de contenedor.
+Validación registrada el **2026-10-03** para la edición inglés/coreano de ScanTool, basada en el commit ARTEX original `160fe13`. Las pruebas usan BD PostgreSQL desechables y casos locales. Es entrega de código fuente; no se han publicado binarios ni imágenes de contenedor.
 
 | Comprobación | Resultado |
 | --- | --- |
@@ -406,9 +406,9 @@ Los recuentos incluyen pruebas Go principales y subpruebas. Las ejecuciones de p
 
 ### Problemas heredados entonces
 
-`TestGraphOverviewExpandsAssociatedCompanyScope` falló con `task scope missing: <nil>` tanto en ScopeWeaver como en el código original intacto. Esperaba alcance detallado en el resumen del grafo, que el commit original `06a43f3` hizo compacto deliberadamente. El commit `75a706d` lo sustituyó por `TestGraphOverviewKeepsAssociatedCompanyScopeCompact`, que comprueba el resumen compacto y verifica directamente el alcance almacenado de empresa. La CI completa del backend ha pasado desde entonces.
+`TestGraphOverviewExpandsAssociatedCompanyScope` falló con `task scope missing: <nil>` tanto en ScanTool como en el código original intacto. Esperaba alcance detallado en el resumen del grafo, que el commit original `06a43f3` hizo compacto deliberadamente. El commit `75a706d` lo sustituyó por `TestGraphOverviewKeepsAssociatedCompanyScopeCompact`, que comprueba el resumen compacto y verifica directamente el alcance almacenado de empresa. La CI completa del backend ha pasado desde entonces.
 
-`TestTaskMetadataPatchReturnsRenameAndPin` produjo antes un fallo intermitente de limpieza de directorio temporal en la verificación original. Pasó en la ejecución final del servidor ScopeWeaver; no se hizo un cambio ajeno de ciclo de vida para ocultarlo.
+`TestTaskMetadataPatchReturnsRenameAndPin` produjo antes un fallo intermitente de limpieza de directorio temporal en la verificación original. Pasó en la ejecución final del servidor ScanTool; no se hizo un cambio ajeno de ciclo de vida para ocultarlo.
 
 La vista previa simulada original no tiene simulación de metadatos de notificación, por lo que su página Notificaciones falla. La **página real de Notificaciones del backend y el formulario de añadir canal pasan** en ambos idiomas. No se envió ninguna notificación al verificar.
 
@@ -417,11 +417,11 @@ La verificación v0.1.0 registró **14 hallazgos de npm audit: 1 crítico, 9 alt
 ### Alcance y límites históricos
 
 - `TestLiveContextReview` opcional requiere configuración privada de proveedor externo y no se ejecutó. No hubo llamadas a modelos de pago, escaneos externos ni entregas reales de notificaciones.
-- Las pruebas GLM demuestran el contrato local de solicitud/respuesta, no acceso a cuentas ni disponibilidad del proveedor. Coding Plan se restringe a herramientas oficialmente compatibles y ScopeWeaver no está en la lista; consulta [configuración de proveedores](llm-providers.md).
+- Las pruebas GLM demuestran el contrato local de solicitud/respuesta, no acceso a cuentas ni disponibilidad del proveedor. Coding Plan se restringe a herramientas oficialmente compatibles y ScanTool no está en la lista; consulta [configuración de proveedores](llm-providers.md).
 - No se verificaron ejecución de imagen Docker ni archivos por lotes Windows. Los casos de empaquetado no afirman pruebas reales de ejecución Windows.
 - La configuración llegó a la ruta autenticada, pero una espera de navegador del evento de carga de ventana agotó el tiempo; después se confirmaron la inicialización y contraseña nueva mediante API real.
 - El texto introducido por usuarios, pruebas guardadas, instrucciones editadas, identificadores de protocolo, marcadores antiguos de interpretación, casos Unicode y capturas originales conservan su contenido. La aplicación inglés/coreano no traduce datos arbitrarios del usuario ni salida de herramientas de terceros.
-- Los documentos históricos de validación de `sidequestion/` describen trabajo original, no ejecuciones nuevas de ScopeWeaver.
+- Los documentos históricos de validación de `sidequestion/` describen trabajo original, no ejecuciones nuevas de ScanTool.
 
 Las comprobaciones remotas actuales están en [GitHub Actions](https://github.com/cskwork/scopeweaver/actions/workflows/ci.yml).
 

@@ -1,4 +1,4 @@
-# Producto ScopeWeaver
+# Producto ScanTool
 
 [English](../../PRODUCT.md) · [한국어](../ko/PRODUCT.md) · [简体中文](../zh-Hans/PRODUCT.md) · [繁體中文](../zh-Hant/PRODUCT.md) · [日本語](../ja/PRODUCT.md) · Español
 
@@ -26,10 +26,10 @@ Aplicación autoalojada que requiere PostgreSQL y proveedor de modelos configura
 Funciones y configuración se basan en README.md, adapters/agent/README.md y código. La versión v0.1.0 ofrece cinco archivos de plataforma e imagen Docker multiarquitectura. El adaptador es una interfaz de control, no sustituye agentes ni convierte suscripciones en claves API. Las restricciones permiten investigación/validación aislada local y prohíben pruebas contra objetivos en línea. La discrepancia histórica de la prueba de resumen de alcance se corrigió en `75a706d`; consulta la verificación y limitaciones actuales. No afirmes éxito de toda la suite ni preparación para producción.
 
 ## Compromisos de marca
-Conservar nombre ScopeWeaver y logo de cuadrícula. Las capturas establecen una identidad precisa y neutral con azul moderado. Inglés predeterminado y opciones coreana, china simplificada/tradicional, japonesa y española. Respetar autoría ARTEX y AGPL-3.0.
+Conservar nombre ScanTool y logo de cuadrícula. Las capturas establecen una identidad precisa y neutral con azul moderado. Inglés predeterminado y opciones coreana, china simplificada/tradicional, japonesa y española. Respetar autoría ARTEX y AGPL-3.0.
 
 ## Pruebas disponibles
-Las capturas del repositorio en screenshots/en y screenshots/ko muestran datos ficticios y deben etiquetarse como demostración. Logo: web/public/scopeweaver.svg. README, procedencia, verificación, adaptador y versiones son fuentes principales. Se inspeccionó una conversación real del propietario en la interfaz local autenticada: creación de tarea, grafo y trazas, y progreso en coreano. La página pública solo puede usar este resumen sin datos privados; sin objetivos, mensajes originales, afirmaciones de vulnerabilidad, tokens ni capturas privadas. Demuestra orquestación, no validación de seguridad independiente. No se aportan testimonios verificados, adopción, comparativas ni auditorías externas.
+Las capturas del repositorio en screenshots/en y screenshots/ko muestran datos ficticios y deben etiquetarse como demostración. Logo: web/public/scantool.svg. README, procedencia, verificación, adaptador y versiones son fuentes principales. Se inspeccionó una conversación real del propietario en la interfaz local autenticada: creación de tarea, grafo y trazas, y progreso en coreano. La página pública solo puede usar este resumen sin datos privados; sin objetivos, mensajes originales, afirmaciones de vulnerabilidad, tokens ni capturas privadas. Demuestra orquestación, no validación de seguridad independiente. No se aportan testimonios verificados, adopción, comparativas ni auditorías externas.
 
 ## Principios del producto
 Afirmaciones verificables. Distinguir introducción pública, datos simulados y ejecución real. Poner requisitos de configuración/modelos junto a entrada. Conservar alcance/aprobaciones. Nunca publicar credenciales, objetivos ni conversaciones privadas.
