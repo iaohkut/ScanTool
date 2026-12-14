@@ -78,7 +78,7 @@ test("plugin skills have descriptions and name only tools the adapter provides",
   const client = new ScanToolClient(configFromEnv({ SCANTOOL_ALLOW_WRITES: "true", CLAUDE_PROJECT_DIR: tmpdir() }));
   const names = new Set(createTools(client).map(tool => tool.name));
   const skills = readdirSync(join(root, "skills"));
-  assert.deepEqual(skills.sort(), ["engage", "findings", "operate", "status"]);
+  assert.deepEqual(skills.sort(), ["engage", "findings", "operate", "report", "status"]);
   for (const skill of skills) {
     const { fields, body } = frontmatter(join(root, "skills", skill, "SKILL.md"));
     assert.ok(fields.description?.length > 20, `${skill} needs a description`);
@@ -186,6 +186,6 @@ test("launcher starts a working MCP server over stdio", async t => {
   send({ jsonrpc: "2.0", method: "notifications/initialized" });
   send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = (await reply(2)).result.tools.map(tool => tool.name).sort();
-  assert.deepEqual(names, ["scantool_get_coverage", "scantool_get_finding", "scantool_get_task",
+  assert.deepEqual(names, ["scantool_get_coverage", "scantool_get_finding", "scantool_get_report", "scantool_get_task",
     "scantool_health", "scantool_list_findings", "scantool_list_skills", "scantool_list_tasks", "scantool_read_skill"]);
 });

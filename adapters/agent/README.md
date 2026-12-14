@@ -47,6 +47,8 @@ Target extraction is best effort: a variable, an encoded host or a program that 
 
 `/scantool:engage [task-id | targets]` runs a whole engagement: it confirms the targets with you, creates or checks the task, engages the project, hands surface mapping to the plugin's `recon` subagent and each approved test hypothesis to its `tester` subagent, and summarizes what was recorded. `recon` discovers and records assets without exploiting anything; `tester` works on one hypothesis and records a finding only after triggering the issue with reproducible evidence. Both inherit the session's tools, so the guard applies to them too. `scantool_list_skills` and `scantool_read_skill` let Claude read ScanTool's skill library, such as `api-recon`, including skills you add in ScanTool.
 
+`/scantool:report [task-id] [output-file]` writes a report from what ScanTool recorded: summary, scope and method, findings with evidence (secrets redacted), unconfirmed hypotheses and limitations, and coverage. It starts from ScanTool's own Markdown report (`scantool_get_report`), adds no findings of its own, and saves `scantool-report-task-<id>.md` in the project unless you name a file.
+
 ### Claude Code
 
 Use an absolute path to this checkout. Claude Code starts the adapter and inherits its environment:
@@ -99,6 +101,7 @@ The extension registers native Pi tools and uses the same environment variables.
 | `scantool_engage` | Bind the Claude Code project to a paused task for the guard; requires writes enabled and the plugin |
 | `scantool_engagement_status`, `scantool_disengage` | Show or end the project's engagement; plugin only |
 | `scantool_list_skills`, `scantool_read_skill` | List ScanTool's skills and read their files |
+| `scantool_get_report` | Read ScanTool's Markdown report of a task |
 
 Example requests: “List my ScanTool tasks,” “Show the high-severity findings for task 12,” or, after enabling writes and confirming a local lab scope, “Create a task for this local fixture and show its progress.” A successful create response proves the task exists; check its status and findings to learn whether execution has finished. The adapter does not bypass backend LLM requirements.
 

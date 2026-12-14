@@ -64,7 +64,9 @@ export class ScanToolClient {
     await this.login;
   }
 
-  async request(path, { method = "GET", body, query = {}, auth = true, signal } = {}) {
+  // responseType "text" returns a successful body as a string (for example the Markdown
+  // report); error bodies are still read as the backend's JSON error.
+  async request(path, { method = "GET", body, query = {}, auth = true, signal, responseType = "json" } = {}) {
     if (!path.startsWith("/api/")) throw new Error(this.t("request.path"));
     if (auth) await this.authenticate(signal);
     const url = new URL(path, this.config.baseURL);
@@ -94,8 +96,10 @@ export class ScanToolClient {
           chunks.push(Buffer.from(value));
         }
       } finally { await reader.cancel(); }
+      const text = Buffer.concat(chunks).toString("utf8");
+      if (responseType === "text" && response.ok) return text;
       let result;
-      try { result = JSON.parse(Buffer.concat(chunks).toString("utf8")); }
+      try { result = JSON.parse(text); }
       catch { throw new Error(this.t("response.non_json", { status: response.status })); }
       if (!response.ok) {
         const hint = response.status === 401 ? this.t("response.http_hint") : "";

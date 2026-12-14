@@ -59,6 +59,8 @@ Claude Code 自身的模型调用使用 Claude Code 当前登录的账户（例�
 
 `/scantool:engage [task-id | targets]` 会执行整个测试关联：与你确认目标，创建或检查任务，关联项目，将攻击面梳理交给插件的 `recon` 子智能体，将每个获批的测试假设逐一交给 `tester` 子智能体，并汇总已记录的内容。`recon` 只发现并记录资产，不做任何利用；`tester` 只处理一个假设，且只有在以可复现的证据实际触发问题后才记录发现。两者都继承会话的工具，因此守卫同样适用于它们。`scantool_list_skills` 与 `scantool_read_skill` 让 Claude 读取 ScanTool 的技能库（例如 `api-recon`），包括你在 ScanTool 中添加的技能。
 
+`/scantool:report [task-id] [output-file]` 根据 ScanTool 已记录的内容撰写报告：摘要、范围与方法、附证据的发现（已隐去机密信息）、未确认的假设与局限，以及覆盖率。它以 ScanTool 自身的 Markdown 报告（`scantool_get_report`）为基础，不会自行添加发现；若未指定文件，则在项目中保存为 `scantool-report-task-<id>.md`。
+
 ### Claude Code
 
 请使用此签出目录的绝对路径。Claude Code 会启动适配器并继承环境：
@@ -133,6 +135,7 @@ pi -e /absolute/path/scantool/adapters/agent/pi-extension.js
 | `scantool_engage` | 为守卫将 Claude Code 项目关联到已暂停的任务；需启用写入并使用插件 |
 | `scantool_engagement_status`、`scantool_disengage` | 查看或结束项目的测试关联；仅限插件 |
 | `scantool_list_skills`、`scantool_read_skill` | 列出 ScanTool 技能并读取其文件 |
+| `scantool_get_report` | 读取任务的 ScanTool Markdown 报告 |
 
 请求示例：「列出我的 ScanTool 任务」、「显示任务 12 的高严重度发现」，或在启用写入并确认本地实验室范围后：「为此本地测试数据创建任务并显示进度」。创建成功仅证明任务存在；是否运行完成须检查状态与发现。适配器不会略过后端 LLM 需求。
 

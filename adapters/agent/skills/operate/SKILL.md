@@ -22,6 +22,7 @@ The `scantool` MCP server exposes these tools. Their names start with `scantool_
 | `scantool_engage` | Bind this project to a paused task so the guard checks your tool calls. Writes only |
 | `scantool_engagement_status` / `scantool_disengage` | Show or end this project's engagement |
 | `scantool_list_skills` / `scantool_read_skill` | Read ScanTool's skill library, such as `api-recon` |
+| `scantool_get_report` | Read ScanTool's Markdown report of a task |
 
 ## Rules
 
@@ -57,7 +58,8 @@ Use this when the user wants you, not ScanTool's own agents, to do the testing.
    vulnerabilities with `scantool_record_finding`, including the command and output that prove them.
 5. Call `scantool_disengage` when the work is done. Never edit `.scantool/engagement.json` yourself.
 
-`/scantool:engage` runs this workflow with the plugin's `recon` and `tester` subagents. ScanTool's own skills
+`/scantool:engage` runs this workflow with the plugin's `recon` and `tester` subagents, and `/scantool:report` writes
+the report afterwards. ScanTool's own skills
 are written for its internal agents: where one says `insert_assets`, use `scantool_record_assets`, and where
 it says `report_finding`, use `scantool_record_finding`.
 

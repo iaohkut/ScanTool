@@ -14,12 +14,13 @@ async function backend(t, routes) {
   const server = createServer(async (req, res) => {
     let body = "";
     for await (const chunk of req) body += chunk;
-    requests.push({ method: req.method, url: req.url, body: body ? JSON.parse(body) : undefined });
+    requests.push({ method: req.method, url: req.url, body: body ? JSON.parse(body) : undefined, language: req.headers["accept-language"] });
     res.setHeader("Content-Type", "application/json");
     if (req.url === "/api/auth/login") return res.end(JSON.stringify({ token: "fixture-token" }));
     const route = routes[`${req.method} ${req.url}`];
     if (!route) { res.statusCode = 404; return res.end(JSON.stringify({ error: "not found" })); }
     res.statusCode = route.status || 200;
+    if (route.raw !== undefined) { res.setHeader("Content-Type", "text/markdown; charset=utf-8"); return res.end(route.raw); }
     res.end(JSON.stringify(route.body));
   });
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
@@ -30,6 +31,7 @@ async function backend(t, routes) {
 function tools(env) {
   return createTools(new ScanToolClient(configFromEnv({ SCANTOOL_PASSWORD: "fixture-password", ...env })));
 }
+const withoutLanguage = ({ language, ...request }) => request;
 const named = (list, short) => list.find(tool => tool.name === `scantool_${short}`);
 
 function project(t) {
@@ -62,14 +64,14 @@ test("record_finding and record_assets post to the task endpoints", async t => {
   const list = tools({ SCANTOOL_URL: url, SCANTOOL_ALLOW_WRITES: "true" });
   const finding = { task_id: "7", vulnclass: "sqli", name: "Login SQLi", severity: "high", summary: "Boolean-based", evidence: "' OR 1=1", asset_ids: [4] };
   assert.deepEqual((await executeTool(named(list, "record_finding"), finding)).structuredContent, { data: { finding_id: "3" } });
-  assert.deepEqual(requests.at(-1), { method: "POST", url: "/api/tasks/7/findings",
+  assert.deepEqual(withoutLanguage(requests.at(-1)), { method: "POST", url: "/api/tasks/7/findings",
     body: { vulnclass: "sqli", name: "Login SQLi", severity: "high", summary: "Boolean-based", evidence: "' OR 1=1", asset_ids: [4] } });
   await assert.rejects(executeTool(named(list, "record_finding"), { ...finding, severity: "info" }));
   await assert.rejects(executeTool(named(list, "record_finding"), { ...finding, task_id: "../7" }));
 
   const assets = [{ type: "ip", ip: "10.0.0.5", open_ports: [{ port: 80, service: "http" }] }, { type: "service", url: "http://10.0.0.5/" }];
   await executeTool(named(list, "record_assets"), { task_id: "7", assets });
-  assert.deepEqual(requests.at(-1), { method: "POST", url: "/api/assets", body: { task_id: 7, assets } });
+  assert.deepEqual(withoutLanguage(requests.at(-1)), { method: "POST", url: "/api/assets", body: { task_id: 7, assets } });
   await assert.rejects(executeTool(named(list, "record_assets"), { task_id: "7", assets: [] }));
   await assert.rejects(executeTool(named(list, "record_assets"), { task_id: "7", assets: [{ type: "ip", ip: "1.2.3.4", shell: "x" }] }));
 });
@@ -147,4 +149,17 @@ test("ScanTool skills can be listed and read, without path traversal", async t =
     await assert.rejects(executeTool(named(list, "read_skill"), args), JSON.stringify(args));
   }
   assert.equal(requests.length, before, "rejected arguments never reach the backend");
+});
+
+test("get_report returns ScanTool's Markdown report in the client's language", async t => {
+  const { url, requests } = await backend(t, {
+    "GET /api/report?task=7": { raw: "# 보고서\n\n## Findings\n- SQLi" },
+    "GET /api/report?task=8": { status: 404, body: { error: "no active task" } },
+  });
+  const report = named(tools({ SCANTOOL_URL: url, SCANTOOL_LANGUAGE: "ko" }), "get_report");
+  assert.deepEqual((await executeTool(report, { task_id: "7" })).structuredContent.data,
+    { task_id: "7", markdown: "# 보고서\n\n## Findings\n- SQLi" });
+  assert.equal(requests.at(-1).language, "ko");
+  await assert.rejects(executeTool(report, { task_id: "8" }), /404.*no active task/);
+  await assert.rejects(executeTool(report, { task_id: "x" }));
 });

@@ -52,6 +52,8 @@ Claude Code 自身のモデル呼び出しには、Claude Code にサインイ�
 
 `/scantool:engage [task-id | targets]` はエンゲージメント全体を実行します。対象をユーザーと確認し、タスクを作成または確認し、プロジェクトを関連付けたうえで、攻撃対象領域の把握をプラグインの `recon` サブエージェントに、承認された各テスト仮説を `tester` サブエージェントに 1 つずつ任せ、記録した内容をまとめます。`recon` は何もエクスプロイトせずに資産を発見して記録し、`tester` は 1 つの仮説だけを扱い、再現可能な証拠で問題を実際に引き起こした場合にのみ検出事項を記録します。どちらもセッションのツールを引き継ぐため、ガードも同様に適用されます。`scantool_list_skills` と `scantool_read_skill` により、Claude は `api-recon` などの ScanTool スキルライブラリを読めます。ScanTool で追加したスキルも含まれます。
 
+`/scantool:report [task-id] [output-file]` は ScanTool に記録された内容からレポートを作成します。概要、範囲と方法、証拠付きの検出事項（機密情報は伏せ字）、確認できなかった仮説と制約、カバレッジで構成されます。ScanTool 自身の Markdown レポート（`scantool_get_report`）を土台にし、独自に検出事項を追加することはなく、ファイルを指定しなければプロジェクトに `scantool-report-task-<id>.md` として保存します。
+
 ### Claude Code
 
 このチェックアウトへの絶対パスを使ってください。Claude Code がアダプターを起動し、その環境変数を引き継ぎます:
@@ -107,6 +109,7 @@ pi -e /absolute/path/scantool/adapters/agent/pi-extension.js
 | `scantool_engage` | ガードのために Claude Code プロジェクトを一時停止中のタスクに関連付け。書き込みの有効化とプラグインが必要 |
 | `scantool_engagement_status`、`scantool_disengage` | プロジェクトのエンゲージメントを確認・終了。プラグイン専用 |
 | `scantool_list_skills`、`scantool_read_skill` | ScanTool のスキル一覧とファイルの読み取り |
+| `scantool_get_report` | タスクの ScanTool Markdown レポートを読む |
 
 要求の例: 「ScanTool のタスクを一覧表示」「タスク 12 の深刻度の高い検出事項を表示」、または書き込みを有効にしてローカル実験室のスコープを確認した後に、「このローカルのテスト用環境のタスクを作成して進捗を表示」。作成の成功応答はタスクが存在する証明です。実行の完了は状態と検出事項を確認してください。アダプターはバックエンドの LLM 要件を回避しません。
 

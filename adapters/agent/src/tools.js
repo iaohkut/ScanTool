@@ -81,6 +81,9 @@ export function createTools(client) {
     }, true, (args, signal) => read("/api/exploration/findings", args, signal)),
     tool("get_finding", t("tools.get_finding.title"), t("tools.get_finding.description"), { finding_id: id }, true,
       (args, signal) => read(`/api/exploration/findings/${args.finding_id}`, {}, signal)),
+    tool("get_report", t("tools.get_report.title"), t("tools.get_report.description"), { task_id: id }, true,
+      async (args, signal) => ({ task_id: args.task_id,
+        markdown: await client.request("/api/report", { query: { task: args.task_id }, signal, responseType: "text" }) })),
     tool("list_skills", t("tools.list_skills.title"), t("tools.list_skills.description"), {}, true, async (_, signal) => {
       const result = await read("/api/skills", {}, signal);
       return { skills: (result.skills || []).map(skill => ({ name: skill.name, description: skill.description || "", files: skill.files || [] })) };

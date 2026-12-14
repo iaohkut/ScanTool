@@ -50,6 +50,8 @@ Claude Code 자체의 모델 호출은 Claude Code에 로그인한 계정(예: C
 
 `/scantool:engage [task-id | targets]`는 인게이지먼트 전체를 진행합니다. 대상을 사용자와 확인하고, 작업을 만들거나 점검하고, 프로젝트를 연결한 뒤, 공격 표면 파악은 플러그인의 `recon` 서브에이전트에, 승인된 테스트 가설은 하나씩 `tester` 서브에이전트에 맡기고, 기록된 내용을 요약합니다. `recon`은 아무것도 익스플로잇하지 않고 자산을 찾아 기록하며, `tester`는 가설 하나만 다루고 재현 가능한 증거로 문제를 실제로 일으킨 경우에만 발견 사항을 기록합니다. 둘 다 세션의 도구를 이어받으므로 가드도 그대로 적용됩니다. `scantool_list_skills`와 `scantool_read_skill`로 Claude가 `api-recon` 같은 ScanTool 스킬 라이브러리를 읽을 수 있으며, ScanTool에서 추가한 스킬도 포함됩니다.
 
+`/scantool:report [task-id] [output-file]`는 ScanTool에 기록된 내용으로 보고서를 씁니다. 요약, 범위와 방법, 증거가 포함된 발견 사항(비밀 정보는 가림), 확인되지 않은 가설과 한계, 커버리지로 구성됩니다. ScanTool 자체 Markdown 보고서(`scantool_get_report`)를 바탕으로 하며 발견 사항을 새로 만들어 내지 않고, 파일을 지정하지 않으면 프로젝트에 `scantool-report-task-<id>.md`로 저장합니다.
+
 ### Claude Code
 
 이 체크아웃의 절대 경로를 사용하세요. Claude Code가 어댑터를 실행하고 환경 변수를 전달합니다.
@@ -105,6 +107,7 @@ pi -e /absolute/path/scantool/adapters/agent/pi-extension.js
 | `scantool_engage` | 가드를 위해 Claude Code 프로젝트를 일시 중지된 작업에 연결. 쓰기 허용과 플러그인 필요 |
 | `scantool_engagement_status`, `scantool_disengage` | 프로젝트의 인게이지먼트 확인·종료. 플러그인 전용 |
 | `scantool_list_skills`, `scantool_read_skill` | ScanTool 스킬 목록과 파일 읽기 |
+| `scantool_get_report` | 작업의 ScanTool Markdown 보고서 읽기 |
 
 예를 들어 “내 ScanTool 작업을 보여줘”, “작업 12의 심각도 high인 발견 사항을 보여줘”라고 요청합니다. 쓰기를 허용하고 로컬 실험 범위를 확인한 뒤에는 “이 로컬 픽스처에 대한 작업을 만들고 진행 상태를 보여줘”라고 요청할 수 있습니다. 생성 응답이 성공했다는 것은 작업이 존재한다는 뜻입니다. 실행 완료 여부는 상태와 발견 사항으로 확인하세요. 어댑터는 백엔드의 LLM 요구 사항을 우회하지 않습니다.
 
