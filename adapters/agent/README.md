@@ -43,6 +43,10 @@ With writes enabled, Claude Code can also do the testing itself while ScanTool r
 
 Target extraction is best effort: a variable, an encoded host or a program that reads targets from a file can hide a target. The guard is a guardrail for an authorized lab, not a network boundary; use Claude Code's sandbox network allowlist or egress control for that. Projects without the marker are not affected, and there the hook makes no network call.
 
+#### Subagents and the engage command
+
+`/scantool:engage [task-id | targets]` runs a whole engagement: it confirms the targets with you, creates or checks the task, engages the project, hands surface mapping to the plugin's `recon` subagent and each approved test hypothesis to its `tester` subagent, and summarizes what was recorded. `recon` discovers and records assets without exploiting anything; `tester` works on one hypothesis and records a finding only after triggering the issue with reproducible evidence. Both inherit the session's tools, so the guard applies to them too. `scantool_list_skills` and `scantool_read_skill` let Claude read ScanTool's skill library, such as `api-recon`, including skills you add in ScanTool.
+
 ### Claude Code
 
 Use an absolute path to this checkout. Claude Code starts the adapter and inherits its environment:
@@ -94,6 +98,7 @@ The extension registers native Pi tools and uses the same environment variables.
 | `scantool_record_finding` | Record a confirmed finding with evidence on a task; requires writes enabled |
 | `scantool_engage` | Bind the Claude Code project to a paused task for the guard; requires writes enabled and the plugin |
 | `scantool_engagement_status`, `scantool_disengage` | Show or end the project's engagement; plugin only |
+| `scantool_list_skills`, `scantool_read_skill` | List ScanTool's skills and read their files |
 
 Example requests: “List my ScanTool tasks,” “Show the high-severity findings for task 12,” or, after enabling writes and confirming a local lab scope, “Create a task for this local fixture and show its progress.” A successful create response proves the task exists; check its status and findings to learn whether execution has finished. The adapter does not bypass backend LLM requirements.
 

@@ -128,3 +128,23 @@ test("a damaged engagement marker is reported, never ignored", t => {
   assert.throws(() => readEngagement(dir), /Invalid ScanTool engagement marker/);
 });
 
+
+test("ScanTool skills can be listed and read, without path traversal", async t => {
+  const { url, requests } = await backend(t, {
+    "GET /api/skills": { body: { skills: [{ name: "api-recon", description: "Inventory APIs", files: ["SKILL.md", "scripts/preload.js"], calls: 3, usage_agents: ["worker"] }] } },
+    "GET /api/skills/api-recon/files/SKILL.md": { body: { content: "# API Recon", file: "SKILL.md" } },
+    "GET /api/skills/api-recon/files/scripts/preload.js": { body: { content: "// hook", file: "scripts/preload.js" } },
+  });
+  const list = tools({ SCANTOOL_URL: url });
+  assert.deepEqual((await executeTool(named(list, "list_skills"), {})).structuredContent.data,
+    { skills: [{ name: "api-recon", description: "Inventory APIs", files: ["SKILL.md", "scripts/preload.js"] }] });
+  assert.equal((await executeTool(named(list, "read_skill"), { name: "api-recon" })).structuredContent.data.content, "# API Recon");
+  assert.equal((await executeTool(named(list, "read_skill"), { name: "api-recon", file: "scripts/preload.js" })).structuredContent.data.file,
+    "scripts/preload.js");
+  const before = requests.length;
+  for (const args of [{ name: "../etc" }, { name: "a/b" }, { name: "api-recon", file: "../secret" }, { name: "api-recon", file: "/etc/passwd" },
+    { name: "api-recon", file: "scripts\\x.js" }, { name: "api-recon", file: "a/../../b" }, { name: "api-recon", file: ".env" }]) {
+    await assert.rejects(executeTool(named(list, "read_skill"), args), JSON.stringify(args));
+  }
+  assert.equal(requests.length, before, "rejected arguments never reach the backend");
+});

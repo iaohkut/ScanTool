@@ -5,6 +5,9 @@ import { clearEngagement, markerPath, readEngagement, writeEngagement } from "./
 const TARGET_KINDS = ["exact_domain", "fuzzy_domain", "exact_ip", "fuzzy_ip", "cidr", "exact_url", "fuzzy_url"];
 const ASSET_TYPES = ["root_domain", "subdomain", "ip", "service", "endpoint"];
 const IDLE_STATUSES = ["done", "failed", "timeout"];
+// ScanTool skill directories and the files inside them, relative and without traversal.
+const SKILL_NAME = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
+const SKILL_FILE = /^[A-Za-z0-9_][A-Za-z0-9._-]*(?:\/[A-Za-z0-9_][A-Za-z0-9._-]*){0,7}$/;
 
 function validationError(language, t) {
   const english = z.locales.en().localeError;
@@ -78,6 +81,15 @@ export function createTools(client) {
     }, true, (args, signal) => read("/api/exploration/findings", args, signal)),
     tool("get_finding", t("tools.get_finding.title"), t("tools.get_finding.description"), { finding_id: id }, true,
       (args, signal) => read(`/api/exploration/findings/${args.finding_id}`, {}, signal)),
+    tool("list_skills", t("tools.list_skills.title"), t("tools.list_skills.description"), {}, true, async (_, signal) => {
+      const result = await read("/api/skills", {}, signal);
+      return { skills: (result.skills || []).map(skill => ({ name: skill.name, description: skill.description || "", files: skill.files || [] })) };
+    }),
+    tool("read_skill", t("tools.read_skill.title"), t("tools.read_skill.description"), {
+      name: z.string({ error }).regex(SKILL_NAME, { error }),
+      file: z.string({ error }).regex(SKILL_FILE, { error }).refine(file => !file.split("/").includes(".."), { error }).default("SKILL.md"),
+    }, true, (args, signal) => read(
+      `/api/skills/${encodeURIComponent(args.name)}/files/${args.file.split("/").map(encodeURIComponent).join("/")}`, {}, signal)),
   ];
   if (client.config.allowWrites) {
     tools.push(

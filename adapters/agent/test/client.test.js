@@ -75,14 +75,14 @@ test("Korean adapter metadata and configuration diagnostics are localized", () =
 test("writes are absent by default and unknown/path-injection arguments are rejected before HTTP", async () => {
   const client = new ScanToolClient(configFromEnv({}));
   const reads = createTools(client);
-  assert.equal(reads.length, 6);
+  assert.equal(reads.length, 8);
   assert.ok(reads.every((tool) => tool.annotations.readOnlyHint));
   const tool = reads.find((tool) => tool.name === "scantool_get_task");
   await assert.rejects(executeTool(tool, { task_id: "../../settings" }));
   await assert.rejects(executeTool(tool, { task_id: "1", command: "ignored" }));
   const writes = createTools(new ScanToolClient(configFromEnv({ SCANTOOL_ALLOW_WRITES: "true" })));
-  assert.equal(writes.length, 10);
-  assert.deepEqual(writes.slice(6).map(tool => tool.name),
+  assert.equal(writes.length, 12);
+  assert.deepEqual(writes.slice(8).map(tool => tool.name),
     ["scantool_create_task", "scantool_control_task", "scantool_record_finding", "scantool_record_assets"]);
   const create = writes.find((tool) => tool.name === "scantool_create_task");
   assert.equal(create.schema.parse({ description: "lab", goal: "test" }).timeout_seconds, 600);
@@ -157,7 +157,7 @@ test("timeouts, cancellation, malformed JSON and excessive responses fail explic
 test("Pi extension shares schemas and reports backend failures by throwing", async () => {
   const tools = [];
   extension({ registerTool: (tool) => tools.push(tool) });
-  assert.equal(tools.length, process.env.SCANTOOL_ALLOW_WRITES === "true" ? 8 : 6);
+  assert.equal(tools.length, process.env.SCANTOOL_ALLOW_WRITES === "true" ? 12 : 8);
   const task = tools.find((tool) => tool.name === "scantool_get_task");
   assert.equal(task.parameters.type, "object");
   await assert.rejects(task.execute("id", { task_id: "../settings" }), /Invalid/);
@@ -353,7 +353,7 @@ test("registered MCP listTools and pre-callback schema errors use each client's 
     try {
       await client.connect(transport);
       const listed = await client.listTools();
-      assert.equal(listed.tools.length, 10);
+      assert.equal(listed.tools.length, 12);
       for (const tool of listed.tools) {
         assert.equal(tool.title, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.title`]);
         assert.equal(tool.description, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.description`]);
@@ -382,7 +382,7 @@ test("Pi registers translated labels, descriptions and schema errors without cha
       Object.assign(process.env, { SCANTOOL_LANGUAGE: language, SCANTOOL_ALLOW_WRITES: "true", SCANTOOL_TOKEN: "fixture-token" });
       const registered = [];
       extension({ registerTool: tool => registered.push(tool) });
-      assert.equal(registered.length, 10);
+      assert.equal(registered.length, 12);
       for (const tool of registered) {
         assert.equal(tool.label, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.title`]);
         assert.equal(tool.description, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.description`]);

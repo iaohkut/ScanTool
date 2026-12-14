@@ -55,6 +55,10 @@ Claude Code 本身的模型呼叫使用 Claude Code 目前登入的帳號（例�
 
 目標擷取只能盡力而為：變數、編碼後的主機名稱或從檔案讀取目標的程式都可能隱藏目標。守衛是用於已授權實驗環境的防護措施，而不是網路邊界；如需邊界，請使用 Claude Code 沙箱的網路允許清單或對外流量控管。沒有標記的專案不受影響，掛鉤在那裡也不會發出網路呼叫。
 
+#### 子代理程式與 engage 命令
+
+`/scantool:engage [task-id | targets]` 會執行整個測試關聯：與你確認目標，建立或檢查任務，關聯專案，將攻擊面梳理交給外掛的 `recon` 子代理程式，將每個獲准的測試假設逐一交給 `tester` 子代理程式，並彙整已記錄的內容。`recon` 只發現並記錄資產，不做任何利用；`tester` 只處理一個假設，且只有在以可重現的證據實際觸發問題後才記錄發現。兩者都繼承工作階段的工具，因此守衛同樣適用於它們。`scantool_list_skills` 與 `scantool_read_skill` 讓 Claude 讀取 ScanTool 的技能庫（例如 `api-recon`），包括你在 ScanTool 中新增的技能。
+
 ### Claude Code
 
 請使用此簽出目錄的絕對路徑。Claude Code 會啟動配接器並繼承環境：
@@ -128,6 +132,7 @@ pi -e /absolute/path/scantool/adapters/agent/pi-extension.js
 | `scantool_record_finding` | 將已確認的發現連同證據記錄到任務；需啟用寫入 |
 | `scantool_engage` | 為守衛將 Claude Code 專案關聯到已暫停的任務；需啟用寫入並使用外掛 |
 | `scantool_engagement_status`、`scantool_disengage` | 查看或結束專案的測試關聯；僅限外掛 |
+| `scantool_list_skills`、`scantool_read_skill` | 列出 ScanTool 技能並讀取其檔案 |
 
 請求範例：「列出我的 ScanTool 任務」、「顯示任務 12 的高嚴重度發現」，或在啟用寫入並確認本機實驗室範圍後：「為此本機測試資料建立任務並顯示進度」。建立成功僅證明任務存在；是否執行完成須檢查狀態與發現。配接器不會略過後端 LLM 需求。
 

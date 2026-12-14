@@ -78,7 +78,7 @@ test("plugin skills have descriptions and name only tools the adapter provides",
   const client = new ScanToolClient(configFromEnv({ SCANTOOL_ALLOW_WRITES: "true", CLAUDE_PROJECT_DIR: tmpdir() }));
   const names = new Set(createTools(client).map(tool => tool.name));
   const skills = readdirSync(join(root, "skills"));
-  assert.deepEqual(skills.sort(), ["findings", "operate", "status"]);
+  assert.deepEqual(skills.sort(), ["engage", "findings", "operate", "status"]);
   for (const skill of skills) {
     const { fields, body } = frontmatter(join(root, "skills", skill, "SKILL.md"));
     assert.ok(fields.description?.length > 20, `${skill} needs a description`);
@@ -86,6 +86,23 @@ test("plugin skills have descriptions and name only tools the adapter provides",
       assert.ok(names.has(tool), `${skill} names unknown tool ${tool}`);
     }
   }
+});
+
+test("plugin subagents are named after their files and use only existing tools", () => {
+  const client = new ScanToolClient(configFromEnv({ SCANTOOL_ALLOW_WRITES: "true", CLAUDE_PROJECT_DIR: tmpdir() }));
+  const names = new Set(createTools(client).map(tool => tool.name));
+  const agents = readdirSync(join(root, "agents")).sort();
+  assert.deepEqual(agents, ["recon.md", "tester.md"]);
+  for (const file of agents) {
+    const { fields, body } = frontmatter(join(root, "agents", file));
+    assert.equal(fields.name, file.replace(/\.md$/, ""));
+    assert.ok(fields.description?.length > 40, `${file} needs a description Claude can route on`);
+    // Agents inherit the session's tools so the guard and the plugin's MCP tools both apply.
+    assert.equal(fields.tools, undefined);
+    for (const [tool] of body.matchAll(/\bscantool_[a-z_]+\b/g)) assert.ok(names.has(tool), `${file} names unknown tool ${tool}`);
+  }
+  const engage = readFileSync(join(root, "skills/engage/SKILL.md"), "utf8");
+  for (const agent of ["recon", "tester"]) assert.ok(engage.includes(`\`${agent}\` subagent`), `engage delegates to ${agent}`);
 });
 
 function fakeAdapter() {
@@ -170,5 +187,5 @@ test("launcher starts a working MCP server over stdio", async t => {
   send({ jsonrpc: "2.0", id: 2, method: "tools/list" });
   const names = (await reply(2)).result.tools.map(tool => tool.name).sort();
   assert.deepEqual(names, ["scantool_get_coverage", "scantool_get_finding", "scantool_get_task",
-    "scantool_health", "scantool_list_findings", "scantool_list_tasks"]);
+    "scantool_health", "scantool_list_findings", "scantool_list_skills", "scantool_list_tasks", "scantool_read_skill"]);
 });

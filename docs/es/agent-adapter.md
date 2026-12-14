@@ -43,6 +43,10 @@ Con las escrituras habilitadas, Claude Code también puede hacer la prueba por s
 
 La extracción de objetivos es de mejor esfuerzo: una variable, un host codificado o un programa que lee los objetivos de un archivo pueden ocultar un objetivo. El guardián es una salvaguarda para un laboratorio autorizado, no un límite de red; para eso, usa la lista de red permitida del sandbox de Claude Code o un control de tráfico saliente. Los proyectos sin marcador no se ven afectados, y en ellos el hook no hace ninguna llamada de red.
 
+#### Subagentes y el comando engage
+
+`/scantool:engage [task-id | targets]` ejecuta un engagement completo: confirma contigo los objetivos, crea o revisa la tarea, vincula el proyecto, delega el mapeo de la superficie al subagente `recon` del plugin y cada hipótesis de prueba aprobada a su subagente `tester`, y resume lo registrado. `recon` descubre y registra activos sin explotar nada; `tester` trabaja en una sola hipótesis y registra un hallazgo solo después de provocar el problema con evidencia reproducible. Ambos heredan las herramientas de la sesión, así que el guardián también se les aplica. `scantool_list_skills` y `scantool_read_skill` permiten a Claude leer la biblioteca de skills de ScanTool, como `api-recon`, incluidas las skills que añadas en ScanTool.
+
 ### Claude Code
 
 Usa una ruta absoluta a esta copia. Claude Code inicia el adaptador y hereda su entorno:
@@ -94,6 +98,7 @@ La extensión registra herramientas Pi nativas con las mismas variables. No requ
 | `scantool_record_finding` | Registrar en una tarea un hallazgo confirmado con evidencia; requiere escrituras |
 | `scantool_engage` | Vincular el proyecto de Claude Code a una tarea en pausa para el guardián; requiere escrituras y el plugin |
 | `scantool_engagement_status`, `scantool_disengage` | Ver o terminar el engagement del proyecto; solo con el plugin |
+| `scantool_list_skills`, `scantool_read_skill` | Listar las skills de ScanTool y leer sus archivos |
 
 Ejemplos: «Lista mis tareas ScanTool», «Muestra hallazgos de gravedad alta de tarea 12» o, tras activar escritura y confirmar laboratorio local, «Crea una tarea para este caso local y muestra progreso». Crear correctamente demuestra que existe; consulta estado y hallazgos para saber si terminó. No elude los requisitos de LLM del backend.
 

@@ -290,7 +290,7 @@ package_binary() {
   mkdir -p "$package_root/adapters/agent"
   cp adapters/agent/package.json adapters/agent/package-lock.json adapters/agent/README.md adapters/agent/pi-extension.js \
     adapters/agent/.mcp.json "$package_root/adapters/agent/"
-  cp -R adapters/agent/src adapters/agent/test adapters/agent/plugin adapters/agent/skills adapters/agent/hooks adapters/agent/.claude-plugin \
+  cp -R adapters/agent/src adapters/agent/test adapters/agent/plugin adapters/agent/skills adapters/agent/hooks adapters/agent/agents adapters/agent/.claude-plugin \
     "$package_root/adapters/agent/"
   # The unpacked archive is also a Claude Code marketplace for the bundled plugin.
   cp -R .claude-plugin "$package_root/"
