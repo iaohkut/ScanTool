@@ -53,7 +53,7 @@ Claude Code 本身的模型呼叫使用 Claude Code 目前登入的帳號（例�
 3. 專案處於關聯狀態時，`PreToolUse` 掛鉤會把每個 Bash、PowerShell、WebFetch 與 MCP 工具呼叫傳送到 `POST /api/tasks/{id}/tool-check`。後端套用確定性的攔截規則（例如內建的破壞性命令規則），並將找到的每個主機、IP、位址範圍與 URL 逐一對照全域封鎖規則以及任務的允許與封鎖規則進行檢查。只要有任一目標不被允許，或任務沒有已啟用的允許規則，呼叫即被拒絕；網路程式在沒有可識別目標的情況下執行時，Claude Code 會詢問你。無法完成檢查時，呼叫會被封鎖。對標記檔案的編輯會被拒絕，請使用 `scantool_disengage`。
 4. Claude 以 `scantool_record_assets` 記錄資產，以 `scantool_record_finding` 記錄已確認的發現。它們在 ScanTool 中顯示為 worker `claude-code`。
 
-目標擷取只能盡力而為：變數、編碼後的主機名稱或從檔案讀取目標的程式都可能隱藏目標。守衛是用於已授權實驗環境的防護措施，而不是網路邊界；如需邊界，請使用 Claude Code 沙箱的網路允許清單或對外流量控管。沒有標記的專案不受影響，掛鉤在那裡也不會發出網路呼叫。
+目標擷取只能盡力而為：變數、編碼後的主機名稱或從檔案讀取目標的程式都可能隱藏目標。守衛是用於已授權實驗環境的防護措施，而不是網路邊界；如需邊界，請使用 Claude Code 沙箱的網路允許清單或對外流量控管。沒有標記的專案不受影響，掛鉤在那裡也不會發出網路呼叫。即便如此，每個符合的工具呼叫仍會啟動一個短暫的 Node.js 行程。守衛從外掛設定讀取密碼；如果 Claude Code 沒有把密碼傳給掛鉤，請在啟動 Claude Code 的環境中設定 `SCANTOOL_PASSWORD` 或 `SCANTOOL_TOKEN`。它把登入權杖保存在外掛資料目錄的 `guard-session.json` 中，在作業系統支援時僅目前使用者可讀。`scantool_record_assets` 與 ScanTool 的 worker 經過同一資產閘門，因此任務規則之外的資產會連同原因被拒絕。
 
 #### 子代理程式與 engage 命令
 

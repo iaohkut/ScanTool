@@ -2,10 +2,12 @@ package server
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"strconv"
 	"strings"
 
+	"github.com/cskwork/scopeweaver/agent"
 	"github.com/cskwork/scopeweaver/db"
 	"github.com/cskwork/scopeweaver/locale"
 )
@@ -75,4 +77,58 @@ func (s *Server) createTaskFinding(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, 201, recorded)
+}
+
+// POST /api/tasks/{id}/agent-assets records assets reported by an external agent
+// through the same insert_assets tool ScanTool's workers use. Unlike the plain
+// asset API, the asset gate (global and task block rules, task allow rules)
+// rejects out-of-scope assets before anything is written; rejected items are
+// listed in the tool's result with their reason.
+func (s *Server) createTaskAgentAssets(w http.ResponseWriter, r *http.Request) {
+	if s.pg(w) == nil {
+		return
+	}
+	lang := responseLanguage(w)
+	taskID, ok := pathInt(r, "id")
+	if !ok || taskID <= 0 {
+		writeErr(w, 400, locale.Text(lang, "bad task id"))
+		return
+	}
+	t, ok := s.m.Task(strconv.FormatInt(taskID, 10))
+	if !ok || t.Store == nil {
+		writeErr(w, 404, locale.Text(lang, "task not found"))
+		return
+	}
+	assets := s.m.Assets()
+	if assets == nil {
+		writeErr(w, 503, errDataSourceUnavailable)
+		return
+	}
+	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, maxTaskFindingBody))
+	if err != nil || !json.Valid(body) {
+		writeErr(w, 400, locale.Text(lang, "Invalid request format"))
+		return
+	}
+	tools := agent.NewToolSet(t.Store, externalFindingWorker, lang)
+	tools.SetTaskID(taskID)
+	tools.SetAssetStore(assets, assets.Companies())
+	res, err := tools.InsertAssetsTool().Call(locale.WithLang(r.Context(), lang), body, nil)
+	if err != nil {
+		writeError(w, 500, err)
+		return
+	}
+	var text strings.Builder
+	for _, block := range res.Content {
+		text.WriteString(block.Text)
+	}
+	if res.IsError {
+		writeJSON(w, 400, map[string]any{"error": text.String()})
+		return
+	}
+	var structured any
+	if json.Unmarshal([]byte(text.String()), &structured) == nil {
+		writeJSON(w, 200, map[string]any{"result": structured})
+		return
+	}
+	writeJSON(w, 200, map[string]any{"result": text.String()})
 }

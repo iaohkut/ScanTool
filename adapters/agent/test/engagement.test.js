@@ -59,7 +59,7 @@ test("create_task keeps its request body and can create an engagement task", asy
 test("record_finding and record_assets post to the task endpoints", async t => {
   const { url, requests } = await backend(t, {
     "POST /api/tasks/7/findings": { status: 201, body: { finding_id: "3" } },
-    "POST /api/assets": { body: { results: [] } },
+    "POST /api/tasks/7/agent-assets": { body: { result: { results: [] } } },
   });
   const list = tools({ SCANTOOL_URL: url, SCANTOOL_ALLOW_WRITES: "true" });
   const finding = { task_id: "7", vulnclass: "sqli", name: "Login SQLi", severity: "high", summary: "Boolean-based", evidence: "' OR 1=1", asset_ids: [4] };
@@ -71,7 +71,7 @@ test("record_finding and record_assets post to the task endpoints", async t => {
 
   const assets = [{ type: "ip", ip: "10.0.0.5", open_ports: [{ port: 80, service: "http" }] }, { type: "service", url: "http://10.0.0.5/" }];
   await executeTool(named(list, "record_assets"), { task_id: "7", assets });
-  assert.deepEqual(withoutLanguage(requests.at(-1)), { method: "POST", url: "/api/assets", body: { task_id: 7, assets } });
+  assert.deepEqual(withoutLanguage(requests.at(-1)), { method: "POST", url: "/api/tasks/7/agent-assets", body: { assets } });
   await assert.rejects(executeTool(named(list, "record_assets"), { task_id: "7", assets: [] }));
   await assert.rejects(executeTool(named(list, "record_assets"), { task_id: "7", assets: [{ type: "ip", ip: "1.2.3.4", shell: "x" }] }));
 });
@@ -128,6 +128,12 @@ test("a damaged engagement marker is reported, never ignored", t => {
   // Simulate corruption.
   writeFileSync(raw, JSON.stringify({ task_id: "6; rm -rf /" }));
   assert.throws(() => readEngagement(dir), /Invalid ScanTool engagement marker/);
+  // disengage is the way out of a damaged marker.
+  const disengage = named(tools({ CLAUDE_PROJECT_DIR: dir }), "disengage");
+  return executeTool(disengage, {}).then(result => {
+    assert.deepEqual(result.structuredContent.data, { engaged: false, previous_task_id: null });
+    assert.equal(existsSync(raw), false);
+  });
 });
 
 

@@ -86,6 +86,12 @@ func TestClaudeCodeEngagementAPI(t *testing.T) {
 		t.Fatalf("missing tool name: %d", rec.Code)
 	}
 
+	gated := do(http.MethodPost, "/api/tasks/"+task.ID+"/agent-assets",
+		`{"assets":[{"type":"subdomain","domain":"app.lab.internal"},{"type":"subdomain","domain":"evil.example.net"}]}`)
+	if gated.Code != http.StatusOK || !strings.Contains(gated.Body.String(), "evil.example.net") ||
+		!strings.Contains(gated.Body.String(), "insertion prohibited") || strings.Count(gated.Body.String(), "app.lab.internal") == 0 {
+		t.Fatalf("assets must pass the task's asset gate one by one: %d %s", gated.Code, gated.Body.String())
+	}
 	if rec := do(http.MethodPost, "/api/tasks/"+task.ID+"/findings", `{"vulnclass":"sqli","severity":"info","summary":"x"}`); rec.Code != http.StatusBadRequest {
 		t.Fatalf("invalid severity: %d", rec.Code)
 	}

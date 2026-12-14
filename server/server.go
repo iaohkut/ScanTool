@@ -753,6 +753,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/tasks/{id}/intercept-rules", s.taskInterceptCreateRule)
 	mux.HandleFunc("POST /api/tasks/{id}/tool-check", s.taskToolCheck)    // External-agent (Claude Code plugin) guard decision.
 	mux.HandleFunc("POST /api/tasks/{id}/findings", s.createTaskFinding) // External-agent finding report.
+	mux.HandleFunc("POST /api/tasks/{id}/agent-assets", s.createTaskAgentAssets) // External-agent asset report through the asset gate.
 	mux.HandleFunc("PUT /api/tasks/{id}/intercept-rules/{rid}", s.taskInterceptUpdateRule)
 	mux.HandleFunc("DELETE /api/tasks/{id}/intercept-rules/{rid}", s.taskInterceptDeleteRule)
 	mux.HandleFunc("POST /api/tasks/{id}/intercept-rules/{rid}/toggle", s.taskInterceptToggleRule)

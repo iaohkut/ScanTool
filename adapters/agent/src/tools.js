@@ -147,8 +147,8 @@ export function createTools(client) {
           page_title: z.string({ error }).max(500, { error }).optional(),
           status_code: z.number({ error }).int({ error }).min(100, { error }).max(599, { error }).optional(),
         }, { error }), { error }).min(1, { error }).max(100, { error }),
-      }, false, (args, signal) => client.request("/api/assets", {
-        method: "POST", body: { task_id: Number(args.task_id), assets: args.assets }, signal,
+      }, false, (args, signal) => client.request(`/api/tasks/${args.task_id}/agent-assets`, {
+        method: "POST", body: { assets: args.assets }, signal,
       })),
     );
   }
@@ -169,7 +169,9 @@ export function createTools(client) {
     }
     tools.push(
       tool("disengage", t("tools.disengage.title"), t("tools.disengage.description"), {}, false, async () => {
-        const previous = readEngagement(projectDir);
+        // A damaged marker is removed too; disengage is the way out of it.
+        let previous = null;
+        try { previous = readEngagement(projectDir); } catch { /* remove it anyway */ }
         clearEngagement(projectDir);
         return { engaged: false, previous_task_id: previous?.task_id ?? null };
       }),

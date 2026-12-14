@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -152,4 +152,17 @@ test("the engagement marker cannot be edited around the MCP tools, and local too
     assert.deepEqual([result.code, result.stdout], [0, ""]);
   }
   assert.equal(state.checks.length, 0, "marker protection and local tools need no backend call");
+});
+
+test("a damaged marker blocks tool calls but never the way out", async t => {
+  const { project, data } = workspace(t);
+  mkdirSync(join(project, ".scantool"), { recursive: true });
+  writeFileSync(join(project, ".scantool", "engagement.json"), "{ not json");
+  const env = cleanEnv({ CLAUDE_PROJECT_DIR: project, CLAUDE_PLUGIN_DATA: data, CLAUDE_PLUGIN_OPTION_PASSWORD: "pw" });
+  const bashCall = await runGuard(bash("ls"), env);
+  assert.equal(bashCall.code, 2);
+  for (const tool of ["mcp__plugin_scantool_scantool__scantool_disengage", "mcp__scantool__scantool_engagement_status"]) {
+    const own = await runGuard({ tool_name: tool, tool_input: {} }, env);
+    assert.deepEqual([own.code, own.stdout], [0, ""], tool);
+  }
 });

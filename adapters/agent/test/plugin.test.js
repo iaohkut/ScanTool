@@ -58,7 +58,7 @@ test("the guard hook covers network, shell, file and MCP tools and outlives its 
   const hooks = json(join(root, "hooks/hooks.json")).hooks.PreToolUse;
   assert.equal(hooks.length, 1);
   const matcher = new RegExp(hooks[0].matcher);
-  for (const tool of ["Bash", "PowerShell", "WebFetch", "Write", "Edit", "MultiEdit", "NotebookEdit",
+  for (const tool of ["Bash", "PowerShell", "Monitor", "WebFetch", "Write", "Edit", "MultiEdit", "NotebookEdit",
     "mcp__plugin_playwright_playwright__browser_navigate", "mcp__plugin_scantool_scantool__scantool_list_tasks"]) {
     assert.ok(matcher.test(tool), tool);
   }

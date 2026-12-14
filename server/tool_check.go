@@ -59,15 +59,21 @@ var (
 		"mod": true, "zip": true, "tar": true, "gz": true, "tgz": true, "exe": true, "dll": true, "so": true, "bin": true,
 		"png": true, "jpg": true, "jpeg": true, "gif": true, "svg": true, "pdf": true, "ps1": true, "bat": true, "cmd": true,
 		"rb": true, "java": true, "rs": true, "c": true, "h": true, "cpp": true, "sql": true, "db": true, "pem": true,
-		"key": true, "crt": true, "pcap": true, "out": true, "tmp": true, "bak": true, "old": true, "new": true}
+		"key": true, "crt": true, "pcap": true, "out": true, "tmp": true, "bak": true, "old": true, "new": true,
+		"tf": true, "cc": true, "in": true, "pl": true, "pm": true, "ai": true, "ml": true, "mo": true, "ps": true,
+		"mov": true}
 )
 
 // hostLike reports whether a dotted token names a host rather than a file:
-// an ICANN or private public suffix, or a common lab-only last label.
-func hostLike(token string) bool {
+// an ICANN or private public suffix, or a common lab-only last label. With
+// network set (the command runs a network program), a file-like last label that
+// is also a real top-level domain ("evil.sh", "x.zip") still counts as a host,
+// so a target cannot hide behind a file-like name; the cost is that a local
+// file named next to a network program is checked as a host too.
+func hostLike(token string, network bool) bool {
 	token = strings.ToLower(strings.TrimSuffix(token, "."))
 	last := token[strings.LastIndex(token, ".")+1:]
-	if fileExtensions[last] {
+	if fileExtensions[last] && !network {
 		return false
 	}
 	if internalSuffixes[last] {
@@ -86,7 +92,7 @@ func addTarget(targets []toolTarget, seen map[string]bool, t toolTarget) []toolT
 	return append(targets, t)
 }
 
-func hostTarget(host string) (toolTarget, bool) {
+func hostTarget(host string, network bool) (toolTarget, bool) {
 	host = strings.Trim(strings.ToLower(host), "[]")
 	if host == "" {
 		return toolTarget{}, false
@@ -94,7 +100,7 @@ func hostTarget(host string) (toolTarget, bool) {
 	if ip := net.ParseIP(host); ip != nil {
 		return toolTarget{IPs: []string{ip.String()}, Label: ip.String()}, true
 	}
-	if !hostLike(host) {
+	if !hostLike(host, network) {
 		return toolTarget{}, false
 	}
 	return toolTarget{Domains: []string{host}, Label: host}, true
@@ -102,7 +108,7 @@ func hostTarget(host string) (toolTarget, bool) {
 
 // scanText extracts URL, IPv4/CIDR and domain targets from free text, such as a
 // shell command. URL spans are consumed first so their hosts are not repeated.
-func scanText(text string, targets []toolTarget, seen map[string]bool) []toolTarget {
+func scanText(text string, network bool, targets []toolTarget, seen map[string]bool) []toolTarget {
 	rest := text
 	for _, raw := range urlPattern.FindAllString(text, -1) {
 		rest = strings.Replace(rest, raw, " ", 1)
@@ -110,7 +116,7 @@ func scanText(text string, targets []toolTarget, seen map[string]bool) []toolTar
 		if err != nil || u.Hostname() == "" {
 			continue
 		}
-		t, ok := hostTarget(u.Hostname())
+		t, ok := hostTarget(u.Hostname(), true)
 		if !ok {
 			// An unrecognized host in a URL is still a network target; keep it so the
 			// allowlist decides instead of silently dropping it.
@@ -146,7 +152,7 @@ func scanText(text string, targets []toolTarget, seen map[string]bool) []toolTar
 		if net.ParseIP(raw) != nil {
 			continue
 		}
-		if t, ok := hostTarget(raw); ok {
+		if t, ok := hostTarget(raw, network); ok {
 			targets = addTarget(targets, seen, t)
 		}
 	}
@@ -188,22 +194,29 @@ func extractToolTargets(toolName string, input json.RawMessage) ([]toolTarget, b
 	seen := map[string]bool{}
 	var targets []toolTarget
 	switch toolName {
-	case "Bash", "PowerShell":
+	case "Bash", "PowerShell", "Monitor":
 		command, _ := fields["command"].(string)
-		targets = scanText(command, targets, seen)
-		return targets, networkCommandPattern.MatchString(command)
+		network := networkCommandPattern.MatchString(command)
+		targets = scanText(command, network, targets, seen)
+		// Monitor can also watch a URL source instead of a command.
+		var values []string
+		collectTargetFields(decoded, &values)
+		for _, value := range values {
+			targets = scanText(value, true, targets, seen)
+		}
+		return targets, network || (toolName == "Monitor" && len(values) > 0)
 	case "WebFetch":
 		raw, _ := fields["url"].(string)
-		return scanText(raw, targets, seen), true
+		return scanText(raw, true, targets, seen), true
 	default:
 		var values []string
 		collectTargetFields(decoded, &values)
 		for _, value := range values {
 			before := len(targets)
-			targets = scanText(value, targets, seen)
+			targets = scanText(value, true, targets, seen)
 			if len(targets) == before {
 				// A bare host in a dedicated field ("example.internal") without a scheme.
-				if t, ok := hostTarget(value); ok {
+				if t, ok := hostTarget(value, true); ok {
 					targets = addTarget(targets, seen, t)
 				}
 			}
@@ -292,7 +305,7 @@ func (s *Server) taskToolCheck(w http.ResponseWriter, r *http.Request) {
 	}
 	policy := toolCheckPolicy{Lang: lang}
 	if s.m.interceptor != nil {
-		if dec, matched := s.m.interceptor.Match(req.ToolName, req.ToolInput, lang); matched {
+		if dec, matched := s.m.interceptor.Match(req.ToolName, ruleInput(req.ToolName, req.ToolInput), lang); matched {
 			policy.Rule = &dec
 		}
 	}
@@ -314,4 +327,26 @@ func (s *Server) taskToolCheck(w http.ResponseWriter, r *http.Request) {
 	policy.AllowRules = taskAllow
 	targets, networkTool := extractToolTargets(req.ToolName, req.ToolInput)
 	writeJSON(w, 200, decideToolCheck(targets, networkTool, policy))
+}
+
+// ruleInput is the tool input the interception rules match against. A shell
+// call's "description" is Claude's prose about the command, not something that
+// runs, so it is left out: otherwise a description such as "halt on error"
+// would trip the built-in shutdown rule.
+func ruleInput(toolName string, input json.RawMessage) json.RawMessage {
+	switch toolName {
+	case "Bash", "PowerShell", "Monitor":
+	default:
+		return input
+	}
+	var fields map[string]json.RawMessage
+	if json.Unmarshal(input, &fields) != nil {
+		return input
+	}
+	delete(fields, "description")
+	out, err := json.Marshal(fields)
+	if err != nil {
+		return input
+	}
+	return out
 }

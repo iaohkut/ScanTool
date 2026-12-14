@@ -21,7 +21,7 @@ import { MARKER_DIR, readEngagement } from "../src/engagement.js";
 import { SUPPORTED_LANGUAGES, translator } from "../src/messages.js";
 
 const FILE_TOOLS = new Set(["Write", "Edit", "MultiEdit", "NotebookEdit"]);
-const SHELL_TOOLS = new Set(["Bash", "PowerShell"]);
+const SHELL_TOOLS = new Set(["Bash", "PowerShell", "Monitor"]);
 // The plugin's own MCP server talks only to the configured ScanTool backend.
 const OWN_TOOL = /^mcp__(?:plugin_scantool_)?scantool__/;
 const REQUEST_TIMEOUT_MS = 8000;
@@ -64,19 +64,21 @@ export async function decide(event, env) {
   const projectDir = env.CLAUDE_PROJECT_DIR || event.cwd || "";
   const language = SUPPORTED_LANGUAGES.includes(env.CLAUDE_PLUGIN_OPTION_LANGUAGE) ? env.CLAUDE_PLUGIN_OPTION_LANGUAGE : "en";
   const t = translator(language);
+  const tool = String(event.tool_name || "");
+  // The plugin's own tools are always allowed, before the marker is read: a damaged
+  // marker must not block scantool_disengage, the way out of it.
+  if (OWN_TOOL.test(tool)) return { output: null };
   let engagement;
   try { engagement = readEngagement(projectDir); }
   catch (error) { return { block: t("guard.unavailable", { detail: error.message }) }; }
   if (!engagement) return { output: null };
 
-  const tool = String(event.tool_name || "");
   const input = event.tool_input && typeof event.tool_input === "object" ? event.tool_input : {};
   if (FILE_TOOLS.has(tool)) {
     const path = String(input.file_path || input.notebook_path || "").replaceAll("\\", "/");
     return { output: path.includes(`/${MARKER_DIR}/`) ? deny(t("guard.marker")) : null };
   }
   if (SHELL_TOOLS.has(tool) && String(input.command || "").includes(MARKER_DIR)) return { output: deny(t("guard.marker")) };
-  if (OWN_TOOL.test(tool)) return { output: null };
 
   const baseEnv = {
     SCANTOOL_URL: env.CLAUDE_PLUGIN_OPTION_URL || env.SCANTOOL_URL || engagement.origin,
