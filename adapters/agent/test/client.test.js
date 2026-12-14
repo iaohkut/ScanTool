@@ -305,6 +305,10 @@ test("configuration and authentication diagnostics localize before and after cli
     ]) assert.throws(() => configFromEnv({ SCANTOOL_LANGUAGE: language, ...extra }), error => error.message === local(key) && !error.message.includes("secret"));
     const unauthenticated = new ScanToolClient(configFromEnv({ SCANTOOL_LANGUAGE: language, SCANTOOL_URL: url }));
     await assert.rejects(unauthenticated.request("/api/settings"), { message: local("auth.required") });
+    // As a Claude Code plugin, the same failure points at the plugin's configure command.
+    const pluginClient = new ScanToolClient(configFromEnv({ SCANTOOL_LANGUAGE: language, SCANTOOL_URL: url, CLAUDE_PLUGIN_ROOT: "/plugin" }));
+    await assert.rejects(pluginClient.request("/api/settings"), { message: local("auth.plugin_required") });
+    assert.match(local("auth.plugin_required"), /\/plugin configure scantool@scantool/);
     const login = clientFor(language, { SCANTOOL_URL: url, SCANTOOL_TOKEN: "", SCANTOOL_PASSWORD: "fixture-password" });
     await assert.rejects(login.request("/api/settings"), { message: local("auth.token_missing") });
     await assert.rejects(clientFor(language).request("/outside"), { message: local("request.path") });
@@ -417,4 +421,17 @@ test("copied standalone adapter includes all message resources without checkout 
     `], { cwd: copied, encoding: "utf8", timeout: 10000 });
     assert.equal(result.status, 0, result.error?.message || result.stderr);
   } finally { rmSync(copied, { recursive: true, force: true }); }
+});
+
+test("health reports whether credentials are set and writes are enabled, without exposing them", async (t) => {
+  const url = await fixture(t, (_, res) => { res.setHeader("Content-Type", "application/json"); res.end('{"status":"ok","llm":true}'); });
+  const health = async (env) => {
+    const client = new ScanToolClient(configFromEnv({ SCANTOOL_URL: url, ...env }));
+    return executeTool(createTools(client).find((tool) => tool.name === "scantool_health"), {});
+  };
+  const bare = await health({});
+  assert.deepEqual(bare.structuredContent.data, { status: "ok", llm: true, adapter: { credentials: false, writes_enabled: false } });
+  const ready = await health({ SCANTOOL_PASSWORD: "health-secret", SCANTOOL_ALLOW_WRITES: "true" });
+  assert.deepEqual(ready.structuredContent.data.adapter, { credentials: true, writes_enabled: true });
+  assert.ok(!ready.content[0].text.includes("health-secret"));
 });

@@ -1,7 +1,7 @@
 {
   "name": "scantool",
   "displayName": "ScanTool",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Control a local ScanTool backend from Claude Code: list tasks, read coverage and findings, and create or pause tasks when writes are enabled.",
   "author": { "name": "iaohkut", "url": "https://github.com/iaohkut" },
   "homepage": "https://github.com/iaohkut/ScanTool/blob/main/adapters/agent/README.md",

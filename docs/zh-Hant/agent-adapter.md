@@ -37,10 +37,10 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 
 ```sh
 claude plugin marketplace add iaohkut/ScanTool
-claude plugin install scantool@scantool
+claude plugin install scantool@scantool --config allow_writes=true
 ```
 
-安裝後，Claude Code 會詢問後端 URL、管理員密碼（保存在 Claude Code 的憑證儲存區）、是否允許寫入（預設關閉）以及語言。之後可在 `/plugin` → ScanTool → Configure 中修改。每個外掛版本首次啟動時，伺服器會用 `npm ci` 將鎖定的相依套件安裝到外掛資料目錄，因此這次啟動需要 Node.js 22+ 並能連線至 npm 套件庫。若不安裝而直接試用簽出的程式碼，請在此目錄執行 `npm ci`，再以 `claude --plugin-dir /absolute/path/scantool/adapters/agent` 啟動。
+`claude plugin install` 不會詢問外掛設定。請用 `--config KEY=VALUE` 傳入：`url`（預設 `http://127.0.0.1:8787`）、`allow_writes`（預設 `false`；建立任務、記錄和測試關聯需要 `true`）和 `language`（預設 `en`）。接著在 Claude Code 中執行 `/plugin configure scantool@scantool` 輸入管理員密碼（輸入會被遮蔽，並保存在 Claude Code 的憑證儲存區），再重新啟動工作階段。`--config password=…` 也可用，但密碼會留在 shell 歷史記錄中。沒有密碼時，所有需要驗證的呼叫都會失敗，錯誤訊息會提供這個指令；`scantool_health` 的 `adapter` 會顯示目前狀態。解除安裝外掛會刪除其設定。之後可用同一指令修改。每個外掛版本首次啟動時，伺服器會用 `npm ci` 將鎖定的相依套件安裝到外掛資料目錄，因此這次啟動需要 Node.js 22+ 並能連線至 npm 套件庫。若不安裝而直接試用簽出的程式碼，請在此目錄執行 `npm ci`，再以 `claude --plugin-dir /absolute/path/scantool/adapters/agent` 啟動。
 
 Claude Code 本身的模型呼叫使用 Claude Code 目前登入的帳號（例如 Claude 訂閱）。ScanTool 的 planner 與 worker 仍使用 ScanTool 中設定的 LLM；外掛不會把 Claude Code 的憑證傳給後端。
 

@@ -37,10 +37,10 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 
 ```sh
 claude plugin marketplace add iaohkut/ScanTool
-claude plugin install scantool@scantool
+claude plugin install scantool@scantool --config allow_writes=true
 ```
 
-安装后，Claude Code 会询问后端 URL、管理员密码（保存在 Claude Code 的凭据存储中）、是否允许写入（默认关闭）以及语言。之后可在 `/plugin` → ScanTool → Configure 中修改。每个插件版本首次启动时，服务器会用 `npm ci` 将锁定的依赖安装到插件数据目录，因此这次启动需要 Node.js 22+ 并能访问 npm 仓库。若不安装而直接试用检出的代码，请在此目录运行 `npm ci`，再以 `claude --plugin-dir /absolute/path/scantool/adapters/agent` 启动。
+`claude plugin install` 不会询问插件设置。请用 `--config KEY=VALUE` 传入：`url`（默认 `http://127.0.0.1:8787`）、`allow_writes`（默认 `false`；创建任务、记录和测试关联需要 `true`）和 `language`（默认 `en`）。然后在 Claude Code 中运行 `/plugin configure scantool@scantool` 输入管理员密码（输入会被遮蔽，并保存在 Claude Code 的凭据存储中），再重新启动会话。`--config password=…` 也可用，但密码会留在 shell 历史中。没有密码时，所有需要认证的调用都会失败，错误信息会给出这条命令；`scantool_health` 的 `adapter` 会显示当前状态。卸载插件会删除其设置。之后可用同一命令修改。每个插件版本首次启动时，服务器会用 `npm ci` 将锁定的依赖安装到插件数据目录，因此这次启动需要 Node.js 22+ 并能访问 npm 仓库。若不安装而直接试用检出的代码，请在此目录运行 `npm ci`，再以 `claude --plugin-dir /absolute/path/scantool/adapters/agent` 启动。
 
 Claude Code 自身的模型调用使用 Claude Code 当前登录的账户（例如 Claude 订阅）。ScanTool 的 planner 和 worker 仍使用 ScanTool 中配置的 LLM；插件不会把 Claude Code 的凭据传给后端。
 

@@ -8,6 +8,20 @@ arguments: [target]
 
 Run an engagement on `$target`. Follow the `operate` skill's rules throughout; you are the planner.
 
+## 0. Check the setup
+
+Call `scantool_health`. Stop before anything else when one of these fails, and tell the user how to fix it:
+
+- The backend is unreachable: give the configured URL's error and ask the user to start ScanTool.
+- `adapter.credentials` is false, or a ScanTool call fails because no password is set: the user runs
+  `/plugin configure scantool@scantool`, enters the admin password, and restarts the session.
+- `adapter.writes_enabled` is false, or `scantool_engage` is not among your tools: the user runs
+  `/plugin configure scantool@scantool`, turns on "Allow task creation and pause/resume", and restarts the
+  session.
+
+Do not continue with the project's own scripts, other tools or a scope check of your own instead: without
+`scantool_engage` the guard does not check any call.
+
 ## 1. Scope
 
 - If `$target` is a task ID, read it with `scantool_get_task`. It must be paused (or finished) and have allow

@@ -25,10 +25,10 @@ El adaptador también es un plugin de Claude Code. Inicia el mismo servidor MCP 
 
 ```sh
 claude plugin marketplace add iaohkut/ScanTool
-claude plugin install scantool@scantool
+claude plugin install scantool@scantool --config allow_writes=true
 ```
 
-Después, Claude Code pide la URL del backend, la contraseña de administrador (guardada en el almacén de credenciales de Claude Code), si se permiten escrituras (desactivado por defecto) y el idioma. Puedes cambiarlos más tarde en `/plugin` → ScanTool → Configure. En el primer inicio de cada versión del plugin, el servidor instala sus dependencias fijadas en el directorio de datos del plugin con `npm ci`, por lo que ese inicio necesita Node.js 22+ y acceso al registro de npm. Para probar una copia del repositorio sin instalarla, ejecuta `npm ci` en este directorio e inicia `claude --plugin-dir /absolute/path/scantool/adapters/agent`.
+`claude plugin install` no pregunta los ajustes del plugin. Pásalos con `--config CLAVE=VALOR`: `url` (por defecto `http://127.0.0.1:8787`), `allow_writes` (por defecto `false`; hace falta `true` para crear tareas, registrar y hacer engagements) y `language` (por defecto `en`). Después ejecuta `/plugin configure scantool@scantool` en Claude Code para introducir la contraseña de administrador, que se oculta y se guarda en el almacén de credenciales de Claude Code, y reinicia la sesión. `--config password=…` también funciona, pero deja la contraseña en el historial del shell. Sin contraseña, todas las llamadas autenticadas fallan con un mensaje que indica este comando, y `scantool_health` muestra el estado en `adapter`. Desinstalar el plugin borra sus ajustes. Puedes cambiarlos más tarde con el mismo comando. En el primer inicio de cada versión del plugin, el servidor instala sus dependencias fijadas en el directorio de datos del plugin con `npm ci`, por lo que ese inicio necesita Node.js 22+ y acceso al registro de npm. Para probar una copia del repositorio sin instalarla, ejecuta `npm ci` en este directorio e inicia `claude --plugin-dir /absolute/path/scantool/adapters/agent`.
 
 Las llamadas al modelo de Claude Code usan la cuenta con la que Claude Code tiene la sesión iniciada, como una suscripción de Claude. El planner y los workers de ScanTool siguen usando el LLM configurado en ScanTool; el plugin nunca pasa las credenciales de Claude Code al backend.
 

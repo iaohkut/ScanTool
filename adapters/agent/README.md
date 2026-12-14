@@ -25,10 +25,10 @@ The adapter is also a Claude Code plugin. It starts the same MCP server and adds
 
 ```sh
 claude plugin marketplace add iaohkut/ScanTool
-claude plugin install scantool@scantool
+claude plugin install scantool@scantool --config allow_writes=true
 ```
 
-Claude Code then asks for the backend URL, the admin password (kept in Claude Code's credential store), whether to allow writes (off by default) and the language. Change them later in `/plugin` → ScanTool → Configure. On the first start of each plugin version, the server installs its locked dependencies into the plugin data directory with `npm ci`, so that start needs Node.js 22+ and access to the npm registry. To try a checkout without installing it, run `npm ci` in this directory and start `claude --plugin-dir /absolute/path/scantool/adapters/agent`.
+`claude plugin install` does not ask for the plugin's settings. Pass them with `--config KEY=VALUE`: `url` (default `http://127.0.0.1:8787`), `allow_writes` (default `false`; `true` is needed for task creation, recording and engagement) and `language` (default `en`). Then run `/plugin configure scantool@scantool` in Claude Code to enter the admin password, which is masked and kept in Claude Code's credential store, and restart the session. `--config password=…` also works, but leaves the password in your shell history. Without a password every authenticated call fails with a message that names this command, and `scantool_health` shows the state under `adapter`. Uninstalling the plugin removes its settings. Change them later with the same command. On the first start of each plugin version, the server installs its locked dependencies into the plugin data directory with `npm ci`, so that start needs Node.js 22+ and access to the npm registry. To try a checkout without installing it, run `npm ci` in this directory and start `claude --plugin-dir /absolute/path/scantool/adapters/agent`.
 
 Claude Code's own model calls use whatever Claude Code is signed in with, such as a Claude subscription. ScanTool's planner and workers still use the LLM configured in ScanTool; the plugin never passes Claude Code's credentials to the backend.
 

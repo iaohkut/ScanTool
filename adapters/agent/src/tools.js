@@ -61,7 +61,12 @@ export function createTools(client) {
   const read = (path, query, signal) => client.request(path, { query, signal });
   const tools = [
     tool("health", t("tools.health.title"), t("tools.health.description"), {}, true,
-      (_, signal) => client.request("/api/health", { auth: false, signal })),
+      async (_, signal) => {
+        const result = await client.request("/api/health", { auth: false, signal });
+        // Lets Claude tell a missing password or disabled writes apart before it calls a tool that needs them.
+        const adapter = { credentials: Boolean(client.config.token || client.config.password), writes_enabled: client.config.allowWrites };
+        return result && typeof result === "object" && !Array.isArray(result) ? { ...result, adapter } : { status: result, adapter };
+      }),
     tool("list_tasks", t("tools.list_tasks.title"), t("tools.list_tasks.description"), { page, limit }, true,
       async (args, signal) => {
         const result = await read("/api/tasks", {}, signal);

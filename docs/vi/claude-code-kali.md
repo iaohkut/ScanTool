@@ -81,21 +81,36 @@ Trong Claude Code, gõ `/login` rồi đăng nhập bằng tài khoản Claude c
 
 ## 4. Cài plugin
 
+Lệnh `claude plugin install` **không hỏi** các thiết lập của plugin. Bạn phải truyền chúng bằng `--config` lúc cài, rồi nhập mật khẩu trong Claude Code. Nếu bỏ qua bước này, plugin chỉ có các tool đọc và mọi lệnh cần đăng nhập đều báo thiếu mật khẩu.
+
+**Bước 4.1: cài plugin kèm thiết lập.** Thay URL nếu backend không chạy trên chính máy Kali:
+
 ```bash
 claude plugin marketplace add iaohkut/ScanTool
-claude plugin install scantool@scantool
+claude plugin install scantool@scantool \
+  --config url=http://127.0.0.1:8787 \
+  --config allow_writes=true \
+  --config language=en
 ```
 
-Claude Code sẽ hỏi bốn thiết lập:
+| Thiết lập | Giá trị | Mặc định |
+|---|---|---|
+| `url` | URL backend ở bước 1 | `http://127.0.0.1:8787` |
+| `allow_writes` | `true` để Claude tạo task, ghi tài sản và phát hiện, chạy engagement; `false` nếu chỉ xem | `false` |
+| `language` | `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` hoặc `es` | `en` |
 
-| Thiết lập | Giá trị |
-|---|---|
-| URL backend | URL ở bước 1, ví dụ `http://127.0.0.1:8787` |
-| Mật khẩu | Mật khẩu `admin` đã đặt ở `/setup`. Claude Code lưu nó trong kho bí mật. |
-| Cho phép ghi | `true` nếu muốn Claude tạo task, ghi phát hiện hoặc chạy engagement; `false` nếu chỉ xem |
-| Ngôn ngữ | `en`, `ko`, `zh-Hans`, `zh-Hant`, `ja` hoặc `es` |
+**Bước 4.2: nhập mật khẩu `admin`.** Mở Claude Code rồi gõ:
 
-Muốn đổi các thiết lập này sau, vào `/plugin`, chọn ScanTool rồi Configure.
+```text
+/plugin configure scantool@scantool
+```
+
+1. Nhập mật khẩu `admin` đã đặt ở `/setup`. Ô nhập được che, và Claude Code lưu mật khẩu trong kho bí mật của nó.
+2. Thoát Claude Code rồi mở lại để plugin nhận thiết lập mới.
+
+Cũng có thể truyền `--config password=...` ngay ở bước 4.1, nhưng khi đó mật khẩu sẽ nằm trong lịch sử shell.
+
+**Đổi thiết lập sau này:** chạy lại `/plugin configure scantool@scantool`, rồi mở lại Claude Code. Gỡ plugin (`claude plugin uninstall`) sẽ xóa luôn các thiết lập; cài lại thì phải làm lại bước 4.1 và 4.2.
 
 Lần chạy đầu của mỗi phiên bản plugin, plugin tự cài các gói phụ thuộc bằng `npm ci`. Lần đó sẽ chậm hơn một chút.
 
@@ -110,12 +125,13 @@ claude
 Sau đó:
 
 - `/mcp`: dòng `plugin:scantool:scantool` phải ở trạng thái **connected**.
+- Bảo Claude chạy `scantool_health`. Trong kết quả, mục `adapter` phải là `"credentials": true` (đã có mật khẩu) và `"writes_enabled": true` (đã bật quyền ghi).
 - `/scantool:status`: hiện danh sách task của ScanTool.
 - `/scantool:findings`: hiện các phát hiện. Có thể lọc, ví dụ `/scantool:findings 3 high`.
 
 ## 6. Cho Claude Code tự kiểm thử (engagement)
 
-Cần bật **Cho phép ghi** ở bước 4.
+Cần đặt `allow_writes=true` và nhập mật khẩu ở bước 4. Nếu thiếu một trong hai, `/scantool:engage` sẽ dừng ngay và chỉ cho bạn lệnh cần chạy.
 
 1. Tạo một thư mục riêng cho đợt kiểm thử rồi mở Claude Code trong đó:
 
@@ -149,9 +165,19 @@ Có thể xem trạng thái bất cứ lúc nào bằng cách bảo Claude chạ
 
 ## Xử lý sự cố
 
+**Claude báo thiếu `scantool_create_task`, `scantool_engage` hoặc báo "no password set" / "Set SCANTOOL_TOKEN or SCANTOOL_PASSWORD"**
+
+Plugin chưa có thiết lập: thường là do cài bằng `claude plugin install` mà không có `--config`. Làm lại bước 4:
+
+1. Bật quyền ghi và nhập mật khẩu bằng `/plugin configure scantool@scantool` (hoặc gỡ plugin rồi cài lại theo bước 4.1).
+2. Mở lại Claude Code.
+3. Kiểm tra lại mục `adapter` trong kết quả `scantool_health`.
+
+Không để Claude chạy kiểm thử bằng script hay công cụ khác khi chưa engagement được: lúc đó guard không kiểm tra lệnh nào.
+
 **Mọi lệnh đều bị chặn với thông báo "the plugin has no ScanTool password configured"**
 
-Hook guard không nhận được mật khẩu từ thiết lập plugin. Đặt mật khẩu qua biến môi trường rồi mở lại Claude Code:
+Thông báo này đến từ hook guard. Nếu bạn chưa nhập mật khẩu, làm bước 4.2. Nếu đã nhập mà vẫn gặp, có thể hook không nhận được mật khẩu từ thiết lập plugin. Khi đó đặt mật khẩu qua biến môi trường rồi mở lại Claude Code:
 
 ```bash
 export SCANTOOL_PASSWORD='mật-khẩu-admin'

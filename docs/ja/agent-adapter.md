@@ -30,10 +30,10 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 
 ```sh
 claude plugin marketplace add iaohkut/ScanTool
-claude plugin install scantool@scantool
+claude plugin install scantool@scantool --config allow_writes=true
 ```
 
-インストールすると、Claude Code がバックエンド URL、管理者パスワード（Claude Code の資格情報ストアに保存）、書き込みを許可するか（既定はオフ）、言語を尋ねます。後から `/plugin` → ScanTool → Configure で変更できます。プラグインの各バージョンの初回起動時に、サーバーはロックされた依存関係を `npm ci` でプラグインのデータディレクトリにインストールするため、その起動には Node.js 22 以上と npm レジストリへの接続が必要です。インストールせずにチェックアウトを試すには、このディレクトリで `npm ci` を実行し、`claude --plugin-dir /absolute/path/scantool/adapters/agent` で起動します。
+`claude plugin install` はプラグインの設定を尋ねません。`--config KEY=VALUE` で渡してください。`url`（既定 `http://127.0.0.1:8787`）、`allow_writes`（既定 `false`。タスク作成、記録、エンゲージメントには `true` が必要）、`language`（既定 `en`）があります。続いて Claude Code で `/plugin configure scantool@scantool` を実行して管理者パスワードを入力し（入力は伏せられ、Claude Code の資格情報ストアに保存されます）、セッションを再起動します。`--config password=…` も使えますが、パスワードがシェル履歴に残ります。パスワードがないと、認証が必要な呼び出しはすべてこのコマンドを示すメッセージで失敗し、`scantool_health` の `adapter` で状態を確認できます。プラグインをアンインストールすると設定も消えます。後から同じコマンドで変更できます。プラグインの各バージョンの初回起動時に、サーバーはロックされた依存関係を `npm ci` でプラグインのデータディレクトリにインストールするため、その起動には Node.js 22 以上と npm レジストリへの接続が必要です。インストールせずにチェックアウトを試すには、このディレクトリで `npm ci` を実行し、`claude --plugin-dir /absolute/path/scantool/adapters/agent` で起動します。
 
 Claude Code 自身のモデル呼び出しには、Claude Code にサインインしているアカウント（Claude のサブスクリプションなど）が使われます。ScanTool の planner と worker は引き続き ScanTool に設定された LLM を使い、プラグインが Claude Code の資格情報をバックエンドに渡すことはありません。
 

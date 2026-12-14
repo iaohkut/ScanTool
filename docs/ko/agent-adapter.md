@@ -28,10 +28,10 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 
 ```sh
 claude plugin marketplace add iaohkut/ScanTool
-claude plugin install scantool@scantool
+claude plugin install scantool@scantool --config allow_writes=true
 ```
 
-설치하면 Claude Code가 백엔드 URL, 관리자 비밀번호(Claude Code 자격 증명 저장소에 보관), 쓰기 허용 여부(기본값 꺼짐), 언어를 묻습니다. 나중에 `/plugin` → ScanTool → Configure에서 바꿀 수 있습니다. 플러그인 버전마다 처음 시작할 때 서버가 고정된 의존성을 `npm ci`로 플러그인 데이터 디렉터리에 설치하므로, 이때 Node.js 22 이상과 npm 레지스트리 접속이 필요합니다. 설치하지 않고 체크아웃을 시험하려면 이 디렉터리에서 `npm ci`를 실행하고 `claude --plugin-dir /absolute/path/scantool/adapters/agent`로 시작합니다.
+`claude plugin install`은 플러그인 설정을 묻지 않습니다. `--config KEY=VALUE`로 넘기세요. `url`(기본값 `http://127.0.0.1:8787`), `allow_writes`(기본값 `false`, 작업 생성·기록·인게이지먼트에는 `true` 필요), `language`(기본값 `en`)가 있습니다. 그다음 Claude Code에서 `/plugin configure scantool@scantool`을 실행해 관리자 비밀번호를 입력하고(입력은 가려지며 Claude Code 자격 증명 저장소에 보관) 세션을 다시 시작합니다. `--config password=…`도 동작하지만 비밀번호가 셸 기록에 남습니다. 비밀번호가 없으면 인증이 필요한 모든 호출이 이 명령을 알려 주는 메시지와 함께 실패하고, `scantool_health`의 `adapter`에서 상태를 볼 수 있습니다. 플러그인을 제거하면 설정도 지워집니다. 나중에 같은 명령으로 바꿀 수 있습니다. 플러그인 버전마다 처음 시작할 때 서버가 고정된 의존성을 `npm ci`로 플러그인 데이터 디렉터리에 설치하므로, 이때 Node.js 22 이상과 npm 레지스트리 접속이 필요합니다. 설치하지 않고 체크아웃을 시험하려면 이 디렉터리에서 `npm ci`를 실행하고 `claude --plugin-dir /absolute/path/scantool/adapters/agent`로 시작합니다.
 
 Claude Code 자체의 모델 호출은 Claude Code에 로그인한 계정(예: Claude 구독)을 사용합니다. ScanTool의 planner와 worker는 계속 ScanTool에 설정된 LLM을 사용하며, 플러그인은 Claude Code 자격 증명을 백엔드로 넘기지 않습니다.
 

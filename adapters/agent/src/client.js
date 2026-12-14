@@ -31,7 +31,9 @@ export function configFromEnv(env = process.env) {
   return { baseURL, language, timeoutMs, token, password: readEnv(env, "PASSWORD") || "",
     allowWrites: readEnv(env, "ALLOW_WRITES") === "true",
     // Set by Claude Code for MCP servers; enables the engagement tools of the plugin.
-    projectDir: env.CLAUDE_PROJECT_DIR || "" };
+    projectDir: env.CLAUDE_PROJECT_DIR || "",
+    // Set by Claude Code for a plugin's MCP server; selects plugin setup hints in errors.
+    plugin: Boolean(env.CLAUDE_PLUGIN_ROOT) };
 }
 
 export class ScanToolClient {
@@ -51,7 +53,7 @@ export class ScanToolClient {
 
   async authenticate(signal) {
     if (this.token) return;
-    if (!this.config.password) throw new Error(this.t("auth.required"));
+    if (!this.config.password) throw new Error(this.t(this.config.plugin ? "auth.plugin_required" : "auth.required"));
     // Share a single login when an agent calls multiple read tools concurrently.
     if (!this.login) {
       this.login = this.request("/api/auth/login", {
