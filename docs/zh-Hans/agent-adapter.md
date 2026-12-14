@@ -31,6 +31,19 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 
 <a id="claude-code"></a>
 
+### Claude Code 插件
+
+适配器也可以作为 Claude Code 插件使用。它启动同一个 MCP 服务器，并添加三个技能：`/scantool:status`、`/scantool:findings [task-id] [severity]`，以及 `operate`——Claude 在处理 ScanTool 请求时会自行加载它，其中包含安全规则。从本仓库的市场安装：
+
+```sh
+claude plugin marketplace add iaohkut/ScanTool
+claude plugin install scantool@scantool
+```
+
+安装后，Claude Code 会询问后端 URL、管理员密码（保存在 Claude Code 的凭据存储中）、是否允许写入（默认关闭）以及语言。之后可在 `/plugin` → ScanTool → Configure 中修改。每个插件版本首次启动时，服务器会用 `npm ci` 将锁定的依赖安装到插件数据目录，因此这次启动需要 Node.js 22+ 并能访问 npm 仓库。若不安装而直接试用检出的代码，请在此目录运行 `npm ci`，再以 `claude --plugin-dir /absolute/path/scantool/adapters/agent` 启动。
+
+Claude Code 自身的模型调用使用 Claude Code 当前登录的账户（例如 Claude 订阅）。ScanTool 的 planner 和 worker 仍使用 ScanTool 中配置的 LLM；插件不会把 Claude Code 的凭据传给后端。
+
 ### Claude Code
 
 请使用此签出目录的绝对路径。Claude Code 会启动适配器并继承环境：

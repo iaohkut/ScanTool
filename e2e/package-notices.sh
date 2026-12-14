@@ -14,13 +14,16 @@ trap cleanup EXIT
 export PACKAGE_FIXTURE_PYTHON="$(command -v python || command -v python3)"
 cp "$repo/build.sh" "$repo/THIRD_PARTY_NOTICES.txt" "$fixture/"
 mkdir -p "$fixture/bin" "$fixture/server/webui/dist" "$fixture/skills" "$fixture/docs" "$fixture/log" \
-  "$fixture/adapters/agent/src" "$fixture/adapters/agent/test" \
+  "$fixture/adapters/agent/src" "$fixture/adapters/agent/test" "$fixture/adapters/agent/plugin" \
+  "$fixture/adapters/agent/skills/fixture" "$fixture/adapters/agent/.claude-plugin" "$fixture/.claude-plugin" \
   "$fixture/adapters/opencode-sdk/src" "$fixture/adapters/opencode-sdk/test"
 for name in start.sh start.bat config.example.json README.md README.ko.md LICENSE CHANGELOG.md \
   adapters/agent/package.json adapters/agent/package-lock.json adapters/agent/README.md adapters/agent/pi-extension.js \
   adapters/opencode-sdk/package.json adapters/opencode-sdk/bun.lock \
   adapters/opencode-sdk/src/fixture.mjs adapters/opencode-sdk/test/fixture.mjs \
-  log/changelog-v0.2.1.md skills/SKILL.md docs/guide.md adapters/agent/src/fixture.js adapters/agent/test/fixture.js; do
+  log/changelog-v0.2.1.md skills/SKILL.md docs/guide.md adapters/agent/src/fixture.js adapters/agent/test/fixture.js \
+  adapters/agent/.mcp.json adapters/agent/.claude-plugin/plugin.json adapters/agent/plugin/launch.mjs \
+  adapters/agent/skills/fixture/SKILL.md .claude-plugin/marketplace.json; do
   printf 'fixture %s\n' "$name" > "$fixture/$name"
 done
 "$PACKAGE_FIXTURE_PYTHON" - "$repo" "$fixture" <<'PYDOCS'
@@ -107,6 +110,12 @@ for path in archives:
             member = f"{root}/{name}"
             assert member in archive.namelist(), f"Missing SDK adapter payload: {name}"
             assert archive.read(member) == f"fixture {name}\n".encode()
+        for name in ("adapters/agent/.mcp.json", "adapters/agent/.claude-plugin/plugin.json",
+                     "adapters/agent/plugin/launch.mjs", "adapters/agent/skills/fixture/SKILL.md",
+                     ".claude-plugin/marketplace.json"):
+            member = f"{root}/{name}"
+            assert member in archive.namelist(), f"Missing Claude Code plugin payload: {name}"
+            assert archive.read(member) == f"fixture {name}\n".encode()
         for name in ("sidequestion/fixture.go", "web/src/i18n/fixture.ts", "web/node_modules/fixture.js",
                      "adapters/opencode-sdk/node_modules/fixture.js", "adapters/opencode-sdk/.env",
                      "adapters/opencode-sdk/.env.local", "adapters/opencode-sdk/provider-config.local.json",
@@ -119,6 +128,6 @@ for line in (directory / "SHA256SUMS").read_text().splitlines():
     digest, name = line.split()
     name = name.removeprefix("*")
     assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == digest
-print(f"PASS: {directory.name.removeprefix('dist-')}: all five archives contain exact notices, SDK adapter payload and unchanged fixture executables without local dependencies/configuration")
+print(f"PASS: {directory.name.removeprefix('dist-')}: all five archives contain exact notices, SDK adapter payload, Claude Code plugin and unchanged fixture executables without local dependencies/configuration")
 PY
 done

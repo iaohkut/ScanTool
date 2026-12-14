@@ -22,6 +22,19 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 조회는 기본으로 허용합니다. 작업 생성과 일시 중지·재개를 허용하려면 어댑터 실행 전에 `SCANTOOL_ALLOW_WRITES=true`를 명시적으로 설정하세요. 백엔드에 LLM이 설정되어 있으면 작업 생성 즉시 실행을 예약합니다. 프로젝트의 [로컬 격리 사용 제한](../../README.md#license-and-disclaimer)을 지키고 작업 생성 전에 의도한 범위를 확인하세요.
 
 <a id="claude-code"></a>
+### Claude Code 플러그인
+
+어댑터는 Claude Code 플러그인으로도 쓸 수 있습니다. 같은 MCP 서버를 시작하고 스킬 세 개를 추가합니다: `/scantool:status`, `/scantool:findings [task-id] [severity]`, 그리고 ScanTool 요청이 오면 Claude가 스스로 불러오며 안전 규칙을 담은 `operate`입니다. 이 저장소의 마켓플레이스에서 설치합니다:
+
+```sh
+claude plugin marketplace add iaohkut/ScanTool
+claude plugin install scantool@scantool
+```
+
+설치하면 Claude Code가 백엔드 URL, 관리자 비밀번호(Claude Code 자격 증명 저장소에 보관), 쓰기 허용 여부(기본값 꺼짐), 언어를 묻습니다. 나중에 `/plugin` → ScanTool → Configure에서 바꿀 수 있습니다. 플러그인 버전마다 처음 시작할 때 서버가 고정된 의존성을 `npm ci`로 플러그인 데이터 디렉터리에 설치하므로, 이때 Node.js 22 이상과 npm 레지스트리 접속이 필요합니다. 설치하지 않고 체크아웃을 시험하려면 이 디렉터리에서 `npm ci`를 실행하고 `claude --plugin-dir /absolute/path/scantool/adapters/agent`로 시작합니다.
+
+Claude Code 자체의 모델 호출은 Claude Code에 로그인한 계정(예: Claude 구독)을 사용합니다. ScanTool의 planner와 worker는 계속 ScanTool에 설정된 LLM을 사용하며, 플러그인은 Claude Code 자격 증명을 백엔드로 넘기지 않습니다.
+
 ### Claude Code
 
 이 체크아웃의 절대 경로를 사용하세요. Claude Code가 어댑터를 실행하고 환경 변수를 전달합니다.

@@ -24,6 +24,19 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 読み取りは既定で有効です。タスクの作成と一時停止・再開を有効にするには、起動前に `SCANTOOL_ALLOW_WRITES=true` を明示してください。バックエンドに LLM が設定済みの場合、タスクの作成で即座に作業をスケジュールします。プロジェクトの[ローカル隔離環境での使用制限](../../README.ja.md#license-and-disclaimer)を守り、タスクの作成前に意図したスコープを確認してください。
 
 <a id="claude-code"></a>
+### Claude Code プラグイン
+
+アダプターは Claude Code プラグインとしても使えます。同じ MCP サーバーを起動し、3 つのスキルを追加します: `/scantool:status`、`/scantool:findings [task-id] [severity]`、そして ScanTool に関する依頼で Claude が自動的に読み込み、安全ルールを含む `operate` です。このリポジトリのマーケットプレイスからインストールします:
+
+```sh
+claude plugin marketplace add iaohkut/ScanTool
+claude plugin install scantool@scantool
+```
+
+インストールすると、Claude Code がバックエンド URL、管理者パスワード（Claude Code の資格情報ストアに保存）、書き込みを許可するか（既定はオフ）、言語を尋ねます。後から `/plugin` → ScanTool → Configure で変更できます。プラグインの各バージョンの初回起動時に、サーバーはロックされた依存関係を `npm ci` でプラグインのデータディレクトリにインストールするため、その起動には Node.js 22 以上と npm レジストリへの接続が必要です。インストールせずにチェックアウトを試すには、このディレクトリで `npm ci` を実行し、`claude --plugin-dir /absolute/path/scantool/adapters/agent` で起動します。
+
+Claude Code 自身のモデル呼び出しには、Claude Code にサインインしているアカウント（Claude のサブスクリプションなど）が使われます。ScanTool の planner と worker は引き続き ScanTool に設定された LLM を使い、プラグインが Claude Code の資格情報をバックエンドに渡すことはありません。
+
 ### Claude Code
 
 このチェックアウトへの絶対パスを使ってください。Claude Code がアダプターを起動し、その環境変数を引き継ぎます:

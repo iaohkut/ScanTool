@@ -19,6 +19,19 @@ La contraseña inicia sesión como el administrador `admin` existente. El JWT de
 
 Lecturas activadas por defecto. Para crear y pausar/reanudar tareas, establece explícitamente `SCANTOOL_ALLOW_WRITES=true` antes de iniciar. Crear programa trabajo inmediatamente si hay LLM configurado. Mantén las [restricciones de uso aislado local](../../README.es.md#licencia-y-exención-de-responsabilidad) y confirma el alcance antes de crear.
 
+### Plugin de Claude Code
+
+El adaptador también es un plugin de Claude Code. Inicia el mismo servidor MCP y añade tres skills: `/scantool:status`, `/scantool:findings [task-id] [severity]` y `operate`, que Claude carga por su cuenta ante solicitudes sobre ScanTool y que contiene las reglas de seguridad. Instálalo desde el marketplace de este repositorio:
+
+```sh
+claude plugin marketplace add iaohkut/ScanTool
+claude plugin install scantool@scantool
+```
+
+Después, Claude Code pide la URL del backend, la contraseña de administrador (guardada en el almacén de credenciales de Claude Code), si se permiten escrituras (desactivado por defecto) y el idioma. Puedes cambiarlos más tarde en `/plugin` → ScanTool → Configure. En el primer inicio de cada versión del plugin, el servidor instala sus dependencias fijadas en el directorio de datos del plugin con `npm ci`, por lo que ese inicio necesita Node.js 22+ y acceso al registro de npm. Para probar una copia del repositorio sin instalarla, ejecuta `npm ci` en este directorio e inicia `claude --plugin-dir /absolute/path/scantool/adapters/agent`.
+
+Las llamadas al modelo de Claude Code usan la cuenta con la que Claude Code tiene la sesión iniciada, como una suscripción de Claude. El planner y los workers de ScanTool siguen usando el LLM configurado en ScanTool; el plugin nunca pasa las credenciales de Claude Code al backend.
+
 ### Claude Code
 
 Usa una ruta absoluta a esta copia. Claude Code inicia el adaptador y hereda su entorno:

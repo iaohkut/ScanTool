@@ -288,8 +288,12 @@ package_binary() {
   cp web/src/i18n/README*.md "$package_root/web/src/i18n/"
   # Ship the adapter sources without local dependencies, credentials or runtime state.
   mkdir -p "$package_root/adapters/agent"
-  cp adapters/agent/package.json adapters/agent/package-lock.json adapters/agent/README.md adapters/agent/pi-extension.js "$package_root/adapters/agent/"
-  cp -R adapters/agent/src adapters/agent/test "$package_root/adapters/agent/"
+  cp adapters/agent/package.json adapters/agent/package-lock.json adapters/agent/README.md adapters/agent/pi-extension.js \
+    adapters/agent/.mcp.json "$package_root/adapters/agent/"
+  cp -R adapters/agent/src adapters/agent/test adapters/agent/plugin adapters/agent/skills adapters/agent/.claude-plugin \
+    "$package_root/adapters/agent/"
+  # The unpacked archive is also a Claude Code marketplace for the bundled plugin.
+  cp -R .claude-plugin "$package_root/"
   mkdir -p "$package_root/adapters/opencode-sdk"
   cp adapters/opencode-sdk/package.json adapters/opencode-sdk/bun.lock adapters/opencode-sdk/README*.md "$package_root/adapters/opencode-sdk/"
   cp -R adapters/opencode-sdk/src adapters/opencode-sdk/test "$package_root/adapters/opencode-sdk/"

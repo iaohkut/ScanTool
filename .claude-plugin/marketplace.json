@@ -1,0 +1,13 @@
+{
+  "name": "scantool",
+  "owner": { "name": "iaohkut", "url": "https://github.com/iaohkut" },
+  "description": "Claude Code plugin for the ScanTool security-testing console.",
+  "plugins": [
+    {
+      "name": "scantool",
+      "source": "./adapters/agent",
+      "description": "Control a local ScanTool backend from Claude Code.",
+      "category": "security"
+    }
+  ]
+}

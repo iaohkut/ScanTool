@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "scantool": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/plugin/launch.mjs"],
+      "env": {
+        "SCANTOOL_URL": "${user_config.url}",
+        "SCANTOOL_PASSWORD": "${user_config.password}",
+        "SCANTOOL_ALLOW_WRITES": "${user_config.allow_writes}",
+        "SCANTOOL_LANGUAGE": "${user_config.language}"
+      }
+    }
+  }
+}

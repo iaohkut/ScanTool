@@ -19,6 +19,19 @@ The password is used to log in as the backend's `admin` administrator account. T
 
 Reads are enabled by default. To enable task creation and pause/resume, explicitly set `SCANTOOL_ALLOW_WRITES=true` before starting the adapter. Task creation schedules work immediately when the backend has an LLM configured. Retain the project's [locally isolated usage restrictions](../../README.md#license-and-disclaimer) and confirm the intended scope before creating a task.
 
+### Claude Code plugin
+
+The adapter is also a Claude Code plugin. It starts the same MCP server and adds three skills: `/scantool:status`, `/scantool:findings [task-id] [severity]`, and `operate`, which Claude loads on its own for ScanTool requests and which holds the safety rules. Install it from this repository's marketplace:
+
+```sh
+claude plugin marketplace add iaohkut/ScanTool
+claude plugin install scantool@scantool
+```
+
+Claude Code then asks for the backend URL, the admin password (kept in Claude Code's credential store), whether to allow writes (off by default) and the language. Change them later in `/plugin` → ScanTool → Configure. On the first start of each plugin version, the server installs its locked dependencies into the plugin data directory with `npm ci`, so that start needs Node.js 22+ and access to the npm registry. To try a checkout without installing it, run `npm ci` in this directory and start `claude --plugin-dir /absolute/path/scantool/adapters/agent`.
+
+Claude Code's own model calls use whatever Claude Code is signed in with, such as a Claude subscription. ScanTool's planner and workers still use the LLM configured in ScanTool; the plugin never passes Claude Code's credentials to the backend.
+
 ### Claude Code
 
 Use an absolute path to this checkout. Claude Code starts the adapter and inherits its environment:

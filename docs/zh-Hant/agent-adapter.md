@@ -31,6 +31,19 @@ export SCANTOOL_PASSWORD='your-existing-admin-password'
 
 <a id="claude-code"></a>
 
+### Claude Code 外掛
+
+轉接器也可以作為 Claude Code 外掛使用。它啟動同一個 MCP 伺服器，並加入三個技能：`/scantool:status`、`/scantool:findings [task-id] [severity]`，以及 `operate`——Claude 處理 ScanTool 請求時會自行載入它，其中包含安全規則。從本儲存庫的市集安裝：
+
+```sh
+claude plugin marketplace add iaohkut/ScanTool
+claude plugin install scantool@scantool
+```
+
+安裝後，Claude Code 會詢問後端 URL、管理員密碼（保存在 Claude Code 的憑證儲存區）、是否允許寫入（預設關閉）以及語言。之後可在 `/plugin` → ScanTool → Configure 中修改。每個外掛版本首次啟動時，伺服器會用 `npm ci` 將鎖定的相依套件安裝到外掛資料目錄，因此這次啟動需要 Node.js 22+ 並能連線至 npm 套件庫。若不安裝而直接試用簽出的程式碼，請在此目錄執行 `npm ci`，再以 `claude --plugin-dir /absolute/path/scantool/adapters/agent` 啟動。
+
+Claude Code 本身的模型呼叫使用 Claude Code 目前登入的帳號（例如 Claude 訂閱）。ScanTool 的 planner 與 worker 仍使用 ScanTool 中設定的 LLM；外掛不會把 Claude Code 的憑證傳給後端。
+
 ### Claude Code
 
 請使用此簽出目錄的絕對路徑。Claude Code 會啟動配接器並繼承環境：

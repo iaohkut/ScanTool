@@ -1,0 +1,37 @@
+{
+  "name": "scantool",
+  "displayName": "ScanTool",
+  "version": "0.1.0",
+  "description": "Control a local ScanTool backend from Claude Code: list tasks, read coverage and findings, and create or pause tasks when writes are enabled.",
+  "author": { "name": "iaohkut", "url": "https://github.com/iaohkut" },
+  "homepage": "https://github.com/iaohkut/ScanTool/blob/main/adapters/agent/README.md",
+  "repository": "https://github.com/iaohkut/ScanTool",
+  "license": "AGPL-3.0-or-later",
+  "keywords": ["scantool", "security-testing", "mcp"],
+  "userConfig": {
+    "url": {
+      "type": "string",
+      "title": "ScanTool URL",
+      "description": "Backend origin. HTTPS, or HTTP on a loopback address only.",
+      "default": "http://127.0.0.1:8787"
+    },
+    "password": {
+      "type": "string",
+      "title": "ScanTool admin password",
+      "description": "Existing password of the admin account. Kept in Claude Code's credential store.",
+      "sensitive": true
+    },
+    "allow_writes": {
+      "type": "boolean",
+      "title": "Allow task creation and pause/resume",
+      "description": "Off by default. Turn on only for a locally isolated, authorized test scope.",
+      "default": false
+    },
+    "language": {
+      "type": "string",
+      "title": "Adapter language",
+      "description": "Language of tool descriptions and backend messages: en, ko, zh-Hans, zh-Hant, ja or es.",
+      "default": "en"
+    }
+  }
+}
