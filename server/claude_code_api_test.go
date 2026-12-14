@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -88,9 +89,26 @@ func TestClaudeCodeEngagementAPI(t *testing.T) {
 
 	gated := do(http.MethodPost, "/api/tasks/"+task.ID+"/agent-assets",
 		`{"assets":[{"type":"subdomain","domain":"app.lab.internal"},{"type":"subdomain","domain":"evil.example.net"}]}`)
-	if gated.Code != http.StatusOK || !strings.Contains(gated.Body.String(), "evil.example.net") ||
-		!strings.Contains(gated.Body.String(), "insertion prohibited") || strings.Count(gated.Body.String(), "app.lab.internal") == 0 {
-		t.Fatalf("assets must pass the task's asset gate one by one: %d %s", gated.Code, gated.Body.String())
+	var gatedBody struct {
+		Result struct {
+			Results []struct {
+				ID    int64 `json:"id"`
+				Index int   `json:"index"`
+			} `json:"results"`
+			Errors []struct {
+				Index int    `json:"index"`
+				Error string `json:"error"`
+			} `json:"errors"`
+		} `json:"result"`
+	}
+	if err := json.Unmarshal(gated.Body.Bytes(), &gatedBody); gated.Code != http.StatusOK || err != nil {
+		t.Fatalf("agent-assets: %d %s (%v)", gated.Code, gated.Body.String(), err)
+	}
+	// The in-scope asset (index 0) is stored; the out-of-scope one (index 1) is refused.
+	if r := gatedBody.Result; len(r.Results) != 1 || r.Results[0].Index != 0 || r.Results[0].ID == 0 ||
+		len(r.Errors) != 1 || r.Errors[0].Index != 1 ||
+		!strings.Contains(r.Errors[0].Error, "evil.example.net") || !strings.Contains(r.Errors[0].Error, "insertion prohibited") {
+		t.Fatalf("assets must pass the task's asset gate one by one: %s", gated.Body.String())
 	}
 	if rec := do(http.MethodPost, "/api/tasks/"+task.ID+"/findings", `{"vulnclass":"sqli","severity":"info","summary":"x"}`); rec.Code != http.StatusBadRequest {
 		t.Fatalf("invalid severity: %d", rec.Code)
@@ -103,9 +121,30 @@ func TestClaudeCodeEngagementAPI(t *testing.T) {
 	if recorded.Code != http.StatusCreated || !strings.Contains(recorded.Body.String(), `"finding_id"`) {
 		t.Fatalf("record: %d %s", recorded.Code, recorded.Body.String())
 	}
-	listed := do(http.MethodGet, "/api/exploration/findings?task_id="+task.ID, "")
-	if !strings.Contains(listed.Body.String(), "Login SQL injection") || !strings.Contains(listed.Body.String(), externalFindingWorker) {
-		t.Fatalf("recorded finding not listed with its worker: %s", listed.Body.String())
+	var recordedBody struct {
+		FindingID string `json:"finding_id"`
+	}
+	if err := json.Unmarshal(recorded.Body.Bytes(), &recordedBody); err != nil || recordedBody.FindingID == "" {
+		t.Fatalf("record response: %s (%v)", recorded.Body.String(), err)
+	}
+	// The plugin's scantool_list_findings always sends page and limit, which
+	// selects the paginated path where task_id filters by task.
+	listed := do(http.MethodGet, "/api/exploration/findings?page=1&limit=20&task_id="+task.ID, "")
+	var listedBody struct {
+		Items []struct {
+			FindingID string `json:"finding_id"`
+			TaskID    string `json:"task_id"`
+			Name      string `json:"name"`
+		} `json:"items"`
+	}
+	if err := json.Unmarshal(listed.Body.Bytes(), &listedBody); err != nil || len(listedBody.Items) != 1 ||
+		listedBody.Items[0].TaskID != task.ID || listedBody.Items[0].Name != "Login SQL injection" {
+		t.Fatalf("recorded finding not listed for its task: %s (%v)", listed.Body.String(), err)
+	}
+	findingID, _ := strconv.ParseInt(recordedBody.FindingID, 10, 64)
+	reported, err := m.pg.GetFinding(findingID)
+	if err != nil || reported == nil || reported.Worker != externalFindingWorker {
+		t.Fatalf("recorded finding must carry worker %q: %+v (%v)", externalFindingWorker, reported, err)
 	}
 	if !s.engine.IsPaused(task.ID) {
 		t.Fatal("recording must not start the task")
