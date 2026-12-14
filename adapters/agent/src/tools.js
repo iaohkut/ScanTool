@@ -1,5 +1,10 @@
 import { z } from "zod";
 import { translator } from "./messages.js";
+import { clearEngagement, markerPath, readEngagement, writeEngagement } from "./engagement.js";
+
+const TARGET_KINDS = ["exact_domain", "fuzzy_domain", "exact_ip", "fuzzy_ip", "cidr", "exact_url", "fuzzy_url"];
+const ASSET_TYPES = ["root_domain", "subdomain", "ip", "service", "endpoint"];
+const IDLE_STATUSES = ["done", "failed", "timeout"];
 
 function validationError(language, t) {
   const english = z.locales.en().localeError;
@@ -80,12 +85,84 @@ export function createTools(client) {
         name: z.string({ error }).max(200, { error }).optional(), description: z.string({ error }).trim().min(1, { error }).max(10000, { error }),
         goal: z.string({ error }).trim().min(1, { error }).max(10000, { error }), timeout_seconds: z.number({ error }).int({ error }).min(1, { error }).max(86400, { error }).default(600),
         company_ids: z.array(z.number({ error }).int({ error }).positive({ error }).max(Number.MAX_SAFE_INTEGER, { error }), { error }).max(32, { error }).optional(),
-      }, false, (args, signal) => client.request("/api/tasks", { method: "POST", body: args, signal })),
+        start: z.boolean({ error }).default(true).describe(t("schema.start.description")),
+        allow_targets: z.array(z.strictObject({
+          kind: z.enum(TARGET_KINDS, { error }), pattern: z.string({ error }).trim().min(1, { error }).max(500, { error }),
+        }, { error }), { error }).max(64, { error }).optional().describe(t("schema.allow_targets.description")),
+      }, false, (args, signal) => {
+        const { start, allow_targets: allowTargets, ...body } = args;
+        // Without these options the request body is unchanged from earlier adapter versions.
+        if (!start) body.start = false;
+        if (allowTargets?.length) {
+          body.intercept_rules = allowTargets.map(target => ({ enabled: true, action: "allow", kind: target.kind, pattern: target.pattern, note: "Claude Code" }));
+        }
+        return client.request("/api/tasks", { method: "POST", body, signal });
+      }),
       tool("control_task", t("tools.control_task.title"), t("tools.control_task.description"), {
         task_id: id, action: z.enum(["pause", "resume"], { error }),
       }, false, (args, signal) => client.request(`/api/tasks/${args.task_id}/control`, {
         method: "POST", body: { action: args.action }, signal,
       })),
+      tool("record_finding", t("tools.record_finding.title"), t("tools.record_finding.description"), {
+        task_id: id, vulnclass: z.string({ error }).trim().min(1, { error }).max(200, { error }),
+        name: z.string({ error }).max(200, { error }).optional(),
+        severity: z.enum(["critical", "high", "medium", "low"], { error }),
+        summary: z.string({ error }).trim().min(1, { error }).max(4000, { error }),
+        evidence: z.string({ error }).max(100000, { error }).optional(),
+        asset_ids: z.array(z.number({ error }).int({ error }).positive({ error }).max(Number.MAX_SAFE_INTEGER, { error }), { error }).max(200, { error }).optional(),
+      }, false, (args, signal) => {
+        const { task_id: taskID, ...body } = args;
+        return client.request(`/api/tasks/${taskID}/findings`, { method: "POST", body, signal });
+      }),
+      tool("record_assets", t("tools.record_assets.title"), t("tools.record_assets.description"), {
+        task_id: id,
+        assets: z.array(z.strictObject({
+          type: z.enum(ASSET_TYPES, { error }),
+          domain: z.string({ error }).trim().min(1, { error }).max(253, { error }).optional(),
+          ip: z.string({ error }).trim().min(1, { error }).max(64, { error }).optional(),
+          url: z.string({ error }).trim().min(1, { error }).max(2048, { error }).optional(),
+          port: z.number({ error }).int({ error }).min(1, { error }).max(65535, { error }).optional(),
+          service_name: z.string({ error }).max(64, { error }).optional(),
+          method: z.string({ error }).max(16, { error }).optional(),
+          open_ports: z.array(z.strictObject({
+            port: z.number({ error }).int({ error }).min(1, { error }).max(65535, { error }),
+            service: z.string({ error }).max(64, { error }).optional(),
+          }, { error }), { error }).max(200, { error }).optional(),
+          technologies: z.array(z.string({ error }).max(100, { error }), { error }).max(50, { error }).optional(),
+          page_title: z.string({ error }).max(500, { error }).optional(),
+          status_code: z.number({ error }).int({ error }).min(100, { error }).max(599, { error }).optional(),
+        }, { error }), { error }).min(1, { error }).max(100, { error }),
+      }, false, (args, signal) => client.request("/api/assets", {
+        method: "POST", body: { task_id: Number(args.task_id), assets: args.assets }, signal,
+      })),
+    );
+  }
+  if (client.config.projectDir) {
+    const projectDir = client.config.projectDir;
+    if (client.config.allowWrites) {
+      tools.push(tool("engage", t("tools.engage.title"), t("tools.engage.description"), { task_id: id }, false,
+        async (args, signal) => {
+          const task = await read(`/api/tasks/${args.task_id}`, {}, signal);
+          if (!task.paused && !IDLE_STATUSES.includes(task.status)) throw new Error(t("engagement.task_running", { id: args.task_id }));
+          const listed = await read(`/api/tasks/${args.task_id}/intercept-rules`, {}, signal);
+          const allowRules = (listed.rules || []).filter(rule => rule.enabled && rule.action === "allow");
+          if (!allowRules.length) throw new Error(t("engagement.no_allow_rule", { id: args.task_id }));
+          writeEngagement(projectDir, { task_id: args.task_id, origin: client.config.baseURL.origin, engaged_at: new Date().toISOString() });
+          return { engaged: true, task_id: args.task_id, marker: markerPath(projectDir),
+            allow_rules: allowRules.map(rule => ({ kind: rule.kind, pattern: rule.pattern })) };
+        }));
+    }
+    tools.push(
+      tool("disengage", t("tools.disengage.title"), t("tools.disengage.description"), {}, false, async () => {
+        const previous = readEngagement(projectDir);
+        clearEngagement(projectDir);
+        return { engaged: false, previous_task_id: previous?.task_id ?? null };
+      }),
+      tool("engagement_status", t("tools.engagement_status.title"), t("tools.engagement_status.description"), {}, true,
+        async () => {
+          const engagement = readEngagement(projectDir);
+          return engagement ? { engaged: true, ...engagement } : { engaged: false };
+        }),
     );
   }
   return tools;

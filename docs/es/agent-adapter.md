@@ -32,6 +32,17 @@ Después, Claude Code pide la URL del backend, la contraseña de administrador (
 
 Las llamadas al modelo de Claude Code usan la cuenta con la que Claude Code tiene la sesión iniciada, como una suscripción de Claude. El planner y los workers de ScanTool siguen usando el LLM configurado en ScanTool; el plugin nunca pasa las credenciales de Claude Code al backend.
 
+#### Engagement: Claude Code ejecuta la prueba
+
+Con las escrituras habilitadas, Claude Code también puede hacer la prueba por sí mismo mientras ScanTool la registra y la comprueba:
+
+1. Tras confirmar contigo los objetivos, Claude crea una tarea con `start: false` y `allow_targets`, o usa una tarea existente en pausa que ya tenga reglas de permiso. `start: false` mantiene al planner y los workers propios de ScanTool fuera de la tarea; reanudarla en ScanTool se la entrega a ellos.
+2. `scantool_engage` vincula el proyecto actual a la tarea escribiendo `.scantool/engagement.json` (ignorado por git). Rechaza una tarea en ejecución y una tarea sin ninguna regla de permiso habilitada.
+3. Mientras un proyecto está vinculado, un hook `PreToolUse` envía cada llamada de Bash, PowerShell, WebFetch y herramientas MCP a `POST /api/tasks/{id}/tool-check`. El backend aplica las reglas de interceptación deterministas, como las reglas integradas contra comandos destructivos, y comprueba cada host, IP, rango de direcciones y URL que encuentra con las reglas globales de bloqueo y las reglas de permiso y bloqueo de la tarea, un objetivo cada vez. Una llamada se rechaza si algún objetivo no está permitido o si la tarea no tiene ninguna regla de permiso habilitada; Claude Code te pregunta cuando un programa de red se ejecuta sin un objetivo reconocible. Si la comprobación no se puede hacer, la llamada se bloquea. Las ediciones del marcador se rechazan; usa `scantool_disengage`.
+4. Claude registra activos con `scantool_record_assets` y hallazgos confirmados con `scantool_record_finding`. Aparecen en ScanTool con el worker `claude-code`.
+
+La extracción de objetivos es de mejor esfuerzo: una variable, un host codificado o un programa que lee los objetivos de un archivo pueden ocultar un objetivo. El guardián es una salvaguarda para un laboratorio autorizado, no un límite de red; para eso, usa la lista de red permitida del sandbox de Claude Code o un control de tráfico saliente. Los proyectos sin marcador no se ven afectados, y en ellos el hook no hace ninguna llamada de red.
+
 ### Claude Code
 
 Usa una ruta absoluta a esta copia. Claude Code inicia el adaptador y hereda su entorno:
@@ -79,6 +90,10 @@ La extensión registra herramientas Pi nativas con las mismas variables. No requ
 | `scantool_get_finding` | Detalles, pruebas e informe |
 | `scantool_create_task` | Crear/programar tarea; requiere escrituras |
 | `scantool_control_task` | Pausar/reanudar; requiere escrituras |
+| `scantool_record_assets` | Registrar en una tarea los activos descubiertos; requiere escrituras |
+| `scantool_record_finding` | Registrar en una tarea un hallazgo confirmado con evidencia; requiere escrituras |
+| `scantool_engage` | Vincular el proyecto de Claude Code a una tarea en pausa para el guardián; requiere escrituras y el plugin |
+| `scantool_engagement_status`, `scantool_disengage` | Ver o terminar el engagement del proyecto; solo con el plugin |
 
 Ejemplos: «Lista mis tareas ScanTool», «Muestra hallazgos de gravedad alta de tarea 12» o, tras activar escritura y confirmar laboratorio local, «Crea una tarea para este caso local y muestra progreso». Crear correctamente demuestra que existe; consulta estado y hallazgos para saber si terminó. No elude los requisitos de LLM del backend.
 

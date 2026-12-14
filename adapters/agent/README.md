@@ -32,6 +32,17 @@ Claude Code then asks for the backend URL, the admin password (kept in Claude Co
 
 Claude Code's own model calls use whatever Claude Code is signed in with, such as a Claude subscription. ScanTool's planner and workers still use the LLM configured in ScanTool; the plugin never passes Claude Code's credentials to the backend.
 
+#### Engagement: Claude Code runs the test
+
+With writes enabled, Claude Code can also do the testing itself while ScanTool records and checks it:
+
+1. Claude creates a task with `start: false` and `allow_targets` after you confirm the targets, or uses an existing paused task that has allow rules. `start: false` keeps ScanTool's own planner and workers off the task; resuming it in ScanTool hands it to them.
+2. `scantool_engage` binds the current project to the task by writing `.scantool/engagement.json` (ignored by git). It refuses a running task and a task without an enabled allow rule.
+3. While a project is engaged, a `PreToolUse` hook sends every Bash, PowerShell, WebFetch and MCP tool call to `POST /api/tasks/{id}/tool-check`. The backend applies the deterministic interception rules, such as the built-in destructive-command rules, and checks each host, IP, address range and URL it finds against the global block rules and the task's allow and block rules, one target at a time. A call is denied when any target is not allowed or the task has no enabled allow rule; Claude Code asks you when a network program runs with no recognizable target. When the check cannot be made, the call is blocked. Edits to the marker are denied; use `scantool_disengage`.
+4. Claude records assets with `scantool_record_assets` and confirmed findings with `scantool_record_finding`. They appear in ScanTool with the worker `claude-code`.
+
+Target extraction is best effort: a variable, an encoded host or a program that reads targets from a file can hide a target. The guard is a guardrail for an authorized lab, not a network boundary; use Claude Code's sandbox network allowlist or egress control for that. Projects without the marker are not affected, and there the hook makes no network call.
+
 ### Claude Code
 
 Use an absolute path to this checkout. Claude Code starts the adapter and inherits its environment:
@@ -79,6 +90,10 @@ The extension registers native Pi tools and uses the same environment variables.
 | `scantool_get_finding` | Finding detail, evidence and report |
 | `scantool_create_task` | Create/schedule a task; requires writes enabled |
 | `scantool_control_task` | Pause/resume a task; requires writes enabled |
+| `scantool_record_assets` | Record discovered assets on a task; requires writes enabled |
+| `scantool_record_finding` | Record a confirmed finding with evidence on a task; requires writes enabled |
+| `scantool_engage` | Bind the Claude Code project to a paused task for the guard; requires writes enabled and the plugin |
+| `scantool_engagement_status`, `scantool_disengage` | Show or end the project's engagement; plugin only |
 
 Example requests: “List my ScanTool tasks,” “Show the high-severity findings for task 12,” or, after enabling writes and confirming a local lab scope, “Create a task for this local fixture and show its progress.” A successful create response proves the task exists; check its status and findings to learn whether execution has finished. The adapter does not bypass backend LLM requirements.
 

@@ -751,6 +751,8 @@ func (s *Server) Handler() http.Handler {
 	// Task-specific asset interception/allow rules.
 	mux.HandleFunc("GET /api/tasks/{id}/intercept-rules", s.taskInterceptListRules)
 	mux.HandleFunc("POST /api/tasks/{id}/intercept-rules", s.taskInterceptCreateRule)
+	mux.HandleFunc("POST /api/tasks/{id}/tool-check", s.taskToolCheck)    // External-agent (Claude Code plugin) guard decision.
+	mux.HandleFunc("POST /api/tasks/{id}/findings", s.createTaskFinding) // External-agent finding report.
 	mux.HandleFunc("PUT /api/tasks/{id}/intercept-rules/{rid}", s.taskInterceptUpdateRule)
 	mux.HandleFunc("DELETE /api/tasks/{id}/intercept-rules/{rid}", s.taskInterceptDeleteRule)
 	mux.HandleFunc("POST /api/tasks/{id}/intercept-rules/{rid}/toggle", s.taskInterceptToggleRule)
@@ -1591,6 +1593,9 @@ type createTaskReq struct {
 	CoverageEnabled      *bool    `json:"coverage_enabled,omitempty"`  // Asset coverage defaults true. False disables calculation/display/automatic scope accumulation and hides add_task_scope/list_untested_assets; company associations remain available.
 	// InterceptRules stores task-local asset interception/allow rules in task_intercept_rules, never the global table.
 	InterceptRules []taskInterceptRuleReq `json:"intercept_rules,omitempty"`
+	// Start=false creates the task paused and never admits it to the engine, for an external agent
+	// (the Claude Code plugin) that runs the work itself. Resuming it later hands it to ScanTool.
+	Start *bool `json:"start,omitempty"`
 }
 
 func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
@@ -1663,6 +1668,17 @@ func (s *Server) createTask(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	log.Printf(locale.Text(responseLanguage(w), "[task] Created task #%s «%s», objective: %s"), t.ID, req.Description, req.Goal)
+	if req.Start != nil && !*req.Start {
+		// Persist the pause before anything can admit the task; a restart restores it as an idle loop.
+		if err := s.m.SetTaskPaused(t.ID, true); err != nil {
+			writeError(w, 500, err)
+			return
+		}
+		s.engine.Pause(t.ID, agent.AbortPausedByUser)
+		s.seed(t, req.Description+" "+req.Goal)
+		writeJSON(w, 201, taskDTO(t, s.resolvedTaskStatus(t)))
+		return
+	}
 	// Share post-creation seeding, optional seed intent, background goal decomposition, and engine.Run with spawn_task.
 	// launchTask is asynchronous so visible background goal decomposition does not block the UI.
 	s.launchTask(t, req.Description+" "+req.Goal, req.SeedFirstIntent != nil && *req.SeedFirstIntent)

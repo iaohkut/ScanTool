@@ -29,7 +29,9 @@ export function configFromEnv(env = process.env) {
     throw new Error(t("config.writes"));
   }
   return { baseURL, language, timeoutMs, token, password: readEnv(env, "PASSWORD") || "",
-    allowWrites: readEnv(env, "ALLOW_WRITES") === "true" };
+    allowWrites: readEnv(env, "ALLOW_WRITES") === "true",
+    // Set by Claude Code for MCP servers; enables the engagement tools of the plugin.
+    projectDir: env.CLAUDE_PROJECT_DIR || "" };
 }
 
 export class ScanToolClient {

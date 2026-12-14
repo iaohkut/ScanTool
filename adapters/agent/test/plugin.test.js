@@ -54,8 +54,28 @@ test("plugin manifest, MCP config and marketplace agree", () => {
   assert.equal(resolve(repo, entry.source), root);
 });
 
+test("the guard hook covers network, shell, file and MCP tools and outlives its own watchdog", () => {
+  const hooks = json(join(root, "hooks/hooks.json")).hooks.PreToolUse;
+  assert.equal(hooks.length, 1);
+  const matcher = new RegExp(hooks[0].matcher);
+  for (const tool of ["Bash", "PowerShell", "WebFetch", "Write", "Edit", "MultiEdit", "NotebookEdit",
+    "mcp__plugin_playwright_playwright__browser_navigate", "mcp__plugin_scantool_scantool__scantool_list_tasks"]) {
+    assert.ok(matcher.test(tool), tool);
+  }
+  for (const tool of ["Read", "Grep", "Glob", "TodoWrite", "Agent", "BashOutput"]) assert.ok(!matcher.test(tool), tool);
+  const [handler] = hooks[0].hooks;
+  assert.equal(handler.type, "command");
+  // Shell form: exec-form `args` is not known to every Claude Code version, and an ignored
+  // `args` would start bare `node` and fail open.
+  assert.equal(handler.args, undefined);
+  assert.equal(handler.command, `node "${"$"}{CLAUDE_PLUGIN_ROOT}/plugin/guard.mjs"`);
+  assert.ok(existsSync(join(root, "plugin/guard.mjs")));
+  const watchdog = readFileSync(join(root, "plugin/guard.mjs"), "utf8").match(/REQUEST_TIMEOUT_MS = (\d+)/)[1] * 2 + 2000;
+  assert.ok(handler.timeout * 1000 > watchdog, "the guard blocks on its own before Claude Code times the hook out");
+});
+
 test("plugin skills have descriptions and name only tools the adapter provides", () => {
-  const client = new ScanToolClient(configFromEnv({ SCANTOOL_ALLOW_WRITES: "true" }));
+  const client = new ScanToolClient(configFromEnv({ SCANTOOL_ALLOW_WRITES: "true", CLAUDE_PROJECT_DIR: tmpdir() }));
   const names = new Set(createTools(client).map(tool => tool.name));
   const skills = readdirSync(join(root, "skills"));
   assert.deepEqual(skills.sort(), ["findings", "operate", "status"]);
@@ -123,7 +143,7 @@ test("launcher drops placeholders of plugin options the user never set", () => {
 
 test("launcher starts a working MCP server over stdio", async t => {
   const child = spawn(process.execPath, [join(root, "plugin/launch.mjs")], {
-    env: { ...process.env, CLAUDE_PLUGIN_ROOT: root, SCANTOOL_URL: "http://127.0.0.1:9",
+    env: { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => !key.startsWith("CLAUDE_"))), CLAUDE_PLUGIN_ROOT: root, SCANTOOL_URL: "http://127.0.0.1:9",
       SCANTOOL_PASSWORD: "${user_config.password}", SCANTOOL_ALLOW_WRITES: "false", SCANTOOL_LANGUAGE: "en" },
     stdio: ["pipe", "pipe", "pipe"],
   });

@@ -44,6 +44,17 @@ claude plugin install scantool@scantool
 
 Claude Code 自身的模型调用使用 Claude Code 当前登录的账户（例如 Claude 订阅）。ScanTool 的 planner 和 worker 仍使用 ScanTool 中配置的 LLM；插件不会把 Claude Code 的凭据传给后端。
 
+#### 测试关联：由 Claude Code 执行测试
+
+启用写入后，也可以让 Claude Code 亲自执行测试，由 ScanTool 记录并检查：
+
+1. 你确认目标后，Claude 以 `start: false` 和 `allow_targets` 创建任务，或使用已有允许规则的已暂停任务。`start: false` 使 ScanTool 自身的 planner 与 worker 不执行该任务；在 ScanTool 中恢复任务会将其交给它们。
+2. `scantool_engage` 写入 `.scantool/engagement.json`（已被 git 忽略），将当前项目关联到任务。它会拒绝正在运行的任务和没有已启用允许规则的任务。
+3. 项目处于关联状态时，`PreToolUse` 钩子会把每个 Bash、PowerShell、WebFetch 和 MCP 工具调用发送到 `POST /api/tasks/{id}/tool-check`。后端应用确定性的拦截规则（例如内置的破坏性命令规则），并将找到的每个主机、IP、地址范围和 URL 逐一对照全局阻止规则以及任务的允许与阻止规则进行检查。只要有任一目标不被允许，或任务没有已启用的允许规则，调用即被拒绝；网络程序在没有可识别目标的情况下运行时，Claude Code 会询问你。无法完成检查时，调用会被阻止。对标记文件的编辑会被拒绝，请使用 `scantool_disengage`。
+4. Claude 用 `scantool_record_assets` 记录资产，用 `scantool_record_finding` 记录已确认的发现。它们在 ScanTool 中显示为 worker `claude-code`。
+
+目标提取只能尽力而为：变量、编码后的主机名或从文件读取目标的程序都可能隐藏目标。守卫是用于已授权实验环境的防护措施，而不是网络边界；如需边界，请使用 Claude Code 沙箱的网络允许列表或出站流量控制。没有标记的项目不受影响，钩子在那里也不会发起网络调用。
+
 ### Claude Code
 
 请使用此签出目录的绝对路径。Claude Code 会启动适配器并继承环境：
@@ -113,6 +124,10 @@ pi -e /absolute/path/scantool/adapters/agent/pi-extension.js
 | `scantool_get_finding` | 发现详情、证据与报告 |
 | `scantool_create_task` | 创建／排程任务；需启用写入 |
 | `scantool_control_task` | 暂停／继续任务；需启用写入 |
+| `scantool_record_assets` | 将发现的资产记录到任务；需启用写入 |
+| `scantool_record_finding` | 将已确认的发现连同证据记录到任务；需启用写入 |
+| `scantool_engage` | 为守卫将 Claude Code 项目关联到已暂停的任务；需启用写入并使用插件 |
+| `scantool_engagement_status`、`scantool_disengage` | 查看或结束项目的测试关联；仅限插件 |
 
 请求示例：「列出我的 ScanTool 任务」、「显示任务 12 的高严重度发现」，或在启用写入并确认本地实验室范围后：「为此本地测试数据创建任务并显示进度」。创建成功仅证明任务存在；是否运行完成须检查状态与发现。适配器不会略过后端 LLM 需求。
 

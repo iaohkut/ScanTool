@@ -35,6 +35,17 @@ claude plugin install scantool@scantool
 
 Claude Code 자체의 모델 호출은 Claude Code에 로그인한 계정(예: Claude 구독)을 사용합니다. ScanTool의 planner와 worker는 계속 ScanTool에 설정된 LLM을 사용하며, 플러그인은 Claude Code 자격 증명을 백엔드로 넘기지 않습니다.
 
+#### 인게이지먼트: Claude Code가 테스트를 수행
+
+쓰기를 허용하면 Claude Code가 직접 테스트하고 ScanTool이 이를 기록·검사하게 할 수도 있습니다:
+
+1. 대상을 확인받은 뒤 Claude가 `start: false`와 `allow_targets`로 작업을 만들거나, 허용 규칙이 있는 기존의 일시 중지된 작업을 사용합니다. `start: false`이면 ScanTool 자체 planner와 worker가 작업을 실행하지 않으며, ScanTool에서 재개하면 작업이 그들에게 넘어갑니다.
+2. `scantool_engage`는 `.scantool/engagement.json`(git에서 제외)을 써서 현재 프로젝트를 작업에 연결합니다. 실행 중인 작업이나 활성화된 허용 규칙이 없는 작업은 거부합니다.
+3. 프로젝트가 연결된 동안 `PreToolUse` 훅이 모든 Bash, PowerShell, WebFetch, MCP 도구 호출을 `POST /api/tasks/{id}/tool-check`로 보냅니다. 백엔드는 기본 파괴적 명령 규칙 같은 결정적 인터셉트 규칙을 적용하고, 찾아낸 호스트·IP·주소 범위·URL을 대상 하나씩 전역 차단 규칙과 작업의 허용·차단 규칙으로 검사합니다. 허용되지 않은 대상이 하나라도 있거나 작업에 활성화된 허용 규칙이 없으면 호출을 거부하고, 식별 가능한 대상 없이 네트워크 프로그램을 실행하면 Claude Code가 사용자에게 묻습니다. 검사를 할 수 없으면 호출을 차단합니다. 표식 파일 수정은 거부되므로 `scantool_disengage`를 사용하세요.
+4. Claude는 `scantool_record_assets`로 자산을, `scantool_record_finding`으로 확인된 발견 사항을 기록합니다. ScanTool에는 worker `claude-code`로 표시됩니다.
+
+대상 추출은 최선의 노력일 뿐입니다. 변수, 인코딩된 호스트, 파일에서 대상을 읽는 프로그램은 대상을 숨길 수 있습니다. 가드는 허가된 실습 환경을 위한 안전장치이지 네트워크 경계가 아니므로, 경계가 필요하면 Claude Code 샌드박스 네트워크 허용 목록이나 외부 송신 통제를 사용하세요. 표식이 없는 프로젝트는 영향을 받지 않으며, 그곳에서 훅은 네트워크 호출을 하지 않습니다.
+
 ### Claude Code
 
 이 체크아웃의 절대 경로를 사용하세요. Claude Code가 어댑터를 실행하고 환경 변수를 전달합니다.
@@ -85,6 +96,10 @@ pi -e /absolute/path/scantool/adapters/agent/pi-extension.js
 | `scantool_get_finding` | 발견 사항의 상세 내용·증거·보고서 |
 | `scantool_create_task` | 작업 생성·예약. 쓰기 허용 필요 |
 | `scantool_control_task` | 작업 일시 중지·재개. 쓰기 허용 필요 |
+| `scantool_record_assets` | 발견한 자산을 작업에 기록. 쓰기 허용 필요 |
+| `scantool_record_finding` | 확인된 발견 사항을 증거와 함께 작업에 기록. 쓰기 허용 필요 |
+| `scantool_engage` | 가드를 위해 Claude Code 프로젝트를 일시 중지된 작업에 연결. 쓰기 허용과 플러그인 필요 |
+| `scantool_engagement_status`, `scantool_disengage` | 프로젝트의 인게이지먼트 확인·종료. 플러그인 전용 |
 
 예를 들어 “내 ScanTool 작업을 보여줘”, “작업 12의 심각도 high인 발견 사항을 보여줘”라고 요청합니다. 쓰기를 허용하고 로컬 실험 범위를 확인한 뒤에는 “이 로컬 픽스처에 대한 작업을 만들고 진행 상태를 보여줘”라고 요청할 수 있습니다. 생성 응답이 성공했다는 것은 작업이 존재한다는 뜻입니다. 실행 완료 여부는 상태와 발견 사항으로 확인하세요. 어댑터는 백엔드의 LLM 요구 사항을 우회하지 않습니다.
 

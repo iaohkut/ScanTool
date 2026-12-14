@@ -6,9 +6,9 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node src/mcp.js",
-    "test": "node --test test/client.test.js test/plugin.test.js",
+    "test": "node --test test/client.test.js test/plugin.test.js test/engagement.test.js test/guard.test.js",
     "test:e2e": "node --test test/e2e.test.js",
-    "check": "node --check src/client.js && node --check src/tools.js && node --check src/mcp.js && node --check pi-extension.js && node --check plugin/launch.mjs"
+    "check": "node --check src/client.js && node --check src/tools.js && node --check src/mcp.js && node --check src/engagement.js && node --check pi-extension.js && node --check plugin/launch.mjs && node --check plugin/guard.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.0",

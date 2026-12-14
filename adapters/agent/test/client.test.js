@@ -81,7 +81,9 @@ test("writes are absent by default and unknown/path-injection arguments are reje
   await assert.rejects(executeTool(tool, { task_id: "../../settings" }));
   await assert.rejects(executeTool(tool, { task_id: "1", command: "ignored" }));
   const writes = createTools(new ScanToolClient(configFromEnv({ SCANTOOL_ALLOW_WRITES: "true" })));
-  assert.equal(writes.length, 8);
+  assert.equal(writes.length, 10);
+  assert.deepEqual(writes.slice(6).map(tool => tool.name),
+    ["scantool_create_task", "scantool_control_task", "scantool_record_finding", "scantool_record_assets"]);
   const create = writes.find((tool) => tool.name === "scantool_create_task");
   assert.equal(create.schema.parse({ description: "lab", goal: "test" }).timeout_seconds, 600);
   await assert.rejects(executeTool(create, { description: " ", goal: "test" }));
@@ -351,7 +353,7 @@ test("registered MCP listTools and pre-callback schema errors use each client's 
     try {
       await client.connect(transport);
       const listed = await client.listTools();
-      assert.equal(listed.tools.length, 8);
+      assert.equal(listed.tools.length, 10);
       for (const tool of listed.tools) {
         assert.equal(tool.title, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.title`]);
         assert.equal(tool.description, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.description`]);
@@ -380,7 +382,7 @@ test("Pi registers translated labels, descriptions and schema errors without cha
       Object.assign(process.env, { SCANTOOL_LANGUAGE: language, SCANTOOL_ALLOW_WRITES: "true", SCANTOOL_TOKEN: "fixture-token" });
       const registered = [];
       extension({ registerTool: tool => registered.push(tool) });
-      assert.equal(registered.length, 8);
+      assert.equal(registered.length, 10);
       for (const tool of registered) {
         assert.equal(tool.label, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.title`]);
         assert.equal(tool.description, MESSAGES[language][`tools.${tool.name.slice("scantool_".length)}.description`]);

@@ -17,6 +17,10 @@ The `scantool` MCP server exposes these tools. Their names start with `scantool_
 | `scantool_get_finding` | Read one finding with its evidence and report |
 | `scantool_create_task` | Create and schedule a task. Only when writes are enabled |
 | `scantool_control_task` | Pause or resume a task. Only when writes are enabled |
+| `scantool_record_assets` | Record discovered domains, IPs, services and endpoints on a task. Writes only |
+| `scantool_record_finding` | Record a confirmed finding with evidence on a task. Writes only |
+| `scantool_engage` | Bind this project to a paused task so the guard checks your tool calls. Writes only |
+| `scantool_engagement_status` / `scantool_disengage` | Show or end this project's engagement |
 
 ## Rules
 
@@ -34,6 +38,26 @@ The `scantool` MCP server exposes these tools. Their names start with `scantool_
 5. **A created task is not a finished scan.** ScanTool's own planner and workers run the task with the LLM
    configured in ScanTool. Report progress from `scantool_get_task` and findings, not from the create
    response.
+
+## Engagement: you run the test, ScanTool records and checks it
+
+Use this when the user wants you, not ScanTool's own agents, to do the testing.
+
+1. Agree on the exact targets with the user. Create the task with `scantool_create_task` using
+   `start: false` and `allow_targets` listing only those targets (for example
+   `{"kind": "exact_domain", "pattern": "app.lab.internal"}` or `{"kind": "cidr", "pattern": "10.0.0.0/24"}`),
+   or use an existing paused task that already has allow rules.
+2. Call `scantool_engage` with the task ID. From then on a guard checks every shell command, web fetch and
+   MCP call in this project against the task's rules.
+3. **When the guard denies a call, the target is out of scope.** Do not retry it through another tool, an
+   encoded or indirect host, a variable or a script. Tell the user which target was refused and why. When
+   the guard asks, the user decides.
+4. Record what you find as you go: assets with `scantool_record_assets`, and only confirmed, reproducible
+   vulnerabilities with `scantool_record_finding`, including the command and output that prove them.
+5. Call `scantool_disengage` when the work is done. Never edit `.scantool/engagement.json` yourself.
+
+The guard is a guardrail for an authorized lab, not a network boundary. Your own judgment about scope still
+applies to every command.
 
 ## Answering
 

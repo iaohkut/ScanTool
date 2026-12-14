@@ -37,6 +37,17 @@ claude plugin install scantool@scantool
 
 Claude Code 自身のモデル呼び出しには、Claude Code にサインインしているアカウント（Claude のサブスクリプションなど）が使われます。ScanTool の planner と worker は引き続き ScanTool に設定された LLM を使い、プラグインが Claude Code の資格情報をバックエンドに渡すことはありません。
 
+#### エンゲージメント: Claude Code がテストを実行
+
+書き込みを有効にすると、Claude Code 自身にテストさせ、ScanTool がそれを記録・検査することもできます:
+
+1. 対象を確認したうえで、Claude が `start: false` と `allow_targets` でタスクを作成するか、許可ルールを持つ既存の一時停止中タスクを使います。`start: false` の場合、ScanTool 自身の planner と worker はタスクを実行しません。ScanTool で再開すると、タスクはそれらに引き渡されます。
+2. `scantool_engage` は `.scantool/engagement.json`（git の対象外）を書き込み、現在のプロジェクトをタスクに関連付けます。実行中のタスクや、有効な許可ルールのないタスクは拒否します。
+3. プロジェクトが関連付けられている間、`PreToolUse` フックがすべての Bash、PowerShell、WebFetch、MCP ツール呼び出しを `POST /api/tasks/{id}/tool-check` に送ります。バックエンドは組み込みの破壊的コマンドルールなどの決定的なインターセプトルールを適用し、見つかったホスト、IP、アドレス範囲、URL を 1 つずつ、グローバルなブロックルールとタスクの許可・ブロックルールで検査します。許可されない対象が 1 つでもあるか、タスクに有効な許可ルールがない場合は呼び出しを拒否し、識別できる対象なしでネットワークプログラムが実行される場合は Claude Code がユーザーに確認します。検査できない場合、呼び出しはブロックされます。マーカーの編集は拒否されるため、`scantool_disengage` を使ってください。
+4. Claude は `scantool_record_assets` で資産を、`scantool_record_finding` で確認済みの検出事項を記録します。ScanTool では worker `claude-code` として表示されます。
+
+対象の抽出はベストエフォートです。変数、エンコードされたホスト、ファイルから対象を読み込むプログラムは対象を隠せます。ガードは許可された検証環境のための安全策であり、ネットワーク境界ではありません。境界が必要な場合は、Claude Code のサンドボックスのネットワーク許可リストや送信制御を使ってください。マーカーのないプロジェクトは影響を受けず、そこではフックはネットワーク呼び出しを行いません。
+
 ### Claude Code
 
 このチェックアウトへの絶対パスを使ってください。Claude Code がアダプターを起動し、その環境変数を引き継ぎます:
@@ -87,6 +98,10 @@ pi -e /absolute/path/scantool/adapters/agent/pi-extension.js
 | `scantool_get_finding` | 検出事項の詳細、証拠、レポート |
 | `scantool_create_task` | タスクを作成・スケジュール。書き込みの有効化が必要 |
 | `scantool_control_task` | タスクを一時停止・再開。書き込みの有効化が必要 |
+| `scantool_record_assets` | 発見した資産をタスクに記録。書き込みの有効化が必要 |
+| `scantool_record_finding` | 確認済みの検出事項を証拠とともにタスクに記録。書き込みの有効化が必要 |
+| `scantool_engage` | ガードのために Claude Code プロジェクトを一時停止中のタスクに関連付け。書き込みの有効化とプラグインが必要 |
+| `scantool_engagement_status`、`scantool_disengage` | プロジェクトのエンゲージメントを確認・終了。プラグイン専用 |
 
 要求の例: 「ScanTool のタスクを一覧表示」「タスク 12 の深刻度の高い検出事項を表示」、または書き込みを有効にしてローカル実験室のスコープを確認した後に、「このローカルのテスト用環境のタスクを作成して進捗を表示」。作成の成功応答はタスクが存在する証明です。実行の完了は状態と検出事項を確認してください。アダプターはバックエンドの LLM 要件を回避しません。
 
