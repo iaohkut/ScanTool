@@ -32,7 +32,9 @@ async function call(client, name, args = {}) {
 test("MCP stdio → real authenticated backend → persisted task, controls, coverage and findings", async (t) => {
   const client = await connect(t);
   const { tools } = await client.listTools();
-  assert.equal(tools.length, 8);
+  // 9 read tools (health, tasks, coverage, findings, report, skills) + 4 writes; the
+  // engagement tools need CLAUDE_PROJECT_DIR, which this test does not set.
+  assert.equal(tools.length, 13);
   assert.equal(tools.find((tool) => tool.name === "scantool_create_task").annotations.readOnlyHint, false);
   const health = await call(client, "health");
   assert.ok(health);
@@ -63,7 +65,7 @@ test("MCP stdio → real authenticated backend → persisted task, controls, cov
 
 test("MCP surfaces authentication, missing tasks and invalid input as errors; read-only mode hides writes", async (t) => {
   const readonly = await connect(t, { SCANTOOL_ALLOW_WRITES: "false" });
-  assert.equal((await readonly.listTools()).tools.length, 6);
+  assert.equal((await readonly.listTools()).tools.length, 9);
   const disabled = await readonly.callTool({ name: "scantool_create_task", arguments: { description: "x", goal: "y" } });
   assert.equal(disabled.isError, true);
   assert.match(disabled.content[0].text, /not found/);
