@@ -145,7 +145,9 @@ func TestMainServeFailureRunsShutdown(t *testing.T) {
 	for _, entry := range os.Environ() {
 		key, _, _ := strings.Cut(entry, "=")
 		upper := strings.ToUpper(key)
-		if strings.HasPrefix(upper, "ARTEX_") || strings.HasPrefix(upper, "SCANTOOL_") || strings.HasPrefix(upper, "PG") || strings.Contains(upper, "API_KEY") {
+		// Drop every accepted prefix (see envcompat.Prefixes): TestMain exports the test
+		// DSN under each *_PG_DSN name, and a leaked one makes the child treat it as live.
+		if strings.HasPrefix(upper, "ARTEX_") || strings.HasPrefix(upper, "SCOPEWEAVER_") || strings.HasPrefix(upper, "SCANTOOL_") || strings.HasPrefix(upper, "PG") || strings.Contains(upper, "API_KEY") {
 			continue
 		}
 		cmd.Env = append(cmd.Env, entry)
