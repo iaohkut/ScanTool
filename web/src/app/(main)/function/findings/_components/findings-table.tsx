@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { CopyButton } from "@/components/copy-button";
+import { ExportMarkdownButton } from "@/components/export-markdown-button";
 import { Markdown } from "@/components/markdown";
 import { StatusBadge } from "@/components/status-badge";
 import {
@@ -412,12 +413,23 @@ export function FindingsTable({
                               {swt("interface.m0344")}
                             </span>
                             {reports[rowKey]?.status === "done" && reports[rowKey]?.text.trim() && (
-                              <CopyButton
-                                text={reports[rowKey]?.text}
-                                successMessage={swt("interface.m0345")}
-                                variant="ghost"
-                                className="h-6 px-2 text-xs"
-                              />
+                              <span className="flex items-center gap-1">
+                                <CopyButton
+                                  text={reports[rowKey]?.text}
+                                  successMessage={swt("interface.m0345")}
+                                  variant="ghost"
+                                  className="h-6 px-2 text-xs"
+                                />
+                                {/* Saves the same text Copy puts on the clipboard. */}
+                                <ExportMarkdownButton
+                                  fileName={`finding-${f.finding_id}-report.md`}
+                                  content={reports[rowKey]?.text}
+                                  label={swt("interface.reportExportMd")}
+                                  title={swt("interface.reportExportHint")}
+                                  variant="ghost"
+                                  className="h-6 px-2 text-xs"
+                                />
+                              </span>
                             )}
                           </div>
                           {(() => {

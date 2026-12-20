@@ -239,11 +239,13 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   chatContextCompacting: "正在壓縮上下文…",
   taskFindingsExport: "匯出 .md",
   taskFindingsExportHint: "將此處顯示的發現儲存為一個 Markdown 檔案。資料夾和檔名由你選擇。",
-  taskFindingsExportFileType: "Markdown 檔案",
-  taskFindingsExportSaved: "已儲存 {p0}",
-  taskFindingsExportDownloaded:
+  markdownFileType: "Markdown 檔案",
+  markdownExportSaved: "已儲存 {p0}",
+  markdownExportDownloaded:
     "已開始下載。此瀏覽器無法詢問儲存資料夾，因此除非其設定為每次詢問儲存位置，檔案會儲存到下載資料夾。",
-  taskFindingsExportFailed: "匯出失敗：",
+  markdownExportFailed: "匯出失敗：",
+  reportExportMd: "匯出 MD",
+  reportExportHint: "將此報告儲存為 Markdown 檔案，內容與複製相同。資料夾和檔名由你選擇。",
   mockChatControlsUnavailable: "示範模式下無法使用聊天控制",
   chatContextSuccess: "上下文已壓縮",
   chatContextHelp: "最近的對話保持完整。完整歷史與已計費用量會保留。僅可在對話空閒時壓縮。",

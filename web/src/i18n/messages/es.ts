@@ -338,11 +338,14 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   taskFindingsExport: "Exportar .md",
   taskFindingsExportHint:
     "Guarda los hallazgos mostrados aquí en un solo archivo Markdown. Usted elige la carpeta y el nombre del archivo.",
-  taskFindingsExportFileType: "Archivo Markdown",
-  taskFindingsExportSaved: "Se guardó {p0}",
-  taskFindingsExportDownloaded:
+  markdownFileType: "Archivo Markdown",
+  markdownExportSaved: "Se guardó {p0}",
+  markdownExportDownloaded:
     "Descarga iniciada. Este navegador no puede pedir una carpeta, así que el archivo va a su carpeta de descargas, salvo que su configuración pregunte dónde guardar cada archivo.",
-  taskFindingsExportFailed: "Error al exportar: ",
+  markdownExportFailed: "Error al exportar: ",
+  reportExportMd: "Exportar MD",
+  reportExportHint:
+    "Guarda este informe como archivo Markdown con el mismo contenido que Copiar. Usted elige la carpeta y el nombre del archivo.",
   mockChatControlsUnavailable: "Los controles del chat no están disponibles en el modo de demostración",
   chatContextSuccess: "Contexto comprimido",
   chatContextHelp:

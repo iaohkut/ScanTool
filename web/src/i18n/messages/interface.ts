@@ -33,11 +33,14 @@ export const en = {
   chatContextCompacting: "Compressing context…",
   taskFindingsExport: "Export .md",
   taskFindingsExportHint: "Save the findings shown here as one Markdown file. You choose the folder and file name.",
-  taskFindingsExportFileType: "Markdown file",
-  taskFindingsExportSaved: "Saved {p0}",
-  taskFindingsExportDownloaded:
+  markdownFileType: "Markdown file",
+  markdownExportSaved: "Saved {p0}",
+  markdownExportDownloaded:
     "Download started. This browser cannot ask for a folder, so the file goes to its download folder unless its settings ask where to save each file.",
-  taskFindingsExportFailed: "Export failed: ",
+  markdownExportFailed: "Export failed: ",
+  reportExportMd: "Export MD",
+  reportExportHint:
+    "Save this report as a Markdown file with the same content as Copy. You choose the folder and file name.",
   mockChatControlsUnavailable: "Chat controls are unavailable in demo mode",
   chatContextSuccess: "Context compressed",
   chatContextHelp:
@@ -3219,11 +3222,13 @@ export const ko: Record<keyof typeof en, string> = {
   taskFindingsExport: ".md 내보내기",
   taskFindingsExportHint:
     "여기 표시된 발견 사항을 Markdown 파일 하나로 저장합니다. 폴더와 파일 이름은 직접 선택합니다.",
-  taskFindingsExportFileType: "Markdown 파일",
-  taskFindingsExportSaved: "{p0} 파일을 저장했습니다",
-  taskFindingsExportDownloaded:
+  markdownFileType: "Markdown 파일",
+  markdownExportSaved: "{p0} 파일을 저장했습니다",
+  markdownExportDownloaded:
     "다운로드를 시작했습니다. 이 브라우저는 폴더를 물을 수 없으므로, 파일마다 저장 위치를 묻도록 설정하지 않았다면 다운로드 폴더에 저장됩니다.",
-  taskFindingsExportFailed: "내보내기 실패: ",
+  markdownExportFailed: "내보내기 실패: ",
+  reportExportMd: "MD 내보내기",
+  reportExportHint: "이 보고서를 복사와 같은 내용의 Markdown 파일로 저장합니다. 폴더와 파일 이름은 직접 선택합니다.",
   mockChatControlsUnavailable: "데모 모드에서는 채팅 제어를 사용할 수 없습니다",
   chatContextSuccess: "컨텍스트를 압축했습니다",
   chatContextHelp:

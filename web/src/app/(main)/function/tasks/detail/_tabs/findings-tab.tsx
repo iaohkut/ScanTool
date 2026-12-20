@@ -3,18 +3,18 @@ import * as React from "react";
 
 import Link from "next/link";
 
-import { ArrowDownIcon, ArrowUpIcon, ArrowUpRightIcon, ChevronRightIcon, DownloadIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, ArrowUpRightIcon, ChevronRightIcon } from "lucide-react";
 import { toast } from "sonner";
 
+import { ExportMarkdownButton } from "@/components/export-markdown-button";
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger } from "@/components/ui/select";
 import { useI18n } from "@/i18n";
 import { getIntlLocale, translate as swt } from "@/i18n/runtime";
 import { api } from "@/lib/api";
-import { chooseSaveTarget, fileStamp, saveToTarget } from "@/lib/save-file";
+import { fileStamp } from "@/lib/save-file";
 import { useStoredSortPreference } from "@/lib/sort-preference";
 import { statusMeta } from "@/lib/status";
 import type { Finding, FindingStatus } from "@/lib/types";
@@ -203,45 +203,23 @@ export function FindingsTab({ taskId }: { taskId: string }) {
     });
   // Export exactly the findings listed here, including those of directly linked tasks.
   const exportIds = [...new Set(items.flatMap((f) => (f.finding_id ? [f.finding_id] : [])))];
-
-  const [exporting, setExporting] = React.useState(false);
-  async function exportMarkdown() {
-    if (exporting || exportIds.length === 0) return;
-    setExporting(true);
-    try {
-      // Ask for the folder first, while the click still counts as a user action.
-      const target = await chooseSaveTarget(`task-${taskId}-findings-${fileStamp()}.md`, {
-        id: "scantool-findings-md",
-        type: { description: swt("interface.taskFindingsExportFileType"), mime: "text/markdown", extensions: [".md"] },
-      });
-      if (!target) return;
-      const { blob } = await api.findingsExportFile({ format: "md-single", scope: "selected", ids: exportIds });
-      await saveToTarget(target, blob);
-      if (target.kind === "picker") toast.success(swt("interface.taskFindingsExportSaved", { p0: target.name }));
-      else toast.info(swt("interface.taskFindingsExportDownloaded"));
-    } catch (e) {
-      toast.error(swt("interface.taskFindingsExportFailed") + (e as Error).message);
-    } finally {
-      setExporting(false);
-    }
-  }
+  // Fetched only after the user chose where to save.
+  const loadExport = async () =>
+    (await api.findingsExportFile({ format: "md-single", scope: "selected", ids: exportIds })).blob;
 
   return (
     <Card className="overflow-hidden py-0">
       <CardContent className="px-0">
         <div className="flex items-center border-b px-4 py-2 text-xs text-muted-foreground">
           <span className="min-w-0 flex-1">{swt("interface.m0526")}</span>
-          <Button
-            type="button"
+          <ExportMarkdownButton
             size="xs"
-            variant="outline"
             className="mr-3"
-            disabled={exporting || exportIds.length === 0}
+            fileName={`task-${taskId}-findings-${fileStamp()}.md`}
+            content={exportIds.length ? loadExport : null}
+            label={swt("interface.taskFindingsExport")}
             title={swt("interface.taskFindingsExportHint")}
-            onClick={exportMarkdown}
-          >
-            <DownloadIcon /> {swt("interface.taskFindingsExport")}
-          </Button>
+          />
           <button
             type="button"
             className="inline-flex items-center gap-1 outline-none focus-visible:underline"

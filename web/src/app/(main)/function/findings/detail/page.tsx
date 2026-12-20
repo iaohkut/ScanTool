@@ -1,8 +1,4 @@
 "use client";
-import { getIntlLocale } from "@/i18n/runtime";
-
-import { translate as swt } from "@/i18n/runtime";
-import { useI18n } from "@/i18n";
 import * as React from "react";
 
 import Link from "next/link";
@@ -12,6 +8,7 @@ import { ArrowLeftIcon, ArrowUpRightIcon, ShieldAlertIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { CopyButton } from "@/components/copy-button";
+import { ExportMarkdownButton } from "@/components/export-markdown-button";
 import { FindingRetestPanel } from "@/components/finding-retest-panel";
 import { FindingTrafficPanel } from "@/components/finding-traffic-panel";
 import { Markdown } from "@/components/markdown";
@@ -24,6 +21,8 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger } from "@
 import { Separator } from "@/components/ui/separator";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useI18n } from "@/i18n";
+import { getIntlLocale, translate as swt } from "@/i18n/runtime";
 import { api } from "@/lib/api";
 import { statusMeta } from "@/lib/status";
 import type { Finding, FindingStatus, Severity } from "@/lib/types";
@@ -62,7 +61,7 @@ function FieldRow({ label, children }: { label: string; children: React.ReactNod
 
 function FindingDetailInner() {
   "use no memo";
-  const { t: swt, locale: swLocale } = useI18n();
+  const { t: swt } = useI18n();
 
   const searchParams = useSearchParams();
   const id = searchParams.get("id") ?? "";
@@ -100,7 +99,7 @@ function FindingDetailInner() {
         toast.error(swt("interface.m0352") + (e as Error).message);
       }
     },
-    [swLocale, finding, id],
+    [swt, finding, id],
   );
 
   const changeStatus = React.useCallback(
@@ -117,7 +116,7 @@ function FindingDetailInner() {
         toast.error(swt("interface.m0352") + (e as Error).message);
       }
     },
-    [swLocale, finding, id],
+    [swt, finding, id],
   );
 
   if (!finding) {
@@ -127,7 +126,8 @@ function FindingDetailInner() {
         {loaded && (
           <Button asChild variant="outline">
             <Link href="/function/findings">
-              <ArrowLeftIcon /> {swt("interface.m0355")}</Link>
+              <ArrowLeftIcon /> {swt("interface.m0355")}
+            </Link>
           </Button>
         )}
       </div>
@@ -156,7 +156,10 @@ function FindingDetailInner() {
           <StatusBadge domain="severity" value={finding.severity} dot />
           <StatusBadge domain="finding" value={finding.status} dot />
           {finding.inherited && finding.source_task_id && (
-            <Badge variant="outline">{swt("interface.m0356")}{finding.source_task_id} {swt("interface.m0357")}</Badge>
+            <Badge variant="outline">
+              {swt("interface.m0356")}
+              {finding.source_task_id} {swt("interface.m0357")}
+            </Badge>
           )}
         </div>
         <TabsList>
@@ -177,7 +180,9 @@ function FindingDetailInner() {
                   <CardTitle className="text-sm">{swt("interface.m0360")}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm leading-relaxed whitespace-pre-wrap">{finding.summary || swt("interface.m0361")}</p>
+                  <p className="text-sm leading-relaxed whitespace-pre-wrap">
+                    {finding.summary || swt("interface.m0361")}
+                  </p>
                 </CardContent>
               </Card>
               <FindingRetestPanel key={id} findingId={id} readOnly={finding.inherited} onCompleted={load} />
@@ -206,7 +211,18 @@ function FindingDetailInner() {
               <Card>
                 <CardHeader className="flex-row items-center justify-between">
                   <CardTitle className="text-sm">{swt("interface.m0344")}</CardTitle>
-                  {finding.report && <CopyButton text={finding.report} successMessage={swt("interface.m0345")} />}
+                  {finding.report && (
+                    <div className="flex items-center gap-2">
+                      <CopyButton text={finding.report} successMessage={swt("interface.m0345")} />
+                      {/* Saves the same text Copy puts on the clipboard. */}
+                      <ExportMarkdownButton
+                        fileName={`finding-${finding.id}-report.md`}
+                        content={finding.report}
+                        label={swt("interface.reportExportMd")}
+                        title={swt("interface.reportExportHint")}
+                      />
+                    </div>
+                  )}
                 </CardHeader>
                 <CardContent>
                   {finding.report_stale ? (

@@ -1,4 +1,4 @@
-import { chooseSaveTarget, fileStamp, saveToTarget } from "./save-file.ts";
+import { chooseSaveTarget, fileStamp, markdownBlob, markdownFileType, saveToTarget } from "./save-file.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -98,4 +98,22 @@ test("the download fallback clicks a link with the file name", async () => {
 
 test("file stamps use local time without separators a file system rejects", () => {
   assert.equal(fileStamp(new Date(2026, 0, 2, 3, 4, 5)), "20260102-030405");
+});
+
+test("a Markdown file holds exactly the copied text: UTF-8, no byte order mark, line endings kept", async () => {
+  const text = "# Báo cáo 报告\r\n\n- `curl -s 'http://lab.internal/?q=1'`\n😀 \t end";
+  const blob = markdownBlob(text);
+  assert.equal(blob.type, "text/markdown;charset=utf-8");
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  assert.deepEqual(bytes, new TextEncoder().encode(text));
+  assert.notDeepEqual([...bytes.slice(0, 3)], [0xef, 0xbb, 0xbf]);
+  assert.equal(await blob.text(), text);
+});
+
+test("the save dialog offers .md files", () => {
+  assert.deepEqual(markdownFileType("Markdown file"), {
+    description: "Markdown file",
+    mime: "text/markdown",
+    extensions: [".md"],
+  });
 });

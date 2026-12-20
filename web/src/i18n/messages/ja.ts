@@ -240,11 +240,14 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   taskFindingsExport: ".md をエクスポート",
   taskFindingsExportHint:
     "ここに表示された検出事項を 1 つの Markdown ファイルとして保存します。フォルダーとファイル名は自分で選びます。",
-  taskFindingsExportFileType: "Markdown ファイル",
-  taskFindingsExportSaved: "{p0} を保存しました",
-  taskFindingsExportDownloaded:
+  markdownFileType: "Markdown ファイル",
+  markdownExportSaved: "{p0} を保存しました",
+  markdownExportDownloaded:
     "ダウンロードを開始しました。このブラウザーはフォルダーを尋ねられないため、ファイルごとに保存先を尋ねる設定にしていない限り、ダウンロードフォルダーに保存されます。",
-  taskFindingsExportFailed: "エクスポートに失敗しました: ",
+  markdownExportFailed: "エクスポートに失敗しました: ",
+  reportExportMd: "MD をエクスポート",
+  reportExportHint:
+    "このレポートを、コピーと同じ内容の Markdown ファイルとして保存します。フォルダーとファイル名は自分で選びます。",
   mockChatControlsUnavailable: "デモモードではチャット操作を利用できません",
   chatContextSuccess: "コンテキストを圧縮しました",
   chatContextHelp:

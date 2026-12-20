@@ -90,6 +90,19 @@ export async function saveToTarget(target: SaveTarget, blob: Blob, doc?: Documen
   else downloadBlob(blob, target.name, doc);
 }
 
+/** The Markdown file type offered in the save dialog. */
+export function markdownFileType(description: string): SaveFileType {
+  return { description, mime: "text/markdown", extensions: [".md"] };
+}
+
+/**
+ * A Markdown file holding exactly `text`, as UTF-8 without a byte order mark,
+ * so the file matches what copying the same text puts on the clipboard.
+ */
+export function markdownBlob(text: string): Blob {
+  return new Blob([text], { type: "text/markdown;charset=utf-8" });
+}
+
 /** Local timestamp for file names: YYYYMMDD-HHMMSS. */
 export function fileStamp(date: Date = new Date()): string {
   const p = (n: number) => String(n).padStart(2, "0");
