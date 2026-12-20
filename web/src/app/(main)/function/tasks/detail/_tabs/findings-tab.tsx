@@ -43,6 +43,13 @@ const FINDING_STATUSES: FindingStatus[] = [
   "risk_accepted",
 ];
 
+// The detailed report of one finding, read like the detail page reads it.
+async function loadReport(findingId: string, contextTaskId?: string): Promise<string> {
+  const finding = await api.getFinding(findingId, contextTaskId);
+  if (!finding.report) throw new Error(swt("interface.m0347"));
+  return finding.report;
+}
+
 function Row({
   f,
   contextTaskId,
@@ -132,6 +139,19 @@ function Row({
             {swt("interface.m0592")}
             <ArrowUpRightIcon className="size-3" />
           </Link>
+        )}
+        {f.finding_id && (
+          // The detailed report as the detail page loads it, so the file matches its Copy button.
+          <ExportMarkdownButton
+            size="xs"
+            variant="ghost"
+            className="shrink-0 text-muted-foreground"
+            fileName={`finding-${f.finding_id}-report.md`}
+            content={() => loadReport(f.finding_id as string, f.inherited ? contextTaskId : undefined)}
+            loadBeforeAsking
+            label={swt("interface.reportExportMd")}
+            title={swt("interface.reportExportHint")}
+          />
         )}
       </div>
       {open && (

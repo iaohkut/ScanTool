@@ -15,6 +15,10 @@ type ExportMarkdownButtonProps = {
   fileName: string;
   // The Markdown to save: text, or a loader that runs after the user picked the folder.
   content: string | null | undefined | (() => Promise<Blob | string>);
+  // Run the loader before the save dialog, for content that may turn out to be missing:
+  // the dialog can create the file as soon as it closes. If loading outlasts the click's
+  // user activation, the browser refuses the dialog and the file is downloaded instead.
+  loadBeforeAsking?: boolean;
   label: React.ReactNode;
   title?: string;
   disabled?: boolean;
@@ -29,6 +33,7 @@ type ExportMarkdownButtonProps = {
 export function ExportMarkdownButton({
   fileName,
   content,
+  loadBeforeAsking = false,
   label,
   title,
   disabled,
@@ -45,13 +50,15 @@ export function ExportMarkdownButton({
     if (exporting || empty || !content) return;
     setExporting(true);
     try {
-      // Ask for the folder first, while the click still counts as a user action.
+      const load = async () => (typeof content === "string" ? content : content());
+      const early = loadBeforeAsking ? await load() : null;
+      // Otherwise ask for the folder first, while the click still counts as a user action.
       const target = await chooseSaveTarget(fileName, {
         id: "scantool-markdown",
         type: markdownFileType(swt("interface.markdownFileType")),
       });
       if (!target) return;
-      const data = typeof content === "string" ? content : await content();
+      const data = early ?? (await load());
       await saveToTarget(target, typeof data === "string" ? markdownBlob(data) : data);
       if (target.kind === "picker") toast.success(swt("interface.markdownExportSaved", { p0: target.name }));
       else toast.info(swt("interface.markdownExportDownloaded"));
