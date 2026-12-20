@@ -1,7 +1,5 @@
-
 import { localizedFetch as fetch } from "@/i18n/request";
-import { localizedUrl } from "@/i18n/runtime";
-import { translate as swt } from "@/i18n/runtime";
+import { localizedUrl, translate as swt } from "@/i18n/runtime";
 // Real backend client. /api/* is proxied to the Go backend (next.config rewrites).
 // Returns the domain types in lib/types.ts. Shapes match the backend handlers;
 // a few fields the backend serializes differently (e.g. created_at as a unix int)
@@ -121,7 +119,15 @@ function getToken(): string | null {
   );
 }
 
-export class HTTPError extends Error { constructor(message:string,readonly status:number){super(message);this.name="HTTPError";} }
+export class HTTPError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = "HTTPError";
+  }
+}
 
 export async function http<T>(path: string, init?: RequestInit): Promise<T> {
   if (MOCK) return mockHandle<T>(init?.method ?? "GET", path, init?.body ?? null);
@@ -157,7 +163,7 @@ export async function http<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       // Keep the status-based fallback for empty or non-JSON error responses.
     }
-    throw new HTTPError(message,r.status);
+    throw new HTTPError(message, r.status);
   }
   if (r.status === 204) return undefined as T;
   return r.json();
@@ -856,8 +862,7 @@ export const api = {
   // Channels are multi-instance resources: multiple bots per type with independent filters,
   // so manage them separately rather than flattening them into settings.
   notifyMeta: () => get<NotificationMeta>(`/notify/meta`),
-  notifyChannels: () =>
-    get<{ channels: NotificationChannel[] }>(`/notify/channels`).then((r) => arr(r.channels)),
+  notifyChannels: () => get<{ channels: NotificationChannel[] }>(`/notify/channels`).then((r) => arr(r.channels)),
   notifyCreateChannel: (payload: {
     name: string;
     kind: string;

@@ -1,9 +1,10 @@
+import ts from "typescript";
+
+import { __resetLocaleForTests, localizedUrl, setLocale, translate } from "../i18n/runtime.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
-import ts from "typescript";
-import { __resetLocaleForTests, localizedUrl, setLocale, translate } from "../i18n/runtime.ts";
 
 // Load the real client while isolating its mock-data imports and browser globals.
 const source = fs.readFileSync(new URL("./api.ts", import.meta.url), "utf8");
@@ -20,7 +21,12 @@ function client(env = {}, token = null, browser = true) {
       if (id === "@/i18n/runtime") return { localizedUrl, translate };
       if (id === "@/i18n/request") return { localizedFetch: fetch };
       if (id === "@/lib/mock/enabled") return { MOCK: false };
-      if (id === "@/lib/mock/handler") return { mockHandle() { throw new Error("Unexpected mock request"); } };
+      if (id === "@/lib/mock/handler")
+        return {
+          mockHandle() {
+            throw new Error("Unexpected mock request");
+          },
+        };
       throw new Error(`Unexpected import: ${id}`);
     },
   };
@@ -37,17 +43,25 @@ test("production SSE stays on the UI origin and preserves authentication and loc
     assert.equal(sseUrl("/api/activity?task=42"), "/api/activity?task=42&token=a%2Bb%2F%3D%20token&lang=ko");
     const url = new URL(sseUrl("/api/activity"), "https://scope.example:8797");
     assert.equal(url.origin, "https://scope.example:8797");
-  } finally { __resetLocaleForTests(); }
+  } finally {
+    __resetLocaleForTests();
+  }
 });
 
 test("development SSE bypasses the buffering Next.js proxy", () => {
   __resetLocaleForTests();
-  assert.equal(client({ NODE_ENV: "development" }).sseUrl("/api/activity"), "https://scope.example:8787/api/activity?lang=en");
+  assert.equal(
+    client({ NODE_ENV: "development" }).sseUrl("/api/activity"),
+    "https://scope.example:8787/api/activity?lang=en",
+  );
 });
 
 test("explicit SSE overrides include an empty same-origin base", () => {
   __resetLocaleForTests();
-  for (const [base, expected] of [["", "/api/activity?lang=en"], ["https://events.example", "https://events.example/api/activity?lang=en"]]) {
+  for (const [base, expected] of [
+    ["", "/api/activity?lang=en"],
+    ["https://events.example", "https://events.example/api/activity?lang=en"],
+  ]) {
     assert.equal(client({ NODE_ENV: "development", NEXT_PUBLIC_SSE_BASE: base }).sseUrl("/api/activity"), expected);
   }
   assert.equal(client({ NODE_ENV: "production" }, null, false).sseUrl("/api/activity"), "/api/activity?lang=en");
@@ -64,5 +78,7 @@ test("Chinese SSE keeps same-origin auth, cursor and explicit language overrides
     assert.equal(override.searchParams.get("since"), "7");
     assert.equal(override.searchParams.get("lang"), "ko");
     assert.equal(override.searchParams.get("token"), "a+b/= token");
-  } finally { __resetLocaleForTests(); }
+  } finally {
+    __resetLocaleForTests();
+  }
 });

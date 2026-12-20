@@ -150,7 +150,10 @@ test("SDK bridge guidance preserves runtime, credential and model boundaries in 
     for (const version of ["2.3.0", "1.19.4", "Windows"]) {
       assert.ok(catalog["providers.sdkHelp"].includes(version), `${locale}: runtime boundary ${version}`);
     }
-    assert.ok(catalog["providers.sdkTokenHelp"].includes("SCANTOOL_OPENCODE_TOKEN"), `${locale}: separate bridge credential`);
+    assert.ok(
+      catalog["providers.sdkTokenHelp"].includes("SCANTOOL_OPENCODE_TOKEN"),
+      `${locale}: separate bridge credential`,
+    );
     assert.ok(catalog["providers.sdkModelHelp"].includes("providerID/modelID"), `${locale}: explicit native model ID`);
   }
 });
