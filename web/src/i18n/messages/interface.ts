@@ -31,6 +31,13 @@ export const en = {
   chatContextKeep: "Keep recent completed exchanges",
   chatContextCompact: "Compact now",
   chatContextCompacting: "Compressing context…",
+  taskFindingsExport: "Export .md",
+  taskFindingsExportHint: "Save the findings shown here as one Markdown file. You choose the folder and file name.",
+  taskFindingsExportFileType: "Markdown file",
+  taskFindingsExportSaved: "Saved {p0}",
+  taskFindingsExportDownloaded:
+    "Download started. This browser cannot ask for a folder, so the file goes to its download folder unless its settings ask where to save each file.",
+  taskFindingsExportFailed: "Export failed: ",
   chatContextSuccess: "Context compressed",
   chatContextHelp:
     "Recent exchanges stay intact. Full history and billed usage remain available. Compaction requires an idle chat.",
@@ -3208,6 +3215,14 @@ export const ko: Record<keyof typeof en, string> = {
   chatContextKeep: "최근 완료된 대화 유지",
   chatContextCompact: "지금 압축",
   chatContextCompacting: "컨텍스트 압축 중…",
+  taskFindingsExport: ".md 내보내기",
+  taskFindingsExportHint:
+    "여기 표시된 발견 사항을 Markdown 파일 하나로 저장합니다. 폴더와 파일 이름은 직접 선택합니다.",
+  taskFindingsExportFileType: "Markdown 파일",
+  taskFindingsExportSaved: "{p0} 파일을 저장했습니다",
+  taskFindingsExportDownloaded:
+    "다운로드를 시작했습니다. 이 브라우저는 폴더를 물을 수 없으므로, 파일마다 저장 위치를 묻도록 설정하지 않았다면 다운로드 폴더에 저장됩니다.",
+  taskFindingsExportFailed: "내보내기 실패: ",
   chatContextSuccess: "컨텍스트를 압축했습니다",
   chatContextHelp:
     "최근 대화는 그대로 유지됩니다. 전체 기록과 사용량은 보존됩니다. 대화가 대기 상태일 때 압축할 수 있습니다.",

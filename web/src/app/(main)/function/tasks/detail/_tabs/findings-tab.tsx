@@ -1,20 +1,20 @@
 "use client";
-import { getIntlLocale } from "@/i18n/runtime";
-
-import { translate as swt } from "@/i18n/runtime";
-import { useI18n } from "@/i18n";
 import * as React from "react";
 
 import Link from "next/link";
 
-import { ArrowDownIcon, ArrowUpIcon, ArrowUpRightIcon, ChevronRightIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, ArrowUpRightIcon, ChevronRightIcon, DownloadIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { StatusBadge } from "@/components/status-badge";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger } from "@/components/ui/select";
+import { useI18n } from "@/i18n";
+import { getIntlLocale, translate as swt } from "@/i18n/runtime";
 import { api } from "@/lib/api";
+import { chooseSaveTarget, fileStamp, saveToTarget } from "@/lib/save-file";
 import { useStoredSortPreference } from "@/lib/sort-preference";
 import { statusMeta } from "@/lib/status";
 import type { Finding, FindingStatus } from "@/lib/types";
@@ -73,13 +73,17 @@ function Row({
               <span className="truncate font-medium">{findingLabel(f)}</span>
               {f.inherited && f.source_task_id && (
                 <Badge variant="outline" className="shrink-0">
-                  {swt("interface.m0570")}{f.source_task_id} {swt("interface.m0357")}</Badge>
+                  {swt("interface.m0570")}
+                  {f.source_task_id} {swt("interface.m0357")}
+                </Badge>
               )}
             </div>
             <span className="truncate text-xs text-muted-foreground">{f.summary}</span>
           </div>
         </button>
-        <Badge variant="outline">{swt("interface.m0327")}{" "}{f.traffic_count ?? 0} {swt("interface.m0328")}</Badge>
+        <Badge variant="outline">
+          {swt("interface.m0327")} {f.traffic_count ?? 0} {swt("interface.m0328")}
+        </Badge>
         {f.assets && f.assets.length > 0 && (
           <div className="hidden shrink-0 flex-wrap justify-end gap-1 sm:flex">
             {f.assets.slice(0, 2).map((a) => (
@@ -125,7 +129,8 @@ function Row({
             className="text-muted-foreground hover:text-primary inline-flex shrink-0 items-center gap-0.5 text-xs"
             title={swt("interface.m0591")}
           >
-            {swt("interface.m0592")}<ArrowUpRightIcon className="size-3" />
+            {swt("interface.m0592")}
+            <ArrowUpRightIcon className="size-3" />
           </Link>
         )}
       </div>
@@ -143,7 +148,7 @@ function Row({
 
 export function FindingsTab({ taskId }: { taskId: string }) {
   "use no memo";
-  const { t: swt, locale: swLocale } = useI18n();
+  const { t: swt } = useI18n();
 
   const [findings, setFindings] = React.useState<Finding[]>([]);
   const [sortPreference, setSortPreference] = useStoredSortPreference(
@@ -173,18 +178,21 @@ export function FindingsTab({ taskId }: { taskId: string }) {
     };
   }, [taskId]);
 
-  const onStatus = React.useCallback(async (f: Finding, next: FindingStatus) => {
-    if (f.inherited || !f.finding_id || next === f.status) return;
-    const prev = f.status;
-    setFindings((cur) => cur.map((x) => (x.id === f.id ? { ...x, status: next } : x)));
-    try {
-      await api.setFindingStatus(f.finding_id, next);
-      toast.success(swt("interface.m0375", { p0: statusMeta("finding", next).label }));
-    } catch (e) {
-      setFindings((cur) => cur.map((x) => (x.id === f.id ? { ...x, status: prev } : x)));
-      toast.error(swt("interface.m0352") + (e as Error).message);
-    }
-  }, [swLocale]);
+  const onStatus = React.useCallback(
+    async (f: Finding, next: FindingStatus) => {
+      if (f.inherited || !f.finding_id || next === f.status) return;
+      const prev = f.status;
+      setFindings((cur) => cur.map((x) => (x.id === f.id ? { ...x, status: next } : x)));
+      try {
+        await api.setFindingStatus(f.finding_id, next);
+        toast.success(swt("interface.m0375", { p0: statusMeta("finding", next).label }));
+      } catch (e) {
+        setFindings((cur) => cur.map((x) => (x.id === f.id ? { ...x, status: prev } : x)));
+        toast.error(swt("interface.m0352") + (e as Error).message);
+      }
+    },
+    [swt],
+  );
 
   const items = findings
     .filter((f) => f.task_id === taskId || f.inherited)
@@ -193,16 +201,53 @@ export function FindingsTab({ taskId }: { taskId: string }) {
       if (compared !== 0) return sortPreference.direction === "asc" ? compared : -compared;
       return b.id.localeCompare(a.id, undefined, { numeric: true });
     });
+  // Export exactly the findings listed here, including those of directly linked tasks.
+  const exportIds = [...new Set(items.flatMap((f) => (f.finding_id ? [f.finding_id] : [])))];
+
+  const [exporting, setExporting] = React.useState(false);
+  async function exportMarkdown() {
+    if (exporting || exportIds.length === 0) return;
+    setExporting(true);
+    try {
+      // Ask for the folder first, while the click still counts as a user action.
+      const target = await chooseSaveTarget(`task-${taskId}-findings-${fileStamp()}.md`, {
+        id: "scantool-findings-md",
+        type: { description: swt("interface.taskFindingsExportFileType"), mime: "text/markdown", extensions: [".md"] },
+      });
+      if (!target) return;
+      const { blob } = await api.findingsExportFile({ format: "md-single", scope: "selected", ids: exportIds });
+      await saveToTarget(target, blob);
+      if (target.kind === "picker") toast.success(swt("interface.taskFindingsExportSaved", { p0: target.name }));
+      else toast.info(swt("interface.taskFindingsExportDownloaded"));
+    } catch (e) {
+      toast.error(swt("interface.taskFindingsExportFailed") + (e as Error).message);
+    } finally {
+      setExporting(false);
+    }
+  }
 
   return (
     <Card className="overflow-hidden py-0">
       <CardContent className="px-0">
         <div className="flex items-center border-b px-4 py-2 text-xs text-muted-foreground">
           <span className="min-w-0 flex-1">{swt("interface.m0526")}</span>
+          <Button
+            type="button"
+            size="xs"
+            variant="outline"
+            className="mr-3"
+            disabled={exporting || exportIds.length === 0}
+            title={swt("interface.taskFindingsExportHint")}
+            onClick={exportMarkdown}
+          >
+            <DownloadIcon /> {swt("interface.taskFindingsExport")}
+          </Button>
           <button
             type="button"
             className="inline-flex items-center gap-1 outline-none focus-visible:underline"
-            aria-label={swt("interface.m0593", { p0: sortPreference.direction === "asc" ? swt("interface.m0594") : swt("interface.m0595") })}
+            aria-label={swt("interface.m0593", {
+              p0: sortPreference.direction === "asc" ? swt("interface.m0594") : swt("interface.m0595"),
+            })}
             onClick={() =>
               setSortPreference((current) => ({
                 field: "time",

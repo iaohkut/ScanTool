@@ -335,6 +335,14 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   chatContextKeep: "Conservar intercambios recientes completados",
   chatContextCompact: "Comprimir ahora",
   chatContextCompacting: "Comprimiendo contexto…",
+  taskFindingsExport: "Exportar .md",
+  taskFindingsExportHint:
+    "Guarda los hallazgos mostrados aquí en un solo archivo Markdown. Usted elige la carpeta y el nombre del archivo.",
+  taskFindingsExportFileType: "Archivo Markdown",
+  taskFindingsExportSaved: "Se guardó {p0}",
+  taskFindingsExportDownloaded:
+    "Descarga iniciada. Este navegador no puede pedir una carpeta, así que el archivo va a su carpeta de descargas, salvo que su configuración pregunte dónde guardar cada archivo.",
+  taskFindingsExportFailed: "Error al exportar: ",
   chatContextSuccess: "Contexto comprimido",
   chatContextHelp:
     "Los intercambios recientes se conservan intactos. El historial completo y el uso facturado siguen disponibles. La compresión requiere un chat inactivo.",

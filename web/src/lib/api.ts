@@ -8,6 +8,7 @@ import { localizedUrl, translate as swt } from "@/i18n/runtime";
 import type { ChatMention } from "@/lib/chat-mentions";
 import { MOCK } from "@/lib/mock/enabled";
 import { mockHandle } from "@/lib/mock/handler";
+import { downloadBlob } from "@/lib/save-file";
 import type {
   ActiveFindingRetest,
   Activity,
@@ -228,6 +229,13 @@ function findingFilterParams(q: Omit<FindingQuery, "page" | "pageSize">): URLSea
   if (q.assetScope) p.set("asset_scope", q.assetScope);
   return p;
 }
+
+type FindingsExportOptions = {
+  format: "md-single" | "md-zip" | "csv" | "json";
+  scope: "filtered" | "all" | "selected";
+  filters?: Omit<FindingQuery, "page" | "pageSize">;
+  ids?: string[];
+};
 
 function interceptPageQuery(page: number, size: number, filter: InterceptApprovalFilter) {
   const query = new URLSearchParams({ page: String(page), size: String(size) });
@@ -593,14 +601,9 @@ export const api = {
   findingAssetTree: (q: Omit<FindingQuery, "page" | "pageSize">) =>
     get<FindingAssetTree>(`/exploration/findings/asset-tree?${findingFilterParams(q).toString()}`),
   findingStats: () => get<FindingStats>("/exploration/findings/stats"),
-  // exportFindings downloads findings. Selected scope passes finding IDs;
-  // filtered scope passes FindingQuery filters; all scope ignores filters.
-  exportFindings: async (opts: {
-    format: "md-single" | "md-zip" | "csv" | "json";
-    scope: "filtered" | "all" | "selected";
-    filters?: Omit<FindingQuery, "page" | "pageSize">;
-    ids?: string[];
-  }) => {
+  // findingsExportFile fetches a findings export without saving it. Selected scope
+  // passes finding IDs; filtered scope passes FindingQuery filters; all scope ignores filters.
+  findingsExportFile: async (opts: FindingsExportOptions): Promise<{ blob: Blob; filename: string }> => {
     const p = new URLSearchParams({ format: opts.format, scope: opts.scope });
     if (opts.scope === "selected") {
       p.set("ids", (opts.ids ?? []).join(","));
@@ -616,15 +619,12 @@ export const api = {
     // Prefer the backend Content-Disposition filename, otherwise use the default.
     const disp = r.headers.get("Content-Disposition") ?? "";
     const m = disp.match(/filename="?([^"]+)"?/);
-    const filename = m?.[1] ?? `findings-export`;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
+    return { blob, filename: m?.[1] ?? "findings-export" };
+  },
+  // exportFindings downloads findings through the browser's download flow.
+  exportFindings: async (opts: FindingsExportOptions) => {
+    const { blob, filename } = await api.findingsExportFile(opts);
+    downloadBlob(blob, filename);
   },
   getFinding: (id: string, contextTaskId?: string) =>
     get<Finding>(

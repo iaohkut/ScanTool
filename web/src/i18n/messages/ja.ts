@@ -237,6 +237,14 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   chatContextKeep: "最近の完了済みのやり取りを保持",
   chatContextCompact: "今すぐ圧縮",
   chatContextCompacting: "コンテキストを圧縮中…",
+  taskFindingsExport: ".md をエクスポート",
+  taskFindingsExportHint:
+    "ここに表示された検出事項を 1 つの Markdown ファイルとして保存します。フォルダーとファイル名は自分で選びます。",
+  taskFindingsExportFileType: "Markdown ファイル",
+  taskFindingsExportSaved: "{p0} を保存しました",
+  taskFindingsExportDownloaded:
+    "ダウンロードを開始しました。このブラウザーはフォルダーを尋ねられないため、ファイルごとに保存先を尋ねる設定にしていない限り、ダウンロードフォルダーに保存されます。",
+  taskFindingsExportFailed: "エクスポートに失敗しました: ",
   chatContextSuccess: "コンテキストを圧縮しました",
   chatContextHelp:
     "最近のやり取りはそのまま保持されます。全履歴と請求対象の使用量も引き続き確認できます。圧縮するには、チャットが待機状態である必要があります。",

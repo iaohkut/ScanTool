@@ -1,6 +1,7 @@
 import ts from "typescript";
 
 import { __resetLocaleForTests, localizedUrl, setLocale, translate } from "../i18n/runtime.ts";
+import * as saveFile from "./save-file.ts";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
@@ -21,6 +22,7 @@ function client(env = {}, token = null, browser = true) {
       if (id === "@/i18n/runtime") return { localizedUrl, translate };
       if (id === "@/i18n/request") return { localizedFetch: fetch };
       if (id === "@/lib/mock/enabled") return { MOCK: false };
+      if (id === "@/lib/save-file") return saveFile;
       if (id === "@/lib/mock/handler")
         return {
           mockHandle() {
