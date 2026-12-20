@@ -4,6 +4,8 @@ on:
     branches: [dev, main]
   pull_request:
     types: [opened, synchronize, reopened, edited]
+  # Manual runs, for example when push events do not start workflows on the fork.
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
