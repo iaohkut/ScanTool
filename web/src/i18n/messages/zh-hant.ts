@@ -244,6 +244,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   taskFindingsExportDownloaded:
     "已開始下載。此瀏覽器無法詢問儲存資料夾，因此除非其設定為每次詢問儲存位置，檔案會儲存到下載資料夾。",
   taskFindingsExportFailed: "匯出失敗：",
+  mockChatControlsUnavailable: "示範模式下無法使用聊天控制",
   chatContextSuccess: "上下文已壓縮",
   chatContextHelp: "最近的對話保持完整。完整歷史與已計費用量會保留。僅可在對話空閒時壓縮。",
   chatContextUsageHelp: "上下文佔用獨立於累計對話用量。分類大小及服務商測量後的變化均為估算。",

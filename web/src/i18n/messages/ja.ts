@@ -245,6 +245,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   taskFindingsExportDownloaded:
     "ダウンロードを開始しました。このブラウザーはフォルダーを尋ねられないため、ファイルごとに保存先を尋ねる設定にしていない限り、ダウンロードフォルダーに保存されます。",
   taskFindingsExportFailed: "エクスポートに失敗しました: ",
+  mockChatControlsUnavailable: "デモモードではチャット操作を利用できません",
   chatContextSuccess: "コンテキストを圧縮しました",
   chatContextHelp:
     "最近のやり取りはそのまま保持されます。全履歴と請求対象の使用量も引き続き確認できます。圧縮するには、チャットが待機状態である必要があります。",

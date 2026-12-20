@@ -343,6 +343,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   taskFindingsExportDownloaded:
     "Descarga iniciada. Este navegador no puede pedir una carpeta, así que el archivo va a su carpeta de descargas, salvo que su configuración pregunte dónde guardar cada archivo.",
   taskFindingsExportFailed: "Error al exportar: ",
+  mockChatControlsUnavailable: "Los controles del chat no están disponibles en el modo de demostración",
   chatContextSuccess: "Contexto comprimido",
   chatContextHelp:
     "Los intercambios recientes se conservan intactos. El historial completo y el uso facturado siguen disponibles. La compresión requiere un chat inactivo.",

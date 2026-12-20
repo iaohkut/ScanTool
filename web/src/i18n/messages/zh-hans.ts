@@ -244,6 +244,7 @@ const interfaceMessages: Record<keyof typeof interfaceSource, string> = {
   taskFindingsExportDownloaded:
     "已开始下载。此浏览器无法询问保存文件夹，因此除非其设置为每次询问保存位置，文件会保存到下载文件夹。",
   taskFindingsExportFailed: "导出失败：",
+  mockChatControlsUnavailable: "演示模式下无法使用聊天控制",
   chatContextSuccess: "上下文已压缩",
   chatContextHelp: "最近的对话保持完整。完整历史与已计费用量会保留。仅可在对话空闲时压缩。",
   chatContextUsageHelp: "上下文占用独立于累计对话用量。分类大小及服务商测量后的变化均为估算。",

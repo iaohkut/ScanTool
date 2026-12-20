@@ -15,6 +15,9 @@ import type {
   ArchiveBatchItem,
   Asset,
   BatchControlItem,
+  ChatContextView,
+  ChatControlState,
+  ChatSessionRef,
   Company,
   CompanyScopeRule,
   Conversation,
@@ -1053,6 +1056,67 @@ function parseBody(body?: BodyInit | null): Record<string, unknown> {
   }
 }
 
+// Chat controls (/tasks/{id}/chat/controls and /conversations/{id}/controls) answer
+// like a fresh backend session: an idle, empty queue and an unobserved context.
+// Without this, the generic read fallback returned [] for ".../controls" (it ends
+// in "s"), and the Sessions tab and chat page crashed on state.inputs.
+// Returns undefined for any other path.
+export function mockChatControls(m: string, seg: string[], q: URLSearchParams): unknown {
+  let rest: string[];
+  let session: ChatSessionRef;
+  if (seg[0] === "tasks" && seg[2] === "chat" && seg[3] === "controls" && seg.length >= 4) {
+    rest = seg.slice(4);
+    session = { conversation_id: "0", task_id: seg[1], exploration_id: "0", main_seg: Number(q.get("seg")) || 0 };
+  } else if (seg[0] === "conversations" && seg[2] === "controls" && seg.length >= 3) {
+    rest = seg.slice(3);
+    session = { conversation_id: seg[1], task_id: "0", exploration_id: "0", main_seg: 0 };
+  } else {
+    return undefined;
+  }
+  if (m !== "GET") throw new Error(swt("interface.mockChatControlsUnavailable"));
+  const sub = rest.join("/");
+  if (sub === "") {
+    const state: ChatControlState = {
+      session,
+      revision: "0",
+      history_revision: "0",
+      paused: false,
+      active: null,
+      inputs: [],
+      capabilities: { queue: true, steer: true },
+      context_changing: false,
+      parent_available: false,
+    };
+    return state;
+  }
+  if (sub === "context") {
+    const view: ChatContextView = {
+      measured_input: 0,
+      reserve_estimated: false,
+      history_revision: "0",
+      sequence: "0",
+      profile_id: "0",
+      model: "",
+      compactor: "",
+      source: "unobserved",
+      summary: "",
+      updated_at: "0001-01-01T00:00:00Z",
+      window: 0,
+      used: 0,
+      output_reserve: 0,
+      headroom: 0,
+      compression_count: 0,
+      estimated: true,
+      categories: [],
+    };
+    return view;
+  }
+  if (sub === "attempts") return { attempts: [] };
+  if (rest[0] === "attempts" && rest[2] === "activities") return { items: [], has_more: false };
+  // A fresh session has no turns whose prompt could be read.
+  throw new Error(swt("interface.mockChatControlsUnavailable"));
+}
+
 export async function mockHandle<T>(method: string, rawPath: string, body?: BodyInit | null): Promise<T> {
   advanceMockRetests();
   await delay();
@@ -1066,6 +1130,9 @@ export async function mockHandle<T>(method: string, rawPath: string, body?: Body
 
 function route(m: string, path: string, seg: string[], q: URLSearchParams, b: Record<string, unknown>): unknown {
   const task = q.get("task") ?? undefined;
+
+  const controls = mockChatControls(m, seg, q);
+  if (controls !== undefined) return controls;
 
   if (path === "/chat/mentions" && m === "GET") {
     const kind = q.get("kind") ?? "";
